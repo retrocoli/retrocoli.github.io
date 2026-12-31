@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
-<title>iônica V3 APP (FTD Educação) — Rê Trocoli</title>
+<title>iônica V3: Evolução de um ecossistema educacional mobile — Rê Trocoli</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
@@ -70,6 +70,21 @@
 
   .rule-top { border-top: 1px solid var(--rule); }
 
+  /* Quiet inline links ---------------------------------------------------- */
+  .link-quiet {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 1px;
+    transition: color 200ms ease, border-color 200ms ease;
+  }
+  .link-quiet:hover { color: var(--accent); border-color: var(--accent); }
+  .link-quiet:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
   /* Navegação ---------------------------------------------------------------- */
   .nav-link { color: var(--ink-muted); text-decoration: none; transition: color 200ms ease; }
   .nav-link:hover { color: var(--accent); }
@@ -103,28 +118,17 @@
     position: relative;
   }
   .shot img { width: 100%; height: auto; display: block; border-radius: 10px; }
+  /* Com imagem, o quadro acompanha a proporção original: sem corte nem sobra */
+  .shot:has(img) { padding: 0; aspect-ratio: auto; }
   .shot-note { font-size: 0.8125rem; line-height: 1.5; color: var(--ink-faint); max-width: 36ch; }
   figcaption { margin-top: 0.75rem; font-size: 0.8125rem; line-height: 1.55; color: var(--ink-muted); }
-
-  /* Selo discreto para conteúdo exploratório ------------------------------------ */
-  .badge-future {
-    position: absolute;
-    top: 0.875rem;
-    left: 0.875rem;
-    font-size: 0.6875rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-    border: 1px solid var(--rule);
-    border-radius: 999px;
-    padding: 0.3125rem 0.625rem;
-    background: var(--ground);
-  }
 
   /* Destaque editorial ---------------------------------------------------------- */
   .pull {
     border-left: 2px solid var(--rule);
     padding-left: 1.5rem;
+    margin-top: 2.5rem;
+    font-size: clamp(1.125rem, 2.2vw, 1.5rem);
     font-weight: 600;
     letter-spacing: -0.015em;
     line-height: 1.35;
@@ -145,17 +149,7 @@
   }
   .chain .sep { color: var(--ink-faint); }
 
-  /* Legenda de sinalização ------------------------------------------------------- */
-  .signal-list { display: grid; gap: 0.875rem; }
-  .signal-list dt {
-    font-size: 0.6875rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--ink);
-    font-weight: 600;
-  }
-  .signal-list dd { margin: 0.25rem 0 0; color: var(--ink-muted); font-size: 0.9375rem; line-height: 1.6; }
-
+  /* Sinal de urgência ----------------------------------------------------------- */
   .dot {
     display: inline-block;
     width: 0.4375rem;
@@ -171,16 +165,56 @@
     50%      { opacity: 0.25; }
   }
 
-  /* Hoje / visão futura ----------------------------------------------------------- */
-  .horizon { border-top: 1px solid var(--rule); padding-top: 1.25rem; }
-  .horizon-label {
-    font-size: 0.6875rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
+  /* Dimensão do desafio ----------------------------------------------------------- */
+  .dimensions { margin: 0; display: grid; gap: 0 2rem; }
+  .dimensions > div { border-top: 1px solid var(--rule); padding: 0.875rem 0 1.125rem; }
+  .dimensions dt { font-weight: 600; font-size: 0.9375rem; line-height: 1.4; color: var(--ink); }
+  .dimensions dd { margin: 0.25rem 0 0; font-size: 0.9375rem; line-height: 1.5; color: var(--ink-muted); }
+  @media (min-width: 640px) { .dimensions { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1024px) { .dimensions { grid-template-columns: repeat(3, 1fr); } }
+  .note { margin-top: 1.25rem; font-size: 0.8125rem; line-height: 1.55; color: var(--ink-muted); }
+
+  /* Atuação e contribuições: duas colunas ------------------------------------------ */
+  .scope { display: grid; gap: 2rem; margin-top: 2rem; }
+  .scope ul { list-style: none; margin: 0; padding: 0; }
+  .scope li {
+    border-top: 1px solid var(--rule);
+    padding: 0.75rem 0;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--ink-muted);
   }
+  @media (min-width: 768px) { .scope { grid-template-columns: 1fr 1fr; gap: 3rem; } }
+
+  /* Linhas de leitura: termo e explicação ------------------------------------------- */
+  .rows { margin: 2rem 0 0; border-bottom: 1px solid var(--rule); }
+  .rows > div {
+    display: grid;
+    gap: 0.25rem 1.5rem;
+    border-top: 1px solid var(--rule);
+    padding: 0.875rem 0;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+  .rows dt { font-weight: 600; color: var(--ink); }
+  .rows dd { margin: 0; color: var(--ink-muted); }
+  @media (min-width: 640px) { .rows > div { grid-template-columns: 11rem minmax(0, 1fr); } }
+
+  /* Maturidade: quanto menos definido, mais aberto o traço ---------------------------- */
+  .maturity { margin: 2.5rem 0 0; display: grid; gap: 2rem; }
+  .maturity > div { border-top: 2px solid var(--ink); padding-top: 1rem; }
+  .maturity > .is-progress { border-top-color: var(--ink-faint); }
+  .maturity > .is-concept { border-top: 2px dashed var(--ink-faint); }
+  .maturity > .is-future { border-top: 2px dotted var(--ink-faint); }
+  .maturity dt { font-weight: 600; font-size: 0.9375rem; line-height: 1.4; color: var(--ink); }
+  .maturity dd { margin: 0.375rem 0 0; font-size: 0.9375rem; line-height: 1.55; color: var(--ink-muted); }
+  @media (min-width: 640px) { .maturity { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1024px) { .maturity { grid-template-columns: repeat(4, 1fr); } }
 
   .prose { color: var(--ink-muted); line-height: 1.7; }
+  /* Títulos e textos das seções vão até a borda direita das imagens */
+  section[aria-labelledby] h2 { text-wrap: wrap; line-height: 1.05; }
+  figcaption .link-quiet { white-space: nowrap; }
   .prose p + p { margin-top: 1.125rem; }
   .prose ul { margin: 1.125rem 0 0; padding-left: 1.125rem; }
   .prose li + li { margin-top: 0.4375rem; }
@@ -191,10 +225,10 @@
     .dot-pulse { animation: none !important; opacity: 1 !important; }
   }
 </style>
-<meta content="Evoluindo jornadas de Estudantes e Professores para ampliar autonomia e interação no mobile, com acessibilidade desde a concepção e menos dependência dos padrões da Web." name="description"/>
+<meta content="Redesenho de jornadas educacionais complexas para uma experiência mobile mais autônoma, acessível e escalável, considerando diferentes perfis, dispositivos e contextos de uso." name="description"/>
 <meta content="website" property="og:type"/>
-<meta content="iônica V3 APP (FTD Educação) — Rê Trocoli" property="og:title"/>
-<meta content="Evoluindo jornadas de Estudantes e Professores para ampliar autonomia e interação no mobile, com acessibilidade desde a concepção e menos dependência dos padrões da Web." property="og:description"/>
+<meta content="iônica V3: Evolução de um ecossistema educacional mobile — Rê Trocoli" property="og:title"/>
+<meta content="Redesenho de jornadas educacionais complexas para uma experiência mobile mais autônoma, acessível e escalável, considerando diferentes perfis, dispositivos e contextos de uso." property="og:description"/>
 <meta content="pt_BR" property="og:locale"/>
 <meta content="#F8F9FA" name="theme-color"/>
 <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231A1A1A'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Inter,Arial,sans-serif' font-weight='600' font-size='30' fill='%23F8F9FA'%3ERT%3C/text%3E%3C/svg%3E" rel="icon"/>
@@ -212,189 +246,169 @@
 <!-- Hero ----------------------------------------------------------------------- -->
 <section class="rule-top pt-10 pb-12 sm:pt-14 sm:pb-16 lg:pt-20 lg:pb-20">
 <p class="label mb-8 sm:mb-10">FTD Educação · Product Design</p>
-<h1 class="display text-[clamp(2.25rem,6vw,4.25rem)] max-w-[18ch]">
-      iônica V3: uma experiência cada vez mais pensada como APP
+<h1 class="display text-[clamp(2.25rem,6vw,4.25rem)] max-w-[24ch]">
+      iônica V3 — Evolução de um ecossistema educacional mobile
     </h1>
 <p class="mt-8 sm:mt-10 max-w-[58ch] text-[clamp(1.0625rem,1.5vw,1.375rem)] leading-[1.6]" style="color: var(--ink-muted);">
-      Evoluindo jornadas de Estudantes e Professores para ampliar autonomia e interação no mobile,
-      com acessibilidade desde a concepção e menos dependência dos padrões da Web.
+      Redesenho de jornadas educacionais complexas para uma experiência mobile mais autônoma,
+      acessível e escalável, considerando diferentes perfis, dispositivos e contextos de uso.
     </p>
 <p class="mono mt-8 text-[0.8125rem] leading-[1.7]" style="color: var(--ink-faint);">
       FTD Educação · Product Designer Sênior · APP · 2026 · Em evolução
     </p>
 </section>
-<!-- 01 — Evoluir o que já existe ------------------------------------------------- -->
-<section aria-labelledby="evoluir" class="rule-top pt-14 sm:pt-20">
-<div class="grid gap-x-16 gap-y-7 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)]">
+<!-- Dimensão do desafio ----------------------------------------------------------- -->
+<section aria-label="Dimensão do desafio" class="rule-top py-10 sm:py-14">
+<p class="label mb-8">Dimensão do desafio</p>
+<dl class="dimensions">
 <div>
-<p class="label mono mb-5">01</p>
-<h2 class="display text-[clamp(1.75rem,3.6vw,2.5rem)] max-w-[16ch]" id="evoluir">
-          Evoluir o que já existe
-        </h2>
+<dt>Multiperfil</dt>
+<dd>Estudante, Professor e Gestor como públicos do ecossistema</dd>
 </div>
-<div class="prose max-w-[58ch] text-[1rem] sm:text-[1.0625rem]">
-<p>
-          A iônica é uma plataforma educacional utilizada por diferentes perfis, incluindo
-          Estudante, Professor e Gestor, em experiências que acontecem na Web e no APP.
-        </p>
-<p>
-          Na versão atual do APP, o Estudante já consegue consultar notas e realizar Atividades,
-          mas a experiência de Atividades é mais simples.
-        </p>
-<p>
-          A V3 parte dessa base para construir uma experiência mais completa: reorganiza a forma de
-          encontrar e acompanhar atividades, trabalha diferentes estados e prazos e incorpora novas
-          possibilidades de interação com professores.
-        </p>
-<p>
-          O objetivo não é simplesmente reproduzir a Web em uma tela menor. É fazer com que a
-          experiência seja cada vez mais pensada como APP.
-        </p>
+<div>
+<dt>Multidispositivo</dt>
+<dd>Smartphones, tablets e Chromebook</dd>
 </div>
+<div>
+<dt>Acessibilidade</dt>
+<dd>Ampliação de texto em 100%, 150% e 200%</dd>
 </div>
-<p class="pull mt-12 sm:mt-14 max-w-[46ch] text-[clamp(1.125rem,2.2vw,1.5rem)]">
-      O APP atual já permite consultar notas e realizar Atividades. A V3 evolui essa base para uma
-      experiência mais completa, acessível e própria do contexto mobile.
+<div>
+<dt>Adaptabilidade</dt>
+<dd>Modo claro e modo escuro</dd>
+</div>
+<div>
+<dt>Regras de negócio</dt>
+<dd>Prazos, entregas, correções, notas, feedback e interações</dd>
+</div>
+<div>
+<dt>Dependências de produto</dt>
+<dd>Experiências existentes, evolução da Web e roadmap mobile</dd>
+</div>
+</dl>
+<p class="note">
+      Dimensões consideradas no projeto. A V3 APP está em evolução, e nem todas as jornadas de
+      todos os perfis foram projetadas ou entregues no APP.
     </p>
+</section>
+<!-- 01 · Evoluir o que já existe -->
+<section aria-labelledby="evoluir" class="rule-top pt-14 sm:pt-20 lg:pt-28">
+<div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
+<span class="mono label lg:pt-2">01</span>
+<div>
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="evoluir">Evoluir o que já existe</h2>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>A iônica é uma plataforma educacional usada por Estudantes, Professores e Gestores, na Web e no APP. A V3 parte de um produto em uso, com funcionalidades, regras de negócio e padrões já estabelecidos. No APP atual, o Estudante já consulta notas e realiza Atividades, em uma experiência mais simples.</p>
+<p>O desafio não era criar um aplicativo do zero nem adaptar a Web para uma tela menor. Era ampliar o que o APP permite fazer, respondendo às necessidades de cada contexto de uso, sem perder a consistência com o restante do ecossistema.</p>
+</div>
+</div>
+</div>
 <!-- IMAGEM 01 -->
-<figure class="mt-12 sm:mt-16">
-<div class="shot" style="aspect-ratio: 2240 / 1420;">
+<figure class="mt-10 sm:mt-14">
+<div class="shot">
 <img alt="Comparação entre a experiência atual e a evolução da iônica V3 no APP." src="img/ionica-01-atual-v3.png"/>
 </div>
-<figcaption>O ponto de partida já existente e o que a V3 evolui a partir dele.</figcaption>
+<figcaption>À esquerda, o APP atual. À direita, a V3: um novo widget de Atividades na Home, a área de Atividades aberta em “Para entregar” e uma tab bar com textos e ícones maiores e mais escuros.
+        <a class="link-quiet" href="img/ionica-01-atual-v3.png" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
 </figure>
 </section>
-<!-- 02 — A Web era referência ------------------------------------------------------ -->
-<section aria-labelledby="web-referencia" class="pt-16 sm:pt-24 lg:pt-28">
-<div class="grid gap-x-16 gap-y-7 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)]">
+<!-- 02 · A Web era uma referência, não a solução -->
+<section aria-labelledby="web-referencia" class="pt-16 sm:pt-24 lg:pt-32">
+<div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
+<span class="mono label lg:pt-2">02</span>
 <div>
-<p class="label mono mb-5">02</p>
-<h2 class="display text-[clamp(1.75rem,3.6vw,2.5rem)] max-w-[16ch]" id="web-referencia">
-          A Web era uma referência, não a solução
-        </h2>
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="web-referencia">A Web era uma referência, não a solução</h2>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>A evolução da Web V3 é conduzida por outra frente, com roadmap próprio. Para o APP, isso cria uma dependência e uma pergunta: o que precisa mudar para que essa jornada funcione bem como uma experiência de APP?</p>
+<p>O Discovery começou por separar o que já estava implementado do que existia apenas como proposta. Comparei o APP atual, a Web atual e a V3, mapeei dependências entre os roadmaps, analisei padrões e componentes existentes e identifiquei gaps e inconsistências. Só então fazia sentido reconsiderar arquitetura, hierarquia e interação para o mobile.</p>
 </div>
-<div class="prose max-w-[58ch] text-[1rem] sm:text-[1.0625rem]">
-<p>
-          A evolução da Web V3 é conduzida por outra frente. No APP, meu trabalho utiliza os fluxos
-          da Web como referência quando necessário, mas exige uma nova leitura da experiência.
-        </p>
-<p>O Discovery começou pelo entendimento:</p>
-<ul>
-<li>do que já estava implementado;</li>
-<li>do que existia apenas como proposta;</li>
-<li>das diferenças entre APP atual, Web atual e V3;</li>
-<li>das dependências do roadmap da Web;</li>
-<li>dos padrões e componentes existentes;</li>
-<li>da aderência desses fluxos ao contexto mobile;</li>
-<li>de gaps e inconsistências.</li>
-</ul>
-<p>O trabalho não era “responsivizar” telas.</p>
+<p class="pull">Paridade funcional não significa paridade de experiência.</p>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>A partir dessa leitura, cada parte da experiência passou por uma avaliação crítica:</p>
+</div>
+<dl class="rows">
+<div>
+<dt>Preservar</dt>
+<dd>Os momentos que organizam Atividades também na Web: Para entregar, Para refazer, Entregues e Agendadas.</dd>
+</div>
+<div>
+<dt>Transformar</dt>
+<dd>A entrada da área, o espaço ocupado pelo topo e as abas de Entregues. Na Web responsiva, só a aba ativa mostra ícone e texto. No APP, todas mantêm os dois.</dd>
+</div>
+<div>
+<dt>Conceber para o APP</dt>
+<dd>Topo e rodapé que se retraem durante a leitura, cronômetro flutuante e, no Mural, uma área para respostas do Professor direcionadas a um Estudante.</dd>
+</div>
+</dl>
 </div>
 </div>
-<p class="pull mt-12 sm:mt-14 max-w-[42ch] text-[clamp(1.25rem,2.4vw,1.75rem)]">
-      O que precisa mudar para que essa jornada funcione bem como uma experiência de APP?
-    </p>
 <!-- IMAGEM 02 -->
-<figure class="mt-12 sm:mt-16">
-<div class="shot" style="aspect-ratio: 2240 / 1260;">
+<figure class="mt-10 sm:mt-14">
+<div class="shot">
 <img alt="A experiência web, já mais ampla, ao lado da V3 do APP que leva essa visibilidade para o mobile." src="img/ionica-02-web-para-app.png"/>
 </div>
-<figcaption>A experiência web já havia evoluído, ganhando mais visibilidade sobre prazos e atividades. A V3 do APP leva essa experiência ampliada para o mobile, que antes ficava restrito a apenas “fazer” a atividade.</figcaption>
+<figcaption>A mesma área de Atividades na Web responsiva e na V3 do APP. A Web abre com contadores e atalhos. O APP abre com as atividades que o Estudante precisa entregar.
+        <a class="link-quiet" href="img/ionica-02-web-para-app.png" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
 </figure>
 </section>
-<!-- 03 — Meu papel -------------------------------------------------------------------- -->
-<section aria-labelledby="papel" class="pt-16 sm:pt-24 lg:pt-28">
-<div class="rule-top pt-10 grid gap-x-16 gap-y-7 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)]">
+<!-- 03 · Meu papel -->
+<section aria-labelledby="papel" class="pt-16 sm:pt-24 lg:pt-32">
+<div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
+<span class="mono label lg:pt-2">03</span>
 <div>
-<p class="label mono mb-5">03</p>
-<h2 class="display text-[clamp(1.5rem,2.8vw,2rem)]" id="papel">Meu papel</h2>
+<h2 class="display text-[clamp(1.5rem,3vw,2.125rem)]" id="papel">Meu papel</h2>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>Como Product Designer Sênior, atuo na evolução da experiência mobile da iônica V3, traduzindo necessidades educacionais, regras de negócio e dependências do ecossistema em jornadas adequadas a diferentes dispositivos e contextos de uso.</p>
+<p>As decisões finais de Design da frente mobile são minhas. Elas partem de regras, padrões e dependências compartilhados com o restante do ecossistema.</p>
+</div>
+<div class="scope">
+<div>
+<p class="label mb-3">O que está sob minha responsabilidade</p>
+<ul>
+<li>Identificar gaps e oportunidades de evolução da experiência mobile</li>
+<li>Reorganizar arquitetura da informação e hierarquia das jornadas</li>
+<li>Definir navegação, padrões de interação e comportamento dos componentes</li>
+<li>Projetar os diferentes estados da interface e das atividades</li>
+<li>Definir como o layout responde à ampliação de texto, aos modos de exibição e aos dispositivos</li>
+</ul>
 </div>
 <div>
-<div class="prose max-w-[58ch] text-[1rem] sm:text-[1.0625rem]">
-<p>
-            Atuo como Product Designer Sênior na evolução da experiência do APP, revisando e
-            projetando jornadas da V3 para diferentes contextos de uso.
-          </p>
-<p>
-            Meu trabalho envolve compreender fluxos e regras existentes, identificar gaps na
-            experiência mobile, reorganizar arquitetura e hierarquia quando necessário e definir
-            navegação, interação, componentes e comportamento da interface.
-          </p>
-<p>
-            A experiência é pensada para smartphones, tablets e Chromebook, considerando também
-            modo claro, modo escuro e condições de acessibilidade como ampliação de texto em 150%
-            e 200%.
-          </p>
-<p>
-            Trabalho em parceria próxima com UX Writing durante o processo. Interface e conteúdo
-            são discutidos conjuntamente, com uma divisão clara de responsabilidade: as decisões
-            finais de Design são minhas; as decisões finais de microcopy são de UX Writing.
-          </p>
+<p class="label mb-3">O que é construído em parceria</p>
+<ul>
+<li>Interface e conteúdo, discutidos em conjunto com UX Writing, que tem a decisão final sobre microcopy</li>
+<li>Consistência com a Web V3, projetada por outra frente e usada como referência para o APP</li>
+</ul>
 </div>
-<div class="tags mt-7">
-<span class="tag">Arquitetura da informação</span>
-<span class="tag">Jornadas mobile</span>
-<span class="tag">Acessibilidade</span>
-<span class="tag">Componentes</span>
-<span class="tag">Multi-dispositivo</span>
-<span class="tag">Multiperfil</span>
 </div>
 </div>
 </div>
 </section>
-<!-- Nota de contexto — repertório anterior ao app ----------------------------------------- -->
-<aside aria-labelledby="antes-do-app" class="pt-12 sm:pt-16">
-<div class="rule-top pt-8 grid gap-x-16 gap-y-5 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)]">
+<!-- — · Um conhecimento construído antes do aplicativo -->
+<section aria-labelledby="antes-do-app" class="pt-14 sm:pt-20">
+<div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
+<span aria-hidden="true" class="mono label lg:pt-2">—</span>
 <div>
 <p class="label mb-4">Contexto</p>
-<h2 class="text-[clamp(1.125rem,1.8vw,1.375rem)] font-bold leading-[1.2] max-w-[22ch]" id="antes-do-app" style="letter-spacing: -0.015em;">
-          Um conhecimento construído antes do aplicativo
-        </h2>
-</div>
-<div class="prose max-w-[58ch] text-[0.9375rem] sm:text-[1rem]">
-<p>
-          Antes de trabalhar no aplicativo, fui responsável por melhorias e evoluções da primeira
-          versão da iônica. Acompanhei o produto em uso por meio de shadowing, mapas de calor e
-          análise dos fluxos existentes — um trabalho anterior a esta frente, não parte dela.
-        </p>
-<p>
-          Esse período me permitiu compreender melhor os comportamentos, as dificuldades e as
-          necessidades presentes na experiência. Os aprendizados acumulados ali serviram como
-          contexto para o projeto do aplicativo e ajudaram a orientar decisões da nova experiência.
-        </p>
-<!-- TODO: quando a página do case da iônica V1 existir, inserir aqui o link:
-             <p class="mt-5">
-               <a class="nav-link font-medium" href="./ionica-v1.html" style="color: var(--ink);">
-                 Conheça o case de evolução da iônica V1 <span class="arrow" aria-hidden="true">→</span>
-               </a>
-             </p>
-             Não inserir link antes de existir a rota — nada de "#" ou destino provisório. -->
+<h2 class="display text-[clamp(1.375rem,2.4vw,1.75rem)]" id="antes-do-app">Um conhecimento construído antes do aplicativo</h2>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>Antes do aplicativo, fui responsável por melhorias e evoluções da primeira versão da iônica. Naquela frente, acompanhei o produto em uso por meio de shadowing, mapas de calor e análise comportamental dos fluxos existentes.</p>
+<p>Essas atividades são anteriores à V3 APP e não validam suas soluções. O que trouxe delas foi repertório sobre comportamentos, dificuldades e necessidades do produto, que ajudou a orientar decisões da nova experiência.</p>
+<p><a class="link-quiet" href="./ionica-home.html">Conheça o case de evolução da Home&nbsp;iônica&nbsp;<span aria-hidden="true">→</span></a></p>
 </div>
 </div>
-</aside>
-<!-- 04 — Atividades --------------------------------------------------------------------- -->
+</div>
+</section>
+<!-- 04 · Atividades: de uma experiência simples para uma jornada mais completa -->
 <section aria-labelledby="atividades" class="pt-16 sm:pt-24 lg:pt-32">
-<div class="grid gap-x-16 gap-y-7 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)]">
+<div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
+<span class="mono label lg:pt-2">04</span>
 <div>
-<p class="label mono mb-5">04</p>
-<h2 class="display text-[clamp(1.75rem,3.6vw,2.5rem)] max-w-[18ch]" id="atividades">
-          Atividades: de uma experiência simples para uma jornada mais completa
-        </h2>
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="atividades">Atividades: de uma experiência simples para uma jornada mais completa</h2>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>Realizar uma atividade é só uma parte do que o Estudante faz. Antes, ele precisa encontrá-la e entender o que é urgente. Depois, acompanhar a correção, receber a nota e, em alguns casos, refazer ou conversar com o Professor.</p>
+<p>Cada momento tem uma intenção, um conjunto de regras e informações diferentes. O desafio não era fazer tudo caber em uma tela menor. Era decidir o que precisava receber atenção primeiro em cada etapa.</p>
 </div>
-<div class="prose max-w-[58ch] text-[1rem] sm:text-[1.0625rem]">
-<p>
-          O Estudante já consegue realizar Atividades no APP atual. Na V3, o desafio não é criar
-          essa capacidade do zero, mas evoluir a experiência para que o Estudante consiga
-          compreender e acompanhar melhor todo o ciclo da atividade.
-        </p>
-<p>
-          A experiência passa a considerar diferentes momentos, estados, regras, informações e
-          prazos. O desafio não era apenas fazer tudo caber em uma tela menor. Era decidir o que
-          precisava receber atenção primeiro.
-        </p>
-</div>
-</div>
-<ul aria-label="Ciclo da atividade" class="chain mt-10 sm:mt-12">
+<ul aria-label="Ciclo da atividade" class="chain mt-10">
 <li><span class="step">encontrar</span><span aria-hidden="true" class="sep">→</span></li>
 <li><span class="step">priorizar</span><span aria-hidden="true" class="sep">→</span></li>
 <li><span class="step">realizar</span><span aria-hidden="true" class="sep">→</span></li>
@@ -403,385 +417,322 @@
 <li><span class="step">receber retorno</span><span aria-hidden="true" class="sep">→</span></li>
 <li><span class="step">interagir</span></li>
 </ul>
+</div>
+</div>
 <!-- IMAGEM 03 -->
-<figure class="mt-12 sm:mt-16">
-<div class="shot" style="aspect-ratio: 2240 / 1260;">
+<figure class="mt-10 sm:mt-14">
+<div class="shot">
 <img alt="Tela de acompanhamento de questões da V3: o topo e o rodapé se retraem ao rolar, com o cronômetro flutuando discreto, até o retorno com a nota." src="img/ionica-03-jornada-atividades.png"/>
 </div>
-<figcaption>Ajustes pensados para a tela menor do app, da resposta às questões ao acompanhamento das entregas.</figcaption>
+<figcaption>Durante a resposta, topo e rodapé se retraem para dar espaço à leitura, e o cronômetro passa a flutuar de forma discreta. Depois da entrega, a mesma área mostra correção e nota.
+        <a class="link-quiet" href="img/ionica-03-jornada-atividades.png" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
 </figure>
 </section>
-<!-- 05 — Decisão 01 ------------------------------------------------------------------------ -->
+<!-- 05 · Começar pelo que precisa ser feito -->
 <section aria-labelledby="decisao-01" class="pt-16 sm:pt-24 lg:pt-32">
-<div class="rule-top pt-10 sm:pt-12 grid gap-x-16 gap-y-6 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)]">
+<div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
+<span class="mono label lg:pt-2">05</span>
 <div>
-<p class="mono label mb-4">05 · Decisão 01</p>
-<h2 class="display text-[clamp(1.5rem,2.8vw,2rem)] max-w-[18ch]" id="decisao-01">
-          Começar pelo que precisa ser feito
-        </h2>
-</div>
-<div class="prose max-w-[58ch] text-[1rem] sm:text-[1.0625rem]">
-<p>
-          Durante a estruturação da experiência, foi removida uma tela genérica de “Início” e
-          “Para entregar” passou a ser a principal entrada em Atividades.
-        </p>
-<p>
-          A arquitetura procura acompanhar o momento da jornada do Estudante em vez de simplesmente
-          reproduzir a estrutura interna do produto. Em uma experiência mobile, reduzir uma etapa
-          também aproxima o Estudante daquilo que exige sua atenção.
-        </p>
+<p class="label mb-4">Decisão 01</p>
+<h2 class="display text-[clamp(1.5rem,3vw,2.125rem)]" id="decisao-01">Começar pelo que precisa ser feito</h2>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>A estrutura de referência abria Atividades por uma tela genérica de “Início”, com contadores e atalhos. Ela acrescentava uma etapa entre o Estudante e aquilo que exigia sua atenção e, em uma tela pequena, ocupava boa parte da primeira dobra.</p>
+<p>Parti da intenção, e não da estrutura interna do produto. Removi essa tela e transformei “Para entregar” na principal entrada de Atividades. Os outros momentos da jornada continuam acessíveis pelas abas, e a visão geral permanece na Home do APP, em um widget que pode ser recolhido para manter apenas o alerta de expiração.</p>
+<p>Também reduzi os elementos do topo, para que os primeiros cards apareçam já na primeira dobra.</p>
 </div>
 </div>
-<ul aria-label="Momentos da experiência de Atividades" class="chain mt-9">
-<li><span class="step">Para entregar</span></li>
-<li><span class="step">Para refazer</span></li>
-<li><span class="step">Entregues</span></li>
-<li><span class="step">Agendadas</span></li>
-</ul>
+</div>
 <!-- IMAGEM 04 -->
 <figure class="mt-10 sm:mt-14">
-<div class="shot" style="aspect-ratio: 2240 / 1260;">
+<div class="shot">
 <img alt="Organização das Atividades da iônica V3 por momentos da jornada do Estudante: Para entregar, Para refazer, Entregues e Agendadas." src="img/ionica-04-navegacao-atividades.png"/>
 </div>
-<figcaption>Elementos do topo reduzidos para que os cards de atividades fiquem visíveis e acessíveis já na primeira dobra.</figcaption>
+<figcaption>Os quatro momentos da jornada, com a mesma estrutura. Com o topo reduzido, as atividades ganham espaço na tela.
+        <a class="link-quiet" href="img/ionica-04-navegacao-atividades.png" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
 </figure>
 </section>
-<!-- 06 — Decisão 02 --------------------------------------------------------------------------- -->
+<!-- 06 · Projetar para ser percebido antes de ser lido -->
 <section aria-labelledby="decisao-02" class="pt-16 sm:pt-24 lg:pt-32">
-<div class="rule-top pt-10 sm:pt-12 grid gap-x-16 gap-y-6 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)]">
+<div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
+<span class="mono label lg:pt-2">06</span>
 <div>
-<p class="mono label mb-4">06 · Decisão 02</p>
-<h2 class="display text-[clamp(1.5rem,2.8vw,2rem)] max-w-[18ch]" id="decisao-02">
-          Projetar para ser percebido antes de ser lido
-        </h2>
+<p class="label mb-4">Decisão 02</p>
+<h2 class="display text-[clamp(1.5rem,3vw,2.125rem)]" id="decisao-02">Projetar para ser percebido antes de ser lido</h2>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>Prazo é uma informação crítica em Atividades. Em telas pequenas, textos auxiliares e metadados têm menos presença visual e podem passar despercebidos em uma leitura rápida.</p>
+<p>Por isso, combinei cor, texto, hierarquia e movimento, dando a cada recurso uma função específica.</p>
 </div>
-<div class="prose max-w-[58ch] text-[1rem] sm:text-[1.0625rem]">
-<p>
-          Prazo é uma informação crítica dentro de Atividades. Em telas pequenas, textos auxiliares
-          e metadados possuem menor presença visual e podem passar despercebidos durante uma
-          leitura rápida.
-        </p>
-<p>
-          Por isso, trabalhei a cor como parte da hierarquia da experiência. O rosa passou a
-          funcionar como sinal visual associado às atividades ativas e que ainda exigem uma ação do
-          Estudante.
-        </p>
-<p>
-          Quando uma atividade entra em uma faixa crítica — aproximadamente 24 horas antes de
-          expirar — a tag de prazo recebe também uma bolinha pulsante, aumentando sua saliência
-          visual e chamando atenção para a urgência.
-        </p>
-<p>
-          Além da urgência, cores também comunicam o status da atividade — agendada, em correção,
-          entregue, corrigida ou expirada — reforçando o estado sem depender só do texto.
-        </p>
-</div>
-</div>
-<dl class="signal-list mt-10 sm:mt-12 max-w-[62ch]">
+<dl class="rows">
 <div>
 <dt>Rosa</dt>
-<dd>atividade ativa — existe algo a fazer</dd>
+<dd>Atividade ativa: existe algo a fazer.</dd>
 </div>
 <div>
 <dt>Tag de prazo</dt>
-<dd>informa quando termina</dd>
+<dd>Informa em texto quando a atividade termina.</dd>
 </div>
 <div>
 <dt><span aria-hidden="true" class="dot dot-pulse"></span>Bolinha pulsante</dt>
-<dd>reforça a urgência quando o prazo está crítico</dd>
+<dd>Reforça a urgência quando o prazo é crítico, a aproximadamente 24 horas da expiração.</dd>
+</div>
+<div>
+<dt>Cores de status</dt>
+<dd>Diferenciam agendada, em correção, entregue, corrigida e expirada.</dd>
 </div>
 <div>
 <dt>Texto</dt>
-<dd>mantém a informação explícita</dd>
+<dd>Mantém prazo e status explícitos em todos os casos.</dd>
 </div>
 </dl>
-<p class="pull mt-10 sm:mt-12 max-w-[40ch] text-[clamp(1.125rem,2.2vw,1.5rem)]">
-      Cor e movimento reforçam a informação. Não substituem o significado.
-    </p>
-<p class="prose mt-6 max-w-[58ch] text-[1rem] sm:text-[1.0625rem]">
-      A informação de prazo não depende exclusivamente da cor ou da animação.
-    </p>
+<p class="pull">Cor e movimento reforçam a informação. Não substituem o significado.</p>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>O sinal também funciona fora da lista. O mesmo rosa identifica o alerta de expiração na Home e as novas postagens do Professor no Mural, criando uma associação visual entre diferentes áreas do APP.</p>
+</div>
+</div>
+</div>
 <!-- IMAGEM 05 -->
-<figure class="mt-12 sm:mt-16">
-<div class="shot" style="aspect-ratio: 2240 / 990;">
+<figure class="mt-10 sm:mt-14">
+<div class="shot">
 <img alt="Anatomia completa da sinalização de Atividades da iônica V3: prazo (ativa, crítica) e status (agendada, em correção, entregue, corrigida, expirada)." src="img/ionica-05-sinalizacao-prazo.png"/>
 </div>
-<figcaption>A anatomia completa da sinalização: urgência de prazo e status da atividade.</figcaption>
+<figcaption>A anatomia completa da sinalização: urgência de prazo e status da atividade, sempre acompanhados de texto.
+        <a class="link-quiet" href="img/ionica-05-sinalizacao-prazo.png" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
 </figure>
 </section>
-<!-- 07 — Decisão 03 ------------------------------------------------------------------------------ -->
+<!-- 07 · Organizar a complexidade pela jornada do Estudante -->
 <section aria-labelledby="decisao-03" class="pt-16 sm:pt-24 lg:pt-32">
-<div class="rule-top pt-10 sm:pt-12 grid gap-x-16 gap-y-6 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)]">
+<div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
+<span class="mono label lg:pt-2">07</span>
 <div>
-<p class="mono label mb-4">07 · Decisão 03</p>
-<h2 class="display text-[clamp(1.5rem,2.8vw,2rem)] max-w-[18ch]" id="decisao-03">
-          Organizar a complexidade pela jornada do Estudante
-        </h2>
+<p class="label mb-4">Decisão 03</p>
+<h2 class="display text-[clamp(1.5rem,3vw,2.125rem)]" id="decisao-03">Organizar a complexidade pela jornada do Estudante</h2>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>Uma atividade pode estar disponível, agendada, entregue, em correção, corrigida ou precisar ser refeita. Também pode ter prazo, tempo de execução, nota, feedback e comentários. O produto precisa de todas essas regras. O Estudante não precisa vê-las ao mesmo tempo.</p>
+<p>A arquitetura apresenta primeiro o que representa um momento reconhecível para o Estudante. As demais informações aparecem quando se tornam relevantes:</p>
 </div>
-<div class="prose max-w-[58ch] text-[1rem] sm:text-[1.0625rem]">
-<p>
-          Por trás de “Atividades” existem diferentes estados e momentos. Uma atividade pode estar
-          disponível, agendada, entregue, em correção, corrigida ou precisar ser refeita. Também
-          pode envolver prazo, nota, feedback, comentários e diferentes regras de execução.
-        </p>
-<p>
-          O objetivo foi evitar que toda essa complexidade aparecesse simultaneamente. A
-          arquitetura apresenta primeiro aquilo que representa uma intenção ou um momento
-          reconhecível para o Estudante. Os demais estados aparecem no contexto em que se tornam
-          relevantes.
-        </p>
+<dl class="rows">
+<div>
+<dt>Para entregar</dt>
+<dd>Prazo, tempo de execução e se a atividade é avaliativa.</dd>
+</div>
+<div>
+<dt>Para refazer</dt>
+<dd>O aviso de que há uma nova chance e a data limite para o reenvio.</dd>
+</div>
+<div>
+<dt>Entregues</dt>
+<dd>A separação entre em correção e corrigidas, com a nota quando ela existe.</dd>
+</div>
+<div>
+<dt>Agendadas</dt>
+<dd>A data em que a atividade ficará disponível.</dd>
+</div>
+<div>
+<dt>Atividade corrigida</dt>
+<dd>Nota, comentários do Professor e espaço para responder.</dd>
+</div>
+</dl>
+<p class="pull">Preservar a complexidade necessária ao produto sem transferir toda essa complexidade para quem o utiliza.</p>
 </div>
 </div>
-<p class="pull mt-10 sm:mt-12 max-w-[44ch] text-[clamp(1.125rem,2.2vw,1.5rem)]">
-      Preservar a complexidade necessária ao produto sem transferir toda essa complexidade para
-      quem o utiliza.
-    </p>
 </section>
-<!-- 08 — Acessibilidade -------------------------------------------------------------------------- -->
+<!-- 08 · Acessibilidade não entra no final -->
 <section aria-labelledby="acessibilidade" class="pt-20 sm:pt-28 lg:pt-36">
-<p class="label mono mb-6">08</p>
-<h2 class="display text-[clamp(2rem,5vw,3.5rem)] max-w-[16ch]" id="acessibilidade">
-      Acessibilidade não entra no final
-    </h2>
-<div class="mt-8 sm:mt-10 grid gap-x-16 gap-y-6 lg:grid-cols-2">
-<div class="prose max-w-[54ch] text-[1.0625rem] sm:text-[1.125rem]">
-<p>
-          Acessibilidade é um dos pilares do trabalho na V3 APP. Uma experiência que funciona na
-          Web precisa ser cuidadosamente observada quando passa para telas menores.
-        </p>
-<p>
-          A ampliação afeta muito mais do que a tipografia. Títulos podem ocupar novas linhas,
-          componentes precisam acomodar mais conteúdo, metadados ganham altura e ações precisam
-          continuar disponíveis e compreensíveis.
-        </p>
-</div>
-<div class="prose max-w-[54ch] text-[1.0625rem] sm:text-[1.125rem] lg:pt-1">
-<p>
-          Minha responsabilidade como Product Designer é definir como layout, hierarquia,
-          componentes, espaçamentos e interações respondem a essas condições sem comprometer a
-          realização da tarefa. As decisões relacionadas aos textos e à microcopy são discutidas
-          conjuntamente e conduzidas por UX Writing.
-        </p>
-</div>
-</div>
-<p class="pull mt-10 sm:mt-12 max-w-[44ch] text-[clamp(1.125rem,2.2vw,1.5rem)]">
-      O que funciona na Web não necessariamente continua acessível quando cabe em uma tela menor.
-    </p>
-<div class="mt-10 sm:mt-12 grid gap-8 sm:grid-cols-2">
+<div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
+<span class="mono label lg:pt-2">08</span>
 <div>
-<p class="label mb-3">Ampliação de texto avaliada</p>
-<ul aria-label="Níveis de ampliação de texto avaliados" class="chain">
-<li><span class="step mono">100%</span><span aria-hidden="true" class="sep">→</span></li>
-<li><span class="step mono">150%</span><span aria-hidden="true" class="sep">→</span></li>
-<li><span class="step mono">200%</span></li>
-</ul>
+<h2 class="display text-[clamp(2rem,5vw,3.5rem)]" id="acessibilidade">Acessibilidade não entra no final</h2>
+<div class="prose mt-7 text-[1.0625rem] sm:text-[1.125rem]">
+<p>Acessibilidade é um dos pilares do trabalho na V3 APP. Ela participa da solução desde o início, porque o que funciona na Web não necessariamente continua acessível quando cabe em uma tela menor.</p>
+<p>Avalio a interface com o texto em 100%, 150% e 200%. Nessas condições, a pergunta deixa de ser se a letra cresceu e passa a ser se o Estudante ainda entende a tela, encontra a ação e consegue continuar a tarefa. Isso muda o comportamento de cada componente:</p>
+</div>
+<dl class="rows">
+<div>
+<dt>Componentes</dt>
+<dd>No alerta de expiração, mensagem e ação dividem a mesma linha em 100%. Em 200%, a ação passa para a linha de baixo e as duas continuam inteiras.</dd>
 </div>
 <div>
-<p class="label mb-3">A experiência também considera</p>
-<div class="tags">
-<span class="tag">Modo claro</span>
-<span class="tag">Modo escuro</span>
-<span class="tag">Smartphones</span>
-<span class="tag">Tablets</span>
-<span class="tag">Chromebook</span>
+<dt>Quebras e altura</dt>
+<dd>Os contadores crescem na vertical para acomodar o texto em mais de uma linha.</dd>
+</div>
+<div>
+<dt>Espaçamentos</dt>
+<dd>Tags que ficam lado a lado em 100% passam a ser empilhadas a partir de 150%.</dd>
+</div>
+<div>
+<dt>Hierarquia</dt>
+<dd>Alerta, contadores e lista mantêm a mesma ordem nos três tamanhos. A tela fica mais longa, mas a prioridade não muda.</dd>
+</div>
+<div>
+<dt>Ações e navegação</dt>
+<dd>Os acessos às atividades continuam visíveis em todas as ampliações. Na tab bar, textos e ícones ficaram maiores e mais escuros.</dd>
+</div>
+</dl>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>As mesmas questões se estendem a smartphones, tablets e Chromebook, em modo claro e modo escuro. Definir como layout, hierarquia e interação respondem a elas faz parte da própria solução.</p>
 </div>
 </div>
 </div>
 <!-- IMAGEM 07 -->
-<figure class="mt-12 sm:mt-16">
-<div class="shot" style="aspect-ratio: 2240 / 1544;">
+<figure class="mt-10 sm:mt-14">
+<div class="shot">
 <img alt="Bloco de Atividades da Home em 100%, 150% e 200% de ampliação de texto." src="img/ionica-07-ampliacao.png"/>
 </div>
-<figcaption>A ampliação muda o layout, não só a tipografia.</figcaption>
+<figcaption>O bloco de Atividades da Home em 100%, 150% e 200%. A ampliação muda o layout, não só a tipografia.
+        <a class="link-quiet" href="img/ionica-07-ampliacao.png" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
 </figure>
 </section>
-<!-- 09 — Além do happy path ------------------------------------------------------------------------ -->
+<!-- 09 · Projetar além do happy path -->
 <section aria-labelledby="happy-path" class="pt-16 sm:pt-24 lg:pt-32">
-<div class="grid gap-x-16 gap-y-7 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)]">
+<div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
+<span class="mono label lg:pt-2">09</span>
 <div>
-<p class="label mono mb-5">09</p>
-<h2 class="display text-[clamp(1.75rem,3.6vw,2.5rem)] max-w-[16ch]" id="happy-path">
-          Projetar além do happy path
-        </h2>
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="happy-path">Projetar além do happy path</h2>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>A conexão cai, a busca não encontra nada, o conteúdo demora a carregar. Esses momentos fazem parte do uso e precisam de tanta orientação quanto o fluxo ideal.</p>
+<p>Nos estados de Atividades, o título, as abas e a navegação principal permanecem no lugar. O Estudante continua sabendo onde está e pode seguir por outro caminho. O carregamento antecipa a estrutura da tela, e os estados de erro e de ausência de resultados explicam o que aconteceu.</p>
+<p>Os mesmos cenários são considerados no Mural, para manter um comportamento previsível entre jornadas.</p>
 </div>
-<div class="prose max-w-[58ch] text-[1rem] sm:text-[1.0625rem]">
-<p>
-          A experiência também precisa funcionar quando o cenário não é o ideal. Os fluxos
-          consideram diferentes estados da interface, como carregamento, ausência de conteúdo e
-          erros, além dos diferentes estados das próprias atividades.
-        </p>
-<p>
-          O objetivo é manter orientação e continuidade mesmo quando a experiência sai do caminho
-          principal.
-        </p>
 </div>
 </div>
 <!-- IMAGEM 08 -->
-<figure class="mt-12 sm:mt-16">
-<div class="shot" style="aspect-ratio: 2240 / 1260;">
+<figure class="mt-10 sm:mt-14">
+<div class="shot">
 <img alt="Estados da tela de Atividades: conteúdo, erro de internet, vazio e carregamento (lazy loading)." src="img/ionica-08-estados-interface.png"/>
 </div>
+<figcaption>Conteúdo, erro de conexão, busca sem resultados e carregamento: a estrutura de navegação se mantém nos quatro estados.
+        <a class="link-quiet" href="img/ionica-08-estados-interface.png" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
 </figure>
 </section>
-<!-- 10 — Mural -------------------------------------------------------------------------------------- -->
+<!-- 10 · Mural: evoluir a interação dentro das Salas -->
 <section aria-labelledby="mural" class="pt-16 sm:pt-24 lg:pt-32">
-<div class="grid gap-x-16 gap-y-7 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)]">
+<div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
+<span class="mono label lg:pt-2">10</span>
 <div>
-<p class="label mono mb-5">10</p>
-<h2 class="display text-[clamp(1.75rem,3.6vw,2.5rem)] max-w-[16ch]" id="mural">
-          Mural: evoluir a interação dentro das Salas
-        </h2>
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="mural">Mural: evoluir a interação dentro das Salas</h2>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>O Mural já existia no APP. Na V3, ele amplia a comunicação entre Professor e Estudante dentro das Salas, e cada ação de um perfil tem consequência na experiência do outro.</p>
+<p>O fluxo do Professor contempla criar, editar e excluir postagens, responder e acompanhar interações. O Estudante encontra as novas postagens sinalizadas, comenta com texto e anexos e pode editar ou excluir o que escreveu.</p>
+<p>No APP, a resposta do Professor a um Estudante aparece em uma área restrita, sinalizada na própria conversa. Quem escreve e quem lê sabe quem pode ver a mensagem.</p>
 </div>
-<div class="prose max-w-[58ch] text-[1rem] sm:text-[1.0625rem]">
-<p>
-          Enquanto Atividades evolui uma jornada já existente para o Estudante, o Mural parte de
-          uma experiência que também já existia no APP e amplia suas possibilidades dentro das
-          Salas.
-        </p>
-<p>
-          Na V3, o Mural evolui a comunicação entre Professor e Estudante. Para o Professor, o
-          fluxo contempla ações como criar uma postagem, responder, editar, excluir e acompanhar
-          interações dentro de uma Sala. Para o Estudante, o Mural amplia as possibilidades de
-          interação com o Professor dentro do contexto escolar.
-        </p>
-<p>
-          Essa frente também considera diferentes tipos de conteúdo, respostas e estados como
-          carregamento, vazio e erro.
-        </p>
 </div>
 </div>
 <!-- IMAGEM 09 -->
-<figure class="mt-12 sm:mt-16">
-<div class="shot" style="aspect-ratio: 2240 / 1260;">
-<img alt="Fluxo do Mural na iônica V3: postagens do professor, comentários, resposta restrita e edição/exclusão." src="img/ionica-09-mural.png"/>
+<figure class="mt-10 sm:mt-14">
+<div class="shot">
+<img alt="Mural da iônica V3 na visão do Estudante: postagens do professor, lista de comentários com resposta restrita, comentário com anexo e edição ou exclusão." src="img/ionica-09-mural.png"/>
 </div>
+<figcaption>O Mural na visão do Estudante: postagens do Professor, comentários com resposta restrita, envio de anexos e opções de edição e exclusão.
+        <a class="link-quiet" href="img/ionica-09-mural.png" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
 </figure>
 </section>
-<!-- 11 — Comentários (microcase) ----------------------------------------------------------------------- -->
+<!-- 11 · Comentários no contexto da Atividade -->
 <section aria-labelledby="comentarios" class="pt-16 sm:pt-24 lg:pt-28">
-<div class="rule-top pt-10 grid gap-x-16 gap-y-6 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)]">
+<div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
+<span class="mono label lg:pt-2">11</span>
 <div>
-<p class="label mono mb-4">11</p>
-<h2 class="display text-[clamp(1.375rem,2.4vw,1.75rem)] max-w-[20ch]" id="comentarios">
-          Comentários no contexto da Atividade
-        </h2>
+<h2 class="display text-[clamp(1.5rem,3vw,2.125rem)]" id="comentarios">Comentários no contexto da Atividade</h2>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>A comunicação também acontece dentro da própria atividade. O desafio era permitir a conversa sem desconectá-la da tarefa que a motivou.</p>
+<p>O acesso aos comentários fica na atividade, junto da nota e das questões. O Estudante lê o retorno do Professor e responde sem perder a relação com o que realizou. A correção deixa de ser o fim da jornada e pode abrir uma nova interação.</p>
 </div>
-<div class="prose max-w-[58ch] text-[0.9375rem] sm:text-[1rem]">
-<p>
-          A interação também acontece dentro da própria jornada de Atividades. Comentários precisam
-          coexistir com o conteúdo que o Estudante está realizando sem transformar a conversa em
-          uma experiência completamente desconectada da tarefa.
-        </p>
-<p>
-          A solução considera os comentários como parte do contexto da Atividade, permitindo
-          consultar a conversa e participar dela mantendo a relação com aquilo que está sendo
-          realizado. As decisões de interação e comportamento da interface pertencem ao trabalho de
-          Design; as decisões finais de microcopy pertencem a UX Writing.
-        </p>
 </div>
 </div>
 <!-- IMAGEM 10 -->
-<figure class="mt-12 sm:mt-16">
-<div class="shot" style="aspect-ratio: 2240 / 1260;">
+<figure class="mt-10 sm:mt-14">
+<div class="shot">
 <img alt="Comentários dentro de uma Atividade da iônica V3: atividade corrigida, comentário do professor e resposta do estudante." src="img/ionica-10-comentarios.png"/>
 </div>
+<figcaption>Da atividade corrigida ao comentário do Professor e à resposta do Estudante, sem sair do contexto da atividade.
+        <a class="link-quiet" href="img/ionica-10-comentarios.png" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
 </figure>
 </section>
-<!-- 12 — Cada vez mais APP -------------------------------------------------------------------------------- -->
+<!-- 12 · Cada vez mais APP -->
 <section aria-labelledby="mais-app" class="pt-16 sm:pt-24 lg:pt-32">
-<div class="grid gap-x-16 gap-y-7 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)]">
+<div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
+<span class="mono label lg:pt-2">12</span>
 <div>
-<p class="label mono mb-5">12</p>
-<h2 class="display text-[clamp(1.75rem,3.6vw,2.5rem)] max-w-[14ch]" id="mais-app">
-          Cada vez mais APP
-        </h2>
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="mais-app">Cada vez mais APP</h2>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>Pensar especificamente no mobile também abre possibilidades que não teriam origem na Web. Se o prazo é uma informação crítica, ela poderia acompanhar o Estudante mesmo quando o APP está fechado.</p>
+<p>Explorei essa ideia em dois conceitos: Live Activities na tela bloqueada, para acompanhar uma atividade do prazo à nota, e um widget na tela inicial do celular, com as próximas entregas. São extensões da mesma lógica de sinalização usada na interface, em outro contexto do dispositivo.</p>
 </div>
-<div class="prose max-w-[58ch] text-[1rem] sm:text-[1.0625rem]">
-<p>
-          À medida que a iônica ganha novas capacidades no APP, também surgem oportunidades de
-          explorar recursos próprios do dispositivo, em vez de reproduzir padrões originados na
-          Web.
-        </p>
-<p>
-          Uma das ideias em exploração é utilizar Live Activities para ajudar o Estudante a
-          acompanhar atividades com prazo. A mesma necessidade que hoje orienta a sinalização de
-          urgência dentro da interface poderia, futuramente, acompanhar o Estudante no contexto do
-          próprio dispositivo e ajudá-lo a perceber que uma atividade está próxima de expirar.
-        </p>
+<dl class="maturity">
+<div>
+<dt>Experiência existente</dt>
+<dd>O APP atual permite consultar notas, realizar Atividades e acessar o Mural.</dd>
 </div>
+<div class="is-progress">
+<dt>Evolução em desenvolvimento</dt>
+<dd>Atividades para Estudante, comentários e ampliação do Mural nas Salas.</dd>
 </div>
-<div class="mt-10 sm:mt-12 grid gap-8 sm:gap-12 md:grid-cols-2">
-<div class="horizon">
-<p class="horizon-label mb-3">Hoje</p>
-<p class="text-[1rem] sm:text-[1.0625rem] leading-[1.7] max-w-[36ch]" style="color: var(--ink-muted);">
-          Prazo e urgência são sinalizados dentro da iônica.
-        </p>
+<div class="is-concept">
+<dt>Exploração conceitual</dt>
+<dd>Live Activities e widgets. Não foram implementados nem aprovados, e não são compromisso de roadmap.</dd>
 </div>
-<div class="horizon">
-<p class="horizon-label mb-3">Visão futura</p>
-<p class="text-[1rem] sm:text-[1.0625rem] leading-[1.7] max-w-[36ch]" style="color: var(--ink-muted);">
-          Explorar recursos do dispositivo para acompanhar atividades com prazo também fora da tela
-          principal do APP.
-        </p>
+<div class="is-future">
+<dt>Visão futura</dt>
+<dd>Mais autonomia para Professor e Gestor, como gerenciar Salas e criar Atividades no APP.</dd>
+</div>
+</dl>
 </div>
 </div>
 <!-- IMAGEM 11 -->
-<figure class="mt-12 sm:mt-16">
-<div class="shot" style="aspect-ratio: 2240 / 1260;">
-<span class="badge-future">Exploração / visão futura</span>
+<figure class="mt-10 sm:mt-14">
+<div class="shot">
 <img alt="Exploração conceitual de recursos nativos do dispositivo: Live Activity na tela de bloqueio (prazo chegando, crítico, entregue, corrigido) e widget de Atividades na home screen." src="img/ionica-11-live-activities.png"/>
 </div>
-<figcaption>Exploração conceitual — não é uma funcionalidade implementada.</figcaption>
+<figcaption><strong style="color: var(--ink); font-weight: 600;">Exploração conceitual.</strong> Live Activity em quatro momentos da atividade e widget em dois tamanhos. Não são funcionalidades implementadas.
+        <a class="link-quiet" href="img/ionica-11-live-activities.png" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
 </figure>
 </section>
-<!-- 13 — Continua evoluindo ---------------------------------------------------------------------------------- -->
+<!-- 13 · Um produto que continua evoluindo -->
 <section aria-labelledby="evoluindo" class="pt-16 sm:pt-24 lg:pt-32">
-<div class="grid gap-x-16 gap-y-7 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)]">
+<div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
+<span class="mono label lg:pt-2">13</span>
 <div>
-<p class="label mono mb-5">13</p>
-<h2 class="display text-[clamp(1.75rem,3.6vw,2.5rem)] max-w-[16ch]" id="evoluindo">
-          Um produto que continua evoluindo
-        </h2>
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="evoluindo">Um produto que continua evoluindo</h2>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>A V3 APP ainda está em evolução, e não há resultados de uso consolidados para apresentar. O que já é possível mostrar é a contribuição do design para essa construção.</p>
 </div>
-<div class="prose max-w-[58ch] text-[1rem] sm:text-[1.0625rem]">
-<p>
-          A V3 APP ainda está em evolução. O trabalho avança em experiências como Atividades para
-          Estudante, comentários e evolução do Mural em Salas, enquanto outras capacidades fazem
-          parte da direção futura do produto.
-        </p>
-<p>
-          A visão é ampliar progressivamente a autonomia dos diferentes perfis e aproximar cada vez
-          mais a experiência das características próprias de um APP. Possibilidades futuras incluem
-          maior autonomia para Professor e Gestor, como gerenciamento de Salas e criação de
-          Atividades.
-        </p>
+<div class="scope">
+<div>
+<p class="label mb-3">Contribuições de design até aqui</p>
+<ul>
+<li>Nova arquitetura de Atividades, organizada pelos momentos da jornada</li>
+<li>Comportamentos específicos para mobile durante a leitura e a resposta</li>
+<li>Sinalização de prazos e status aplicada em diferentes áreas do APP</li>
+<li>Mais possibilidades de interação entre Professor e Estudante</li>
+<li>Estados de interface e ampliação de texto considerados desde a concepção</li>
+<li>Exploração de recursos próprios do dispositivo</li>
+</ul>
+</div>
+<div>
+<p class="label mb-3">Benefícios esperados</p>
+<ul>
+<li>Mais autonomia para o Estudante acompanhar o ciclo da atividade</li>
+<li>Prazos e pendências mais fáceis de perceber</li>
+<li>Continuidade entre fazer a atividade, receber retorno e conversar sobre ela</li>
+<li>Uma experiência utilizável em diferentes condições de leitura e dispositivos</li>
+</ul>
 </div>
 </div>
-<p class="pull mt-12 sm:mt-14 max-w-[52ch] text-[clamp(1.125rem,2.2vw,1.5rem)]">
-      Não se trata de buscar paridade com a Web tela por tela. Trata-se de decidir o que faz
-      sentido levar, o que precisa ser transformado e o que pode nascer especificamente para uma
-      experiência de APP.
-    </p>
+<p class="note">Entregas dentro do prazo, atividades refeitas e respostas a comentários são indicadores que podem ser acompanhados quando a experiência estiver em uso.</p>
+</div>
+</div>
 </section>
-<!-- 14 — O que estou levando ------------------------------------------------------------------------------------ -->
+<!-- 14 · Adaptar uma experiência para mobile não é reduzir uma interface. É reconsiderar prioridades. -->
 <section aria-labelledby="aprendizado" class="pt-16 sm:pt-24 lg:pt-32">
-<div class="rule-top pt-10 sm:pt-12">
-<p class="label mb-6">O que estou levando deste trabalho</p>
-<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)] max-w-[24ch]" id="aprendizado">
-        Adaptar uma experiência para mobile não é reduzir uma interface. É reconsiderar
-        prioridades.
-      </h2>
-<div class="prose mt-8 max-w-[62ch] text-[1rem] sm:text-[1.0625rem]">
-<p>
-          A iônica V3 reforçou para mim que espaço reduzido, acessibilidade, contexto de uso e
-          capacidades do dispositivo não são restrições que entram depois da solução. São parte
-          daquilo que define a solução.
-        </p>
-<p>
-          Em um produto complexo e multiperfil, evoluir o APP também significa equilibrar o que já
-          existe, o que vem de outras plataformas e aquilo que pode nascer especificamente para uma
-          experiência mobile.
-        </p>
+<div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
+<span class="mono label lg:pt-2">14</span>
+<div>
+<p class="label mb-4">O que estou levando deste trabalho</p>
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="aprendizado">Adaptar uma experiência para mobile não é reduzir uma interface. É reconsiderar prioridades.</h2>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>Evoluir a experiência mobile da iônica exige compreender o ecossistema existente, identificar o que precisa ser preservado e reconsiderar aquilo que não responde adequadamente ao contexto de uso. Nesse ecossistema, perfis, plataformas, dependências e regras de negócio fazem parte de cada decisão.</p>
+<p>Espaço, acessibilidade, interação e capacidades do dispositivo não são restrições consideradas depois da solução. São elementos que participam da própria definição do produto.</p>
+<p>O desafio é construir uma experiência consistente com o ecossistema educacional, mas com identidade e comportamento próprios do contexto mobile.</p>
+</div>
 </div>
 </div>
 </section>
