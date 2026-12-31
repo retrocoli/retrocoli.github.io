@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Tutor Socrático: IA para ensinar a pensar — Rê Trocoli</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --ground:      #F8F9FA;
+    --ground-soft: #F1F2F4;
+    --ink:         #1A1A1A;
+    --ink-muted:   #6A6F76;
+    --ink-faint:   #9AA0A7;
+    --rule:        #DFE2E6;
+    --accent:      #2E4A62;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground:      #131517;
+      --ground-soft: #191C1F;
+      --ink:         #ECEDEF;
+      --ink-muted:   #949AA2;
+      --ink-faint:   #6B7178;
+      --rule:        #2A2E33;
+      --accent:      #93B4CE;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --ground:      #131517;
+    --ground-soft: #191C1F;
+    --ink:         #ECEDEF;
+    --ink-muted:   #949AA2;
+    --ink-faint:   #6B7178;
+    --rule:        #2A2E33;
+    --accent:      #93B4CE;
+  }
+
+  body {
+    background: var(--ground);
+    color: var(--ink);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .mono {
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .label {
+    font-size: 0.6875rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  h1, h2, h3 { text-wrap: balance; }
+
+  .display { font-weight: 700; letter-spacing: -0.035em; line-height: 0.96; }
+
+  .rule-top { border-top: 1px solid var(--rule); }
+
+  /* Quiet inline links ---------------------------------------------------- */
+  .link-quiet {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 1px;
+    transition: color 200ms ease, border-color 200ms ease;
+  }
+  .link-quiet:hover { color: var(--accent); border-color: var(--accent); }
+  .link-quiet:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* Navegação ---------------------------------------------------------------- */
+  .nav-link { color: var(--ink-muted); text-decoration: none; transition: color 200ms ease; }
+  .nav-link:hover { color: var(--accent); }
+  .nav-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+  .nav-link .arrow { display: inline-block; transition: transform 220ms ease; }
+  .nav-link:hover .arrow { transform: translateX(-0.2rem); }
+  .nav-next:hover .arrow { transform: translateX(0.2rem); }
+
+  /* Imagens -------------------------------------------------------------------- */
+  figure { margin: 0; }
+  .shot {
+    border-radius: 10px;
+    background: var(--ground-soft);
+    border: 1px solid var(--rule);
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 2rem 1.5rem;
+    position: relative;
+  }
+  .shot img { width: 100%; height: auto; display: block; border-radius: 10px; }
+  /* Com imagem, o quadro acompanha a proporção original: sem corte nem sobra */
+  .shot:has(img) { padding: 0; aspect-ratio: auto; }
+  .shot-note { font-size: 0.8125rem; line-height: 1.5; color: var(--ink-faint); max-width: 36ch; }
+  figcaption { margin-top: 0.75rem; font-size: 0.8125rem; line-height: 1.55; color: var(--ink-muted); }
+
+  /* Destaque editorial ---------------------------------------------------------- */
+  .pull {
+    border-left: 2px solid var(--rule);
+    padding-left: 1.5rem;
+    margin-top: 2.5rem;
+    font-size: clamp(1.125rem, 2.2vw, 1.5rem);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+
+  /* Cadeia da jornada / passos -------------------------------------------------- */
+  .chain { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.625rem; }
+  .chain li { display: flex; align-items: center; gap: 0.625rem; }
+  .chain .step {
+    font-size: 0.8125rem;
+    line-height: 1;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .chain .sep { color: var(--ink-faint); }
+
+  /* Dimensão do desafio ----------------------------------------------------------- */
+  .dimensions { margin: 0; display: grid; gap: 0 2rem; }
+  .dimensions > div { border-top: 1px solid var(--rule); padding: 0.875rem 0 1.125rem; }
+  .dimensions dt { font-weight: 600; font-size: 0.9375rem; line-height: 1.4; color: var(--ink); }
+  .dimensions dd { margin: 0.25rem 0 0; font-size: 0.9375rem; line-height: 1.5; color: var(--ink-muted); }
+  @media (min-width: 640px) { .dimensions { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1024px) { .dimensions { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 1024px) { .text-col { padding-left: 5.5rem; } }
+  .note { margin-top: 1.25rem; font-size: 0.8125rem; line-height: 1.55; color: var(--ink-muted); }
+
+  /* Atuação e contribuições: duas colunas ------------------------------------------ */
+  .scope { display: grid; gap: 2rem; margin-top: 2rem; }
+  .scope ul { list-style: none; margin: 0; padding: 0; }
+  .scope li {
+    border-top: 1px solid var(--rule);
+    padding: 0.75rem 0;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--ink-muted);
+  }
+  @media (min-width: 768px) { .scope { grid-template-columns: 1fr 1fr; gap: 3rem; } }
+
+  /* Linhas de leitura: termo e explicação ------------------------------------------- */
+  .rows { margin: 2rem 0 0; border-bottom: 1px solid var(--rule); }
+  .rows > div {
+    display: grid;
+    gap: 0.25rem 1.5rem;
+    border-top: 1px solid var(--rule);
+    padding: 0.875rem 0;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+  .rows dt { font-weight: 600; color: var(--ink); }
+  .rows dd { margin: 0; color: var(--ink-muted); }
+  @media (min-width: 640px) { .rows > div { grid-template-columns: 11rem minmax(0, 1fr); } }
+
+  .prose { color: var(--ink-muted); line-height: 1.7; }
+  /* Títulos e textos das seções vão até a borda direita das imagens */
+  section[aria-labelledby] h2 { text-wrap: wrap; line-height: 1.05; }
+  figcaption .link-quiet { white-space: nowrap; }
+  .prose p + p { margin-top: 1.125rem; }
+  .prose ul { margin: 1.125rem 0 0; padding-left: 1.125rem; }
+  .prose li + li { margin-top: 0.4375rem; }
+
+  /* Dimensão da investigação -------------------------------------------------------- */
+  .evidence { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem 1.5rem; }
+  .evidence > div { display: flex; flex-direction: column; border-top: 1px solid var(--rule); padding-top: 1rem; }
+  .evidence dt { order: 2; margin-top: 0.625rem; font-weight: 600; font-size: 0.9375rem; line-height: 1.4; color: var(--ink); }
+  .evidence .n { order: 1; margin: 0; font-weight: 700; letter-spacing: -0.04em; line-height: 1; font-size: clamp(1.75rem, 4vw, 2.75rem); color: var(--ink); }
+  .evidence .d { order: 3; margin: 0.25rem 0 0; font-size: 0.875rem; line-height: 1.5; color: var(--ink-muted); }
+  @media (min-width: 1024px) { .evidence { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; } }
+
+  /* Evidência → decisão -------------------------------------------------------------------- */
+  .decisions { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--rule); }
+  .decisions li { border-top: 1px solid var(--rule); padding: 1.25rem 0; display: grid; gap: 0.625rem 3rem; }
+  .decisions .ev { font-size: 0.9375rem; line-height: 1.55; color: var(--ink-muted); }
+  .decisions .de strong { display: block; font-weight: 600; font-size: clamp(1.0625rem, 1.7vw, 1.1875rem); letter-spacing: -0.015em; line-height: 1.35; color: var(--ink); }
+  .decisions .de strong::before { content: "→ "; color: var(--ink-faint); font-weight: 400; }
+  .decisions .de span { display: block; margin-top: 0.3125rem; font-size: 0.9375rem; line-height: 1.55; color: var(--ink-muted); }
+  .decisions-head { display: none; }
+  @media (min-width: 768px) {
+    .decisions li, .decisions-head { display: grid; grid-template-columns: minmax(0, 0.38fr) minmax(0, 0.62fr); column-gap: 3rem; }
+    .decisions-head { padding-bottom: 0.625rem; }
+    .decisions .ev { padding-top: 0.125rem; }
+  }
+
+  /* Diálogo conceitual: duas abordagens ------------------------------------------------- */
+  .talks { display: grid; gap: 1.5rem; margin-top: 2.5rem; }
+  .talk { border: 1px solid var(--rule); border-radius: 10px; padding: 1.25rem; }
+  .talk.is-key { background: var(--ground-soft); border-color: var(--ink-faint); }
+  .talk h3 { margin: 0; font-weight: 600; font-size: 1.0625rem; line-height: 1.35; }
+  .talk dl { margin: 1.25rem 0 0; }
+  .talk dt { font-size: 0.8125rem; line-height: 1.4; color: var(--ink-muted); }
+  .talk dd { margin: 0.25rem 0 0; font-size: 1.0625rem; line-height: 1.5; }
+  .talk dd + dt { margin-top: 1.125rem; }
+  @media (min-width: 768px) { .talks { grid-template-columns: 1fr 1fr; } .talk { padding: 1.75rem; } }
+
+  /* Colaboração: quem fez o quê ------------------------------------------------------------- */
+  .team { margin: 2.5rem 0 0; display: grid; gap: 0.75rem; }
+  .team > div { border: 1px solid var(--rule); border-radius: 10px; padding: 1.125rem 1.25rem; }
+  .team > .is-me { border: 2px solid var(--ink); background: var(--ground-soft); }
+  .team dt { font-weight: 600; font-size: 0.9375rem; line-height: 1.4; }
+  .team dd { margin: 0.25rem 0 0; font-size: 0.9375rem; line-height: 1.5; color: var(--ink-muted); }
+  @media (min-width: 768px) {
+    .team { grid-template-columns: 1fr 1.25fr 1fr; }
+    .team > .wide { grid-column: 1 / -1; text-align: center; }
+  }
+
+  /* Listas em três grupos ------------------------------------------------------------------- */
+  .groups { display: grid; gap: 2rem 1.5rem; margin-top: 2rem; }
+  .groups h4 { margin: 0 0 0.875rem; font-weight: 600; font-size: 0.9375rem; line-height: 1.4; }
+  .groups ul { list-style: none; margin: 0; padding: 0; }
+  .groups li { border-top: 1px solid var(--rule); padding: 0.625rem 0; font-size: 0.9375rem; line-height: 1.5; color: var(--ink-muted); }
+  @media (min-width: 640px) { .groups { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+  .sub { margin: 3.5rem 0 0; font-weight: 600; font-size: clamp(1.25rem, 2.2vw, 1.5rem); line-height: 1.25; letter-spacing: -0.02em; }
+  .sub + .prose { margin-top: 1rem; }
+  .rows > .is-key { border-top: 2px solid var(--ink); }
+  .rows > .is-key dd { color: var(--ink); font-weight: 500; }
+  .rows dt .mono { font-weight: 400; font-size: 0.8125rem; color: var(--ink-muted); margin-right: 0.5rem; }
+
+  /* Achados ----------------------------------------------------------------------------------- */
+  .insight { display: grid; gap: 1.25rem 2rem; margin: 1.5rem 0 0; }
+  .insight dt { font-size: 0.8125rem; line-height: 1.4; color: var(--ink-muted); }
+  .insight dd { margin: 0.375rem 0 0; font-size: 0.9375rem; line-height: 1.6; color: var(--ink); }
+  @media (min-width: 768px) { .insight { grid-template-columns: 0.6fr 1.2fr 1.2fr; } }
+  @media (min-width: 640px) { .evidence.three { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .order.plain li::before { content: none; }
+  .order .is-key { color: var(--ink); border-top: 2px solid var(--ink); }
+  .order.alt li { font-weight: 400; color: var(--ink-muted); }
+  .order.alt .is-key { font-weight: 600; color: var(--ink); }
+  .chain.quote-like { margin-top: 2rem; }
+
+  /* Duas entradas, um destino ------------------------------------------------------------------- */
+  .entries { display: grid; gap: 2.5rem 1.5rem; margin-top: 2.5rem; }
+  .entries h3 { margin: 1.25rem 0 0; font-weight: 600; font-size: 1.125rem; line-height: 1.3; letter-spacing: -0.015em; }
+  .entries ul { list-style: none; margin: 0.875rem 0 0; padding: 0; }
+  .entries ul li { border-top: 1px solid var(--rule); padding: 0.625rem 0; font-size: 0.9375rem; line-height: 1.5; color: var(--ink-muted); }
+  @media (min-width: 640px) { .entries { grid-template-columns: 1fr 1fr; } }
+  .merge { display: block; width: 100%; height: 3.5rem; color: var(--ink-faint); margin-top: 1rem; }
+  .target { border: 2px solid var(--ink); border-radius: 10px; background: var(--ground-soft); padding: 1.5rem; text-align: center; }
+  .target strong { display: block; font-size: 1.125rem; font-weight: 600; }
+  .target .chain { justify-content: center; margin-top: 1rem; }
+  .target .step { background: var(--ground); }
+
+  /* Telas: grade de interfaces --------------------------------------------------------------------- */
+  .screens { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem 1rem; margin-top: 2rem; }
+  .screens figcaption strong, .duo figcaption strong { color: var(--ink); font-weight: 600; }
+  @media (min-width: 768px) {
+    .screens { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem 1.5rem; }
+    .screens.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  .beside { display: grid; gap: 2rem 1.5rem; margin-top: 2.5rem; align-items: start; }
+  .beside .rows { margin-top: 0; }
+  .beside .rows > div { grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 640px) { .beside { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+  @media (min-width: 1024px) { .beside { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); } .beside.two { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); } }
+  .beside.two .screens { margin-top: 0; grid-template-columns: 1fr 1fr; }
+  @media (max-width: 1023px) { .beside.two { grid-template-columns: minmax(0, 1fr); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    .nav-link .arrow { transform: none !important; }
+  }
+
+  /* Imagens lado a lado ------------------------------------------------------------- */
+  .duo { display: grid; gap: 2rem; margin-top: 2.5rem; }
+  @media (min-width: 640px) { .duo { grid-template-columns: 1fr 1fr; gap: 2rem 1.5rem; } }
+
+  /* Arquitetura: entradas, contexto e caminhos ----------------------------------------- */
+  .system { margin: 2.5rem 0 0; }
+  .system > div { border: 1px solid var(--rule); border-radius: 10px; padding: 1.25rem; }
+  .system > .is-context { background: var(--ground-soft); }
+  .system dt { font-weight: 600; font-size: 0.9375rem; line-height: 1.4; }
+  .system dt span { font-weight: 400; color: var(--ink-muted); }
+  .system dd { margin: 0.875rem 0 0; }
+  .system .step { background: var(--ground); font-size: 0.875rem; }
+  .system .down { border: 0; padding: 0.375rem 0; text-align: center; color: var(--ink-muted); line-height: 1.2; }
+  .chain { list-style: none; margin: 0; padding: 0; }
+  .paths { display: grid; gap: 0.875rem 2rem; }
+  @media (min-width: 1024px) { .system > div { padding: 1.5rem; } .system > .down { padding: 0.375rem 0; } }
+
+  /* Decisões de design ------------------------------------------------------------------- */
+  .decision { margin-top: 3.5rem; border-top: 1px solid var(--rule); padding-top: 1.75rem; }
+  .decision h3 { margin: 0.5rem 0 0; font-weight: 600; font-size: clamp(1.25rem, 2.2vw, 1.5rem); line-height: 1.25; letter-spacing: -0.02em; text-wrap: wrap; }
+  @media (min-width: 1024px) { .decision { margin-top: 4.5rem; } }
+
+  /* Ordem de leitura --------------------------------------------------------------------- */
+  .order { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 0 2rem; counter-reset: o; }
+  .order li {
+    counter-increment: o;
+    border-top: 1px solid var(--rule);
+    padding: 0.75rem 0;
+    display: flex;
+    gap: 0.875rem;
+    align-items: baseline;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+  .order li::before {
+    content: counter(o);
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-weight: 400;
+    font-size: 0.8125rem;
+    color: var(--ink-muted);
+  }
+  @media (min-width: 640px) { .order { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1024px) { .order { grid-template-columns: repeat(4, 1fr); } }
+</style>
+<meta content="Integrando inteligência artificial a um ecossistema educacional mobile, preservando a intencionalidade pedagógica, a continuidade da experiência e a autonomia do estudante." name="description"/>
+<meta content="website" property="og:type"/>
+<meta content="Tutor Socrático: IA para ensinar a pensar — Rê Trocoli" property="og:title"/>
+<meta content="Integrando inteligência artificial a um ecossistema educacional mobile, preservando a intencionalidade pedagógica, a continuidade da experiência e a autonomia do estudante." property="og:description"/>
+<meta content="pt_BR" property="og:locale"/>
+<meta content="https://retrocoli.github.io/cases/tutor-socratico.html" property="og:url"/>
+<meta content="https://retrocoli.github.io/thumbs/tutor-socratico.jpg" property="og:image"/>
+<meta content="Telas do Tutor Socrático no aplicativo da iônica" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="https://retrocoli.github.io/cases/tutor-socratico.html" rel="canonical"/>
+<meta content="#F8F9FA" name="theme-color"/>
+<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231A1A1A'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Inter,Arial,sans-serif' font-weight='600' font-size='30' fill='%23F8F9FA'%3ERT%3C/text%3E%3C/svg%3E" rel="icon"/>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="mx-auto w-full max-w-[76rem] px-5 sm:px-8 lg:px-12">
+<!-- Topo ------------------------------------------------------------------------ -->
+<header class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 py-6 sm:py-8">
+<a class="nav-link mono text-[0.8125rem] font-medium" href="../index.html">
+<span aria-hidden="true" class="arrow">←</span> Todos os cases
+    </a>
+<a class="nav-link mono text-[0.8125rem] font-medium" href="../index.html" style="color: var(--ink);">Rê Trocoli</a>
+</header>
+<!-- Hero -->
+<section class="rule-top pt-10 pb-12 sm:pt-14 sm:pb-16 lg:pt-20 lg:pb-20">
+<p class="label mb-8 sm:mb-10">AI Experience · Product Design · EdTech</p>
+<h1 class="display text-[clamp(2.25rem,6vw,4.25rem)] max-w-[24ch]">Tutor Socrático&nbsp;— IA para ensinar a pensar</h1>
+<p class="mt-8 sm:mt-10 max-w-[58ch] text-[clamp(1.0625rem,1.5vw,1.375rem)] leading-[1.6]" style="color: var(--ink-muted);">Integrando inteligência artificial a um ecossistema educacional mobile, preservando a intencionalidade pedagógica, a continuidade da experiência e a autonomia do estudante.</p>
+<dl class="dimensions mt-10">
+<div><dt>Empresa</dt><dd>FTD Educação</dd></div>
+<div><dt>Produto</dt><dd>iônica</dd></div>
+<div><dt>Atuação</dt><dd>Product Designer Sênior</dd></div>
+<div><dt>Período</dt><dd>2026</dd></div>
+<div><dt>Plataformas</dt><dd>Smartphone, tablet e Chromebook</dd></div>
+<div><dt>Status</dt><dd>Design concluído, aguardando aprovação financeira</dd></div>
+</dl>
+</section>
+<figure>
+<div class="shot">
+<picture style="display: block; width: 100%;"><source height="909" media="(max-width: 639px)" srcset="img/tutor-hero-mobile.webp" width="1240"/><img alt="Três telas do Tutor no aplicativo da iônica: o início, com conversas recentes; uma conversa sobre sujeito e predicado conduzida por pergunta; e uma conversa vinculada ao material 360º Ciências." height="1346" src="img/tutor-hero.webp" width="2240"/></picture>
+</div>
+<figcaption>Início do Tutor, conversa socrática e conversa vinculada a um material didático. <a class="link-quiet" href="img/tutor-hero.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+<p class="note">As imagens são telas do projeto de design, que ainda não foi lançado. Nomes e conversas exibidos são exemplos de layout.</p>
+<div class="pt-16 sm:pt-20 lg:pt-24"></div>
+<!-- 01 -->
+<section aria-labelledby="contexto" class="rule-top pt-14 sm:pt-20 lg:pt-28">
+<div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
+<span class="mono label lg:pt-2">01</span>
+<div>
+<p class="label mb-6">Contexto</p>
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="contexto">Uma inteligência artificial a serviço da aprendizagem</h2>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>A inteligência artificial generativa abriu novas possibilidades para a educação, mas também trouxe um desafio: como apoiar o estudante sem substituir seu processo de raciocínio?</p>
+<p>A iniciativa do Tutor Socrático surgiu na squad de GenIA da FTD Educação, com uma proposta inicial desenvolvida para a plataforma Web da iônica. A partir de uma decisão estratégica da área de negócios, a experiência mobile foi priorizada.</p>
+<p>Assumi a responsabilidade pela evolução da proposta para o aplicativo, revisitando sua arquitetura, seus fluxos e suas interfaces, em colaboração com as squads de GenIA e APP.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 02 -->
+<section aria-labelledby="desafio" class="pt-16 sm:pt-24 lg:pt-32">
+<div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
+<span class="mono label lg:pt-2">02</span>
+<div>
+<p class="label mb-6">O desafio</p>
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="desafio">Ajudar a pensar, não entregar respostas</h2>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>Diferentemente de uma experiência convencional de perguntas e respostas, o Tutor utiliza a abordagem socrática para estimular o estudante a construir seu próprio conhecimento.</p>
+<p>Por meio de perguntas, reflexões e estímulos, a inteligência artificial atua como interlocutora no processo de aprendizagem, em vez de simplesmente oferecer soluções prontas.</p>
+</div>
+<div class="talks">
+<div class="talk"><h3>IA de resposta direta</h3><dl><dt>Estudante</dt><dd>Como resolvo 2x + 4 = 10?</dd><dt>IA</dt><dd>A resposta é x = 3.</dd></dl></div>
+<div class="talk is-key"><h3>IA com abordagem socrática</h3><dl><dt>Estudante</dt><dd>Como resolvo 2x + 4 = 10?</dd><dt>IA</dt><dd>Qual seria o primeiro passo para isolar o termo com x?</dd></dl></div>
+</div>
+<p class="note">Exemplo conceitual ilustrativo. Não é uma conversa real do produto.</p>
+<div class="prose mt-10 text-[1rem] sm:text-[1.0625rem]">
+<p>Preservar essa intencionalidade pedagógica era apenas uma parte do desafio. A solução precisava conviver com uma arquitetura de navegação consolidada, diferentes perfis de usuários, interfaces densas e ferramentas de leitura e anotação já existentes.</p>
+</div>
+<p class="pull">Como integrar uma inteligência artificial ao cotidiano de estudos sem comprometer a experiência existente nem a autonomia do estudante?</p>
+</div>
+</div>
+</section>
+<!-- 03 -->
+<section aria-labelledby="atuacao" class="pt-16 sm:pt-24 lg:pt-32">
+<div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
+<span class="mono label lg:pt-2">03</span>
+<div>
+<p class="label mb-6">Minha atuação</p>
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="atuacao">Da proposta inicial à experiência mobile</h2>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>Fui responsável pelo desenho end-to-end da jornada mobile, partindo dos estudos e da proposta inicial da squad de GenIA.</p>
+</div>
+<dl class="rows">
+<div><dt>Investigar</dt><dd>Análise do discovery existente, investigação de padrões de interação com inteligência artificial e auditoria da arquitetura e das interfaces do aplicativo.</dd></div>
+<div><dt>Estruturar</dt><dd>Exploração de alternativas de acesso, evolução dos fluxos e das jornadas e definição colaborativa de regras de interação.</dd></div>
+<div><dt>Projetar</dt><dd>Design da experiência conversacional, das interfaces e dos estados secundários.</dd></div>
+<div><dt>Entregar</dt><dd>Adaptação multidispositivo, documentação e handoff para desenvolvimento.</dd></div>
+</dl>
+<h3 class="sub">Uma construção multidisciplinar</h3>
+<dl class="team">
+<div class="wide"><dt>Produto</dt><dd>Direcionamento estratégico e alinhamento</dd></div>
+<div><dt>Product Designer de GenIA</dt><dd>Proposta Web, comportamento da IA e elaboração dos prompts</dd></div>
+<div class="is-me"><dt>Minha atuação</dt><dd>Responsabilidade pela evolução e pelo design da jornada mobile</dd></div>
+<div><dt>UX Writers de GenIA e APP</dt><dd>Colaboração na experiência e na comunicação</dd></div>
+<div class="wide"><dt>Desenvolvimento</dt><dd>Documentação e preparação para implementação</dd></div>
+</dl>
+<div class="prose mt-10 text-[1rem] sm:text-[1.0625rem]">
+<p>As regras de interação e os comportamentos da IA foram discutidos em parceria com o Product Designer de GenIA, responsável pela elaboração dos prompts.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 04 -->
+<section aria-labelledby="discovery" class="pt-16 sm:pt-24 lg:pt-32">
+<div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
+<span class="mono label lg:pt-2">04</span>
+<div>
+<p class="label mb-6">Discovery</p>
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="discovery">Investigar comportamentos, não apenas interfaces</h2>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>A investigação partiu dos estudos realizados pela squad de GenIA e da análise da proposta inicial do Tutor para a plataforma Web.</p>
+<p>Para compreender as particularidades da experiência mobile, ampliei o escopo do benchmarking, investigando referências educacionais, ferramentas de inteligência artificial conversacional e produtos que incorporaram IA a ecossistemas já consolidados.</p>
+<p>Mais do que identificar padrões visuais, busquei compreender como essas ferramentas conduziam conversas, mediavam solicitações, apresentavam fontes de conhecimento, coletavam feedback e disponibilizavam recursos de inteligência artificial em interfaces com diferentes níveis de complexidade.</p>
+<p>A análise combinou sessões práticas de utilização, documentação de fluxos, capturas de interfaces e investigação de materiais oficiais.</p>
+</div>
+<dl class="evidence three mt-10">
+<div><dt>referências principais</dt><dd class="n">9</dd><dd class="d">de benchmarking</dd></div>
+<div><dt>contextos de acesso</dt><dd class="n">2</dd><dd class="d">ao Tutor</dd></div>
+<div><dt>formatos de dispositivos</dt><dd class="n">3</dd><dd class="d">smartphone, tablet e Chromebook</dd></div>
+</dl>
+<p class="note">Os números representam a abrangência da investigação e do projeto. Não são métricas de impacto.</p>
+<h3 class="sub">Universos investigados</h3>
+<div class="groups">
+<div><h4>Educação e aprendizagem</h4><ul><li>Khanmigo</li><li>NotebookLM</li><li>Plurall</li></ul></div>
+<div><h4>Inteligência artificial conversacional</h4><ul><li>ChatGPT</li><li>Gemini</li><li>Claude</li></ul></div>
+<div><h4>Integração de IA em produtos existentes</h4><ul><li>Notion Agents</li><li>WhatsApp</li><li>Adobe Acrobat</li></ul></div>
+</div>
+<p class="note">A categorização é uma síntese editorial para este portfólio. O Gmail entrou como referência complementar de integração.</p>
+<h3 class="sub">Metodologia de análise</h3>
+<div class="prose mt-5 text-[1rem] sm:text-[1.0625rem]">
+<p>Cada referência foi registrada em uma ficha com os mesmos cinco critérios. O último era o mais importante: avaliar se o aprendizado fazia sentido no contexto da iônica. Abaixo, a ficha do Adobe Acrobat, resumida.</p>
+</div>
+<dl class="rows">
+<div><dt><span class="mono">1</span>Categoria</dt><dd>IA que aparece dentro do documento aberto, e não na tela de entrada.</dd></div>
+<div><dt><span class="mono">2</span>Indicado</dt><dd>Adobe Acrobat, com o assistente de IA.</dd></div>
+<div><dt><span class="mono">3</span>O que faz bem</dt><dd>O acesso flutuante fica sobre o conteúdo, acima da barra de anotação, sem disputar espaço com ela.</dd></div>
+<div><dt><span class="mono">4</span>Evidência</dt><dd>Capturas feitas durante o uso do aplicativo, em setembro de 2026.</dd></div>
+<div class="is-key"><dt><span class="mono">5</span>Por que transfere</dt><dd>O leitor da iônica tem o mesmo problema: uma barra de anotação que já não tem espaço sobrando.</dd></div>
+</dl>
+<h3 class="sub">Evolução da investigação</h3>
+<div class="prose mt-5 text-[1rem] sm:text-[1.0625rem]">
+<p>Durante a investigação, o problema ganhou uma nova dimensão. Além de compreender como projetar uma experiência conversacional socrática, era necessário definir como integrá-la a um ecossistema educacional mobile sem comprometer sua arquitetura, suas funcionalidades e a continuidade da aprendizagem.</p>
+</div>
+<p class="pull">O objetivo não era reproduzir soluções de mercado, mas compreender os princípios que as tornavam relevantes para o nosso contexto.</p>
+</div>
+</div>
+</section>
+<!-- 05 -->
+<section aria-labelledby="aprendizados-bench" class="pt-16 sm:pt-24 lg:pt-32">
+<div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
+<span class="mono label lg:pt-2">05</span>
+<div>
+<p class="label mb-6">Principais aprendizados do benchmarking</p>
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="aprendizados-bench">Referências não são soluções prontas</h2>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>Cinco achados orientaram as decisões seguintes. Cada um relaciona o que foi observado ao que fazia sentido para o projeto.</p>
+</div>
+<div class="decision">
+<span class="label mono">Achado 01</span>
+<h3>A qualidade do comportamento socrático</h3>
+<dl class="insight">
+<div><dt>Referência</dt><dd>ChatGPT, Gemini e Claude</dd></div>
+<div><dt>Comportamento observado</dt><dd>Em sessões comparativas sobre o mesmo tema, fotossíntese, o Claude foi o único dos três que manteve consistentemente uma pergunta por vez, sem agrupar perguntas secundárias na mesma resposta.</dd></div>
+<div><dt>Aplicabilidade ao projeto</dt><dd>Considerar a progressão de uma pergunta por vez como parâmetro de qualidade da interação socrática.</dd></div>
+</dl>
+<p class="note">O resultado vale para as sessões observadas. Não se estende a todos os modelos, versões ou situações de uso.</p>
+</div>
+<div class="decision">
+<span class="label mono">Achado 02</span>
+<h3>Uma recusa que não frustra</h3>
+<dl class="insight">
+<div><dt>Referência</dt><dd>Khanmigo</dd></div>
+<div><dt>Comportamento observado</dt><dd>A proposta de não entregar respostas prontas é comunicada como um diferencial pedagógico, associada a uma linguagem acolhedora.</dd></div>
+<div><dt>Aplicabilidade ao projeto</dt><dd>Tornar compreensível a proposta socrática e investigar como mediar solicitações de respostas prontas sem gerar frustração desnecessária.</dd></div>
+</dl>
+<p class="note">Investigação documental, baseada em materiais oficiais, e não em uma sessão prática como estudante.</p>
+</div>
+<div class="decision">
+<span class="label mono">Achado 03</span>
+<h3>Contexto e fontes de conhecimento</h3>
+<dl class="insight">
+<div><dt>Referência</dt><dd>NotebookLM</dd></div>
+<div><dt>Comportamento observado</dt><dd>As fontes utilizadas pela inteligência artificial são apresentadas e consultadas diretamente na experiência conversacional.</dd></div>
+<div><dt>Aplicabilidade ao projeto</dt><dd>Investigar formas de tornar compreensível a relação entre as respostas da IA e os materiais didáticos de referência, especialmente em telas menores.</dd></div>
+</dl>
+<p class="note">O conceito de RAG (Retrieval-Augmented Generation) faz parte do contexto tecnológico do projeto. Sua implementação não integra a minha atuação.</p>
+</div>
+<div class="decision">
+<span class="label mono">Achado 04</span>
+<h3>Quando uma sugestão gera mais atrito</h3>
+<dl class="insight">
+<div><dt>Referência</dt><dd>Plurall</dd></div>
+<div><dt>Comportamento observado</dt><dd>Nas sugestões de perguntas, um placeholder genérico podia ser enviado diretamente à inteligência artificial, que então solicitava esclarecimentos adicionais.</dd></div>
+<div><dt>Aplicabilidade ao projeto</dt><dd>Utilizar sugestões contextualizadas ou impedir o envio de placeholders genéricos.</dd></div>
+</dl>
+<ol class="chain quote-like">
+<li><span class="step">“O que é [conceito]?”</span></li>
+<li><span aria-hidden="true" class="sep">→</span><span class="step">A IA pede que o estudante especifique</span></li>
+<li><span aria-hidden="true" class="sep">→</span><span class="step">Uma etapa a mais</span></li>
+</ol>
+<p class="note">Representação conceitual. Uma funcionalidade criada para facilitar a interação acaba introduzindo uma etapa adicional. Na mesma referência, também foram identificados padrões de feedback por resposta e por sessão.</p>
+</div>
+<div class="decision">
+<span class="label mono">Achado 05</span>
+<h3>Integrar IA sem comprometer a interface</h3>
+<dl class="insight">
+<div><dt>Referência</dt><dd>Adobe Acrobat e WhatsApp</dd></div>
+<div><dt>Comportamento observado</dt><dd>No Acrobat, uma interface de leitura com barra de anotação já ocupada recebe um acesso flutuante e independente. No WhatsApp, diferentes pontos de acesso à IA coexistem em uma arquitetura estabelecida.</dd></div>
+<div><dt>Aplicabilidade ao projeto</dt><dd>Disponibilizar a IA sem ampliar desnecessariamente a complexidade da navegação e das ferramentas existentes. O acesso flutuante reforçou uma alternativa que já vinha sendo discutida.</dd></div>
+</dl>
+</div>
+<h3 class="sub">Síntese dos aprendizados</h3>
+<div class="prose mt-5 text-[1rem] sm:text-[1.0625rem]">
+<p>Nem todo direcionamento virou funcionalidade. A síntese diferencia o que serviu de parâmetro do que aparece no design final.</p>
+</div>
+<div class="mt-10">
+<div aria-hidden="true" class="decisions-head"><span class="label">Evidência investigada</span><span class="label">Direcionamento</span></div>
+<ul class="decisions"><li><div class="ev">Condução socrática</div><div class="de"><strong>Progressão do raciocínio</strong><span>Parâmetro de qualidade para o comportamento da IA, e não uma funcionalidade de interface.</span></div></li>
+<li><div class="ev">Comunicação da recusa</div><div class="de"><strong>Mediação pedagógica acolhedora</strong><span>No design final: estado próprio para o pedido de gabarito.</span></div></li>
+<li><div class="ev">Respostas vinculadas a fontes</div><div class="de"><strong>Contextualização do conhecimento</strong><span>No design final: material identificado na conversa e citado no resumo. A consulta à fonte dentro de cada resposta ficou como referência.</span></div></li>
+<li><div class="ev">Sugestões com placeholders</div><div class="de"><strong>Prevenção de atritos conversacionais</strong><span>No design final: sugestões escritas a partir do assunto da conversa.</span></div></li>
+<li><div class="ev">Feedback estruturado</div><div class="de"><strong>Avaliação da experiência</strong><span>No design final: avaliação positiva e negativa da conversa. A avaliação de cada resposta ficou como referência.</span></div></li>
+<li><div class="ev">IA em leitores de documentos</div><div class="de"><strong>Preservação do contexto de leitura</strong><span>No design final: acesso flutuante no leitor de materiais.</span></div></li>
+<li><div class="ev">Diferentes pontos de acesso</div><div class="de"><strong>Arquitetura da experiência</strong><span>No design final: entrada livre e entrada atrelada a um material.</span></div></li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- 06 -->
+<section aria-labelledby="visao" class="pt-16 sm:pt-24 lg:pt-32">
+<div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
+<span class="mono label lg:pt-2">06</span>
+<div>
+<p class="label mb-6">Visão sistêmica</p>
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="visao">Integrar sem comprometer</h2>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>A introdução do Tutor não poderia acontecer de forma isolada. Cada decisão precisava considerar seu impacto nas jornadas e funcionalidades que já faziam parte do cotidiano dos estudantes.</p>
+</div>
+<ul class="order plain">
+<li>Densidade visual das interfaces existentes</li>
+<li>Preservação da arquitetura de navegação</li>
+<li>Diferentes perfis de usuários</li>
+<li>Continuidade da experiência de leitura</li>
+<li>Preservação das ferramentas de anotação</li>
+<li>Consistência entre Web e APP</li>
+<li>Transparência na interação com inteligência artificial</li>
+<li>Adaptação multidispositivo</li>
+</ul>
+</div>
+</div>
+</section>
+<!-- 07 -->
+<section aria-labelledby="arquitetura" class="pt-16 sm:pt-24 lg:pt-32">
+<div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
+<span class="mono label lg:pt-2">07</span>
+<div>
+<p class="label mb-6">Arquitetura da experiência</p>
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="arquitetura">Uma inteligência, dois contextos de aprendizagem</h2>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>O estudante pode chegar ao Tutor com uma dúvida própria ou a partir do que está lendo. Os dois caminhos levam à mesma experiência conversacional.</p>
+</div>
+<div class="entries">
+<div>
+<figure>
+<div class="shot">
+<img alt="Home do aplicativo da iônica para estudantes, com livros, atividades e o botão flutuante do Tutor no canto inferior direito." height="1752" loading="lazy" src="img/tutor-entrada-home.webp" width="1520"/>
+</div>
+<figcaption>Home do aplicativo, com o botão flutuante. <a class="link-quiet" href="img/tutor-entrada-home.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+<h3>Entrada Livre</h3>
+<ul>
+<li>Acesso a partir da Home do aplicativo</li>
+<li>Botão flutuante</li>
+<li>Possibilidade de iniciar uma jornada de estudo independente</li>
+</ul>
+</div>
+<div>
+<figure>
+<div class="shot">
+<img alt="Leitor de materiais do aplicativo com um livro aberto e o botão flutuante do Tutor no canto inferior direito. O conteúdo do livro está desfocado." height="1752" loading="lazy" src="img/tutor-entrada-leitor.webp" width="1520"/>
+</div>
+<figcaption>Material aberto no leitor, com o conteúdo desfocado. <a class="link-quiet" href="img/tutor-entrada-leitor.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+<h3>Entrada Atrelada</h3>
+<ul>
+<li>Acesso a partir de um material didático aberto no leitor</li>
+<li>Interação contextualizada pelo material</li>
+<li>Preservação da jornada de leitura</li>
+</ul>
+</div>
+</div>
+<svg aria-hidden="true" class="merge" fill="none" preserveAspectRatio="none" viewBox="0 0 100 56"><path d="M25 0 V20 H50 V56 M75 0 V20 H50" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
+<div class="target"><strong>Inteligência iônica</strong><ul class="chain"><li><span class="step">Com material vinculado</span></li><li><span class="step">Sem material vinculado</span></li></ul></div>
+<div class="prose mt-10 text-[1rem] sm:text-[1.0625rem]">
+<p>A origem da interação e o vínculo com um material são dimensões relacionadas, mas não equivalentes. Uma conversa iniciada pela Home também pode receber um material da Biblioteca.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 08 -->
+<section aria-labelledby="decisoes" class="pt-16 sm:pt-24 lg:pt-32">
+<div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
+<span class="mono label lg:pt-2">08</span>
+<div>
+<p class="label mb-6">Decisões de design</p>
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="decisoes">Cinco decisões para integrar IA à rotina de estudo</h2>
+<div class="decision">
+<span class="label mono">Decisão 01</span>
+<h3>Integrar sem competir</h3>
+<div class="prose mt-5 text-[1rem] sm:text-[1.0625rem]">
+<p>A introdução de uma nova funcionalidade em um aplicativo com arquitetura consolidada exigiu a investigação de diferentes padrões de acesso.</p>
+</div>
+<ul class="order plain alt">
+<li>Elementos no cabeçalho</li>
+<li>Cards na Home</li>
+<li>Itens de navegação</li>
+<li class="is-key">Elementos flutuantes</li>
+</ul>
+<div class="prose mt-8 text-[1rem] sm:text-[1.0625rem]">
+<p>A solução de acesso pela Home utiliza um botão flutuante, preservando a estrutura principal de navegação. O acesso contextual também considera as particularidades do leitor de materiais e suas ferramentas existentes.</p>
+</div>
+<div class="duo">
+<figure>
+<div class="shot">
+<img alt="Parte inferior da Home, com o botão flutuante do Tutor acima da barra de navegação." height="592" loading="lazy" src="img/tutor-botao-home.webp" width="742"/>
+</div>
+<figcaption><strong>Na Home.</strong> O botão fica acima da navegação, que continua com os mesmos itens. <a class="link-quiet" href="img/tutor-botao-home.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+<figure>
+<div class="shot">
+<img alt="Parte inferior do leitor de materiais, com o botão flutuante do Tutor sobre a página. O conteúdo está desfocado." height="592" loading="lazy" src="img/tutor-botao-leitor.webp" width="742"/>
+</div>
+<figcaption><strong>No leitor.</strong> O mesmo botão acompanha o material aberto. <a class="link-quiet" href="img/tutor-botao-leitor.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+</div>
+<p class="pull">O desafio não era simplesmente encontrar espaço para um novo botão, mas disponibilizar uma nova capacidade sem comprometer a experiência existente.</p>
+</div>
+<div class="decision">
+<span class="label mono">Decisão 02</span>
+<h3>Respeitar diferentes intenções de aprendizagem</h3>
+<div class="prose mt-5 text-[1rem] sm:text-[1.0625rem]">
+<p>A experiência foi estruturada considerando conversas com e sem material vinculado. Essa organização permite contemplar tanto a exploração de um tema quanto a aprendizagem contextualizada por materiais didáticos.</p>
+</div>
+<div class="duo">
+<figure>
+<div class="shot">
+<img alt="Conversa com o material 360º Ciências vinculado: a IA se apresenta a partir do livro e sugere perguntas sobre ele." height="1752" loading="lazy" src="img/tutor-com-material.webp" width="1520"/>
+</div>
+<figcaption><strong>Com material.</strong> O livro aparece no topo da conversa e orienta as sugestões. <a class="link-quiet" href="img/tutor-com-material.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+<figure>
+<div class="shot">
+<img alt="Conversa sem material vinculado: a IA convida o estudante a contar sua dúvida, e ele escreve com as próprias palavras." height="1752" loading="lazy" src="img/tutor-sem-material.webp" width="1520"/>
+</div>
+<figcaption><strong>Sem material.</strong> A conversa começa pela dúvida, do jeito que o estudante a escreve. <a class="link-quiet" href="img/tutor-sem-material.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+</div>
+</div>
+<div class="decision">
+<span class="label mono">Decisão 03</span>
+<h3>Aprender é um processo contínuo</h3>
+<div class="prose mt-5 text-[1rem] sm:text-[1.0625rem]">
+<p>A experiência contempla o início de novas conversas e a retomada de interações anteriores. A organização das conversas recentes e a identificação dos materiais vinculados buscam tornar o contexto de cada estudo mais compreensível.</p>
+</div>
+<div class="beside two">
+<div class="screens">
+<figure>
+<div class="shot">
+<img alt="Lista de conversas recentes agrupadas por período, com busca e identificação do material de cada uma." height="1752" loading="lazy" src="img/tutor-conversas-recentes.webp" width="878"/>
+</div>
+<figcaption>Conversas agrupadas por período, com o material de cada uma. <a class="link-quiet" href="img/tutor-conversas-recentes.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+<figure>
+<div class="shot">
+<img alt="Fim de um tema: a IA pergunta se todas as dúvidas foram resolvidas e oferece acessar o resumo ou continuar." height="1752" loading="lazy" src="img/tutor-fechamento.webp" width="878"/>
+</div>
+<figcaption>Ao fim de um tema, o estudante escolhe entre o resumo e novas dúvidas. <a class="link-quiet" href="img/tutor-fechamento.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+</div>
+<dl class="rows">
+<div><dt>Tema</dt><dd>Cada conversa recebe o nome do assunto estudado.</dd></div>
+<div><dt>Material</dt><dd>O vínculo, ou a ausência dele, aparece junto do nome.</dd></div>
+<div><dt>Período</dt><dd>Hoje, ontem e últimos dias organizam a retomada.</dd></div>
+</dl>
+</div>
+<p class="pull">Mais do que um histórico de chat, uma experiência pensada para a continuidade da aprendizagem.</p>
+</div>
+<div class="decision">
+<span class="label mono">Decisão 04</span>
+<h3>Preservar a intencionalidade pedagógica</h3>
+<div class="prose mt-5 text-[1rem] sm:text-[1.0625rem]">
+<p>O projeto contempla situações em que o estudante solicita diretamente o gabarito de uma atividade. Foram desenhados estados específicos para esse tipo de interação, considerando a proposta socrática do Tutor.</p>
+</div>
+<div class="beside">
+<figure>
+<div class="shot">
+<img alt="Resposta do Tutor a um pedido de gabarito: um cartão de borda amarela explica que não pode dar a resposta direta, propõe resolver passo a passo e pergunta por qual questão começar." height="1752" loading="lazy" src="img/tutor-gabarito.webp" width="878"/>
+</div>
+<figcaption>Estado de pedido de gabarito. <a class="link-quiet" href="img/tutor-gabarito.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+<dl class="rows">
+<div><dt>Explica</dt><dd>A mensagem diz que o gabarito não será entregue e por quê: “Pra garantir que você aprenda de verdade”.</dd></div>
+<div><dt>Propõe parceria</dt><dd>No lugar da recusa seca, a IA se oferece como dupla de estudos, para chegar às respostas passo a passo.</dd></div>
+<div><dt>Devolve a escolha</dt><dd>O estudante decide por qual questão começar, com opções prontas ou escrevendo do seu jeito.</dd></div>
+<div><dt>Sinaliza a diferença</dt><dd>Borda, ícone e um link para saber mais destacam esse momento do restante da conversa.</dd></div>
+</dl>
+</div>
+</div>
+<div class="decision">
+<span class="label mono">Decisão 05</span>
+<h3>Transparência na interação com IA</h3>
+<div class="prose mt-5 text-[1rem] sm:text-[1.0625rem]">
+<p>A comunicação da experiência foi trabalhada para identificar claramente a natureza da interação. Em um contexto educacional, tornar explícita a presença da inteligência artificial é parte importante da construção de uma experiência responsável e transparente.</p>
+</div>
+<div class="groups">
+<figure>
+<div class="shot">
+<img alt="Cabeçalho do Tutor com o nome Inteligência iônica e o texto Estude com minha IA." height="240" loading="lazy" src="img/tutor-ia-identidade.webp" width="742"/>
+</div>
+<figcaption>O cabeçalho identifica a IA em toda a experiência. <a class="link-quiet" href="img/tutor-ia-identidade.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+<figure>
+<div class="shot">
+<img alt="Link Como funciona a Inteligência iônica." height="240" loading="lazy" src="img/tutor-ia-como-funciona.webp" width="742"/>
+</div>
+<figcaption>No início, um link explica como ela funciona. <a class="link-quiet" href="img/tutor-ia-como-funciona.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+<figure>
+<div class="shot">
+<img alt="Link Porque a IA não fornece respostas prontas." height="240" loading="lazy" src="img/tutor-ia-porque.webp" width="742"/>
+</div>
+<figcaption>No pedido de gabarito, outro explica o limite. <a class="link-quiet" href="img/tutor-ia-porque.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 09 -->
+<section aria-labelledby="conversa" class="pt-16 sm:pt-24 lg:pt-32">
+<div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
+<span class="mono label lg:pt-2">09</span>
+<div>
+<p class="label mb-6">A experiência conversacional</p>
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="conversa">Inteligência iônica</h2>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>Do primeiro contato à retomada, a conversa muda de momento sem mudar de lugar.</p>
+</div>
+<h3 class="sub">Primeiro contato</h3>
+<div class="prose mt-5 text-[1rem] sm:text-[1.0625rem]">
+<p>Apresentação, orientação inicial e começo de uma nova conversa.</p>
+</div>
+<div class="screens">
+<figure>
+<div class="shot">
+<img alt="Tela inicial do Tutor com conversas recentes e duas formas de começar: adicionar material da Biblioteca ou seguir sem material." height="1752" loading="lazy" src="img/tutor-inicio.webp" width="878"/>
+</div>
+<figcaption>Início, com conversas recentes e duas formas de começar. <a class="link-quiet" href="img/tutor-inicio.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+<figure>
+<div class="shot">
+<img alt="Orientação sobre a tela de nova conversa: explica quando é possível trocar ou remover o material." height="1752" loading="lazy" src="img/tutor-orientacao.webp" width="878"/>
+</div>
+<figcaption>Orientação sobre trocar ou remover o material. <a class="link-quiet" href="img/tutor-orientacao.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+<figure>
+<div class="shot">
+<img alt="Nova conversa com o teclado aberto e a primeira mensagem do estudante sendo escrita." height="1752" loading="lazy" src="img/tutor-nova-conversa.webp" width="878"/>
+</div>
+<figcaption>A primeira mensagem, escrita com as próprias palavras. <a class="link-quiet" href="img/tutor-nova-conversa.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+</div>
+<h3 class="sub">Contexto de estudo</h3>
+<div class="prose mt-5 text-[1rem] sm:text-[1.0625rem]">
+<p>O estudante escolhe o material, e a conversa mostra o que está vinculado.</p>
+</div>
+<div class="screens">
+<figure>
+<div class="shot">
+<img alt="Seleção de material com busca, atalho para continuar estudando e lista de materiais." height="1752" loading="lazy" src="img/tutor-selecao-material.webp" width="878"/>
+</div>
+<figcaption>Seleção de material, com atalho para o que já estava em estudo. <a class="link-quiet" href="img/tutor-selecao-material.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+<figure>
+<div class="shot">
+<img alt="Conversa sobre manto terrestre vinculada ao 360º Ciências: a IA usa uma analogia e devolve uma pergunta." height="1752" loading="lazy" src="img/tutor-conversa-socratica.webp" width="878"/>
+</div>
+<figcaption>Com material: a pergunta parte da página do livro. <a class="link-quiet" href="img/tutor-conversa-socratica.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+<figure>
+<div class="shot">
+<img alt="Conversa sobre sujeito e predicado sem material vinculado: a IA dá um exemplo e pergunta quem fez a ação." height="1752" loading="lazy" src="img/tutor-sugestoes.webp" width="878"/>
+</div>
+<figcaption>Sem material: um exemplo próximo e uma pergunta. <a class="link-quiet" href="img/tutor-sugestoes.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+</div>
+<h3 class="sub">Interação conversacional</h3>
+<div class="prose mt-5 text-[1rem] sm:text-[1.0625rem]">
+<p>As sugestões ficam no campo de mensagem, junto de onde o estudante escreve. Ele pode escolher uma opção ou responder do seu jeito.</p>
+</div>
+<div class="screens">
+<figure>
+<div class="shot">
+<img alt="Campo de mensagem com três sugestões contextualizadas pelo material, uma delas selecionada." height="1752" loading="lazy" src="img/tutor-opcao-escolhida.webp" width="878"/>
+</div>
+<figcaption>Sugestões ligadas ao material, no próprio campo de mensagem. <a class="link-quiet" href="img/tutor-opcao-escolhida.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+<figure>
+<div class="shot">
+<img alt="Mensagem do estudante enviada e aviso Pensando junto com você, com botão para interromper." height="1752" loading="lazy" src="img/tutor-pensando.webp" width="878"/>
+</div>
+<figcaption>Enquanto a IA responde, o aviso mantém o tom de parceria. <a class="link-quiet" href="img/tutor-pensando.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+<figure>
+<div class="shot">
+<img alt="Resposta da IA que confirma o raciocínio do estudante e pergunta se ainda há dúvidas." height="1752" loading="lazy" src="img/tutor-fechamento.webp" width="878"/>
+</div>
+<figcaption>O retorno reconhece o raciocínio, e não só o acerto. <a class="link-quiet" href="img/tutor-fechamento.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+</div>
+<h3 class="sub">Continuidade</h3>
+<div class="prose mt-5 text-[1rem] sm:text-[1.0625rem]">
+<p>A conversa termina em um resumo, que o estudante pode copiar, baixar ou reencontrar depois.</p>
+</div>
+<div class="screens">
+<figure>
+<div class="shot">
+<img alt="Conversa encerrada com cartão de resumo, avaliação e mensagem final do Tutor." height="1752" loading="lazy" src="img/tutor-conversa-encerrada.webp" width="878"/>
+</div>
+<figcaption>Conversa encerrada, com acesso ao resumo e avaliação. <a class="link-quiet" href="img/tutor-conversa-encerrada.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+<figure>
+<div class="shot">
+<img alt="Resumo da sessão com a pergunta de origem, dois parágrafos e a referência ao capítulo e à página do livro." height="1752" loading="lazy" src="img/tutor-resumo.webp" width="878"/>
+</div>
+<figcaption>Resumo da sessão, com a referência ao livro. <a class="link-quiet" href="img/tutor-resumo.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+<figure>
+<div class="shot">
+<img alt="Painel com as ações da conversa: resumo, renomear e excluir." height="1752" loading="lazy" src="img/tutor-acoes.webp" width="878"/>
+</div>
+<figcaption>Ações de uma conversa salva: ver o resumo, renomear ou excluir. <a class="link-quiet" href="img/tutor-acoes.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<!-- 10 -->
+<section aria-labelledby="estados" class="pt-16 sm:pt-24 lg:pt-32">
+<div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
+<span class="mono label lg:pt-2">10</span>
+<div>
+<p class="label mb-6">Além do fluxo principal</p>
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="estados">Projetar também o que acontece fora do caminho ideal</h2>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>A experiência foi detalhada considerando diferentes momentos da jornada e estados da interface.</p>
+</div>
+<div class="screens four">
+<figure>
+<div class="shot">
+<img alt="Primeira interação: tela inicial sem conversas, com as duas formas de começar." height="1752" loading="lazy" src="img/tutor-primeira-interacao.webp" width="878"/>
+</div>
+<figcaption><strong>Primeira interação.</strong> Sem histórico, a tela se concentra em como começar. <a class="link-quiet" href="img/tutor-primeira-interacao.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+<figure>
+<div class="shot">
+<img alt="Busca por conversa sem resultados, com ilustração e orientação para tentar de novo." height="1752" loading="lazy" src="img/tutor-sem-resultado.webp" width="878"/>
+</div>
+<figcaption><strong>Estado vazio.</strong> A busca sem resultado orienta a próxima tentativa. <a class="link-quiet" href="img/tutor-sem-resultado.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+<figure>
+<div class="shot">
+<img alt="Pedido de gabarito com cartão de mediação." height="1752" loading="lazy" src="img/tutor-gabarito.webp" width="878"/>
+</div>
+<figcaption><strong>Pedido de gabarito.</strong> A mediação ganha um desenho próprio. <a class="link-quiet" href="img/tutor-gabarito.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+<figure>
+<div class="shot">
+<img alt="Resumo da sessão." height="1752" loading="lazy" src="img/tutor-resumo.webp" width="878"/>
+</div>
+<figcaption><strong>Resumo.</strong> O que foi construído na conversa fica registrado. <a class="link-quiet" href="img/tutor-resumo.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+<figure>
+<div class="shot">
+<img alt="Formulário de avaliação positiva com campo opcional." height="1752" loading="lazy" src="img/tutor-feedback-positivo.webp" width="878"/>
+</div>
+<figcaption><strong>Feedback positivo.</strong> Um campo opcional pergunta o que funcionou. <a class="link-quiet" href="img/tutor-feedback-positivo.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+<figure>
+<div class="shot">
+<img alt="Formulário de avaliação negativa com motivo e campo opcional." height="1752" loading="lazy" src="img/tutor-feedback-negativo.webp" width="878"/>
+</div>
+<figcaption><strong>Feedback negativo.</strong> O motivo vem antes do comentário opcional. <a class="link-quiet" href="img/tutor-feedback-negativo.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+<figure>
+<div class="shot">
+<img alt="Aviso de falta de internet." height="1752" loading="lazy" src="img/tutor-sem-internet.webp" width="878"/>
+</div>
+<figcaption><strong>Erro de internet.</strong> A mensagem diz o que houve e o que esperar. <a class="link-quiet" href="img/tutor-sem-internet.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+<figure>
+<div class="shot">
+<img alt="Carregamento progressivo com blocos que antecipam a estrutura." height="1752" loading="lazy" src="img/tutor-carregamento.webp" width="878"/>
+</div>
+<figcaption><strong>Carregamento progressivo.</strong> A estrutura aparece antes do conteúdo. <a class="link-quiet" href="img/tutor-carregamento.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<!-- 11 -->
+<section aria-labelledby="dispositivos" class="pt-16 sm:pt-24 lg:pt-32">
+<div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
+<span class="mono label lg:pt-2">11</span>
+<div>
+<p class="label mb-6">Experiência multidispositivo</p>
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="dispositivos">Uma experiência, diferentes contextos de uso</h2>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>O projeto contemplou a adaptação da jornada para smartphone, tablet e Chromebook. O mesmo momento da conversa, nos três formatos:</p>
+</div>
+<figure class="mt-10 sm:mt-12">
+<div class="shot">
+<picture style="display: block; width: 100%;"><source height="1960" media="(max-width: 639px)" srcset="img/tutor-multidevice-mobile.webp" width="1240"/><img alt="A mesma conversa com material vinculado em Chromebook, tablet e smartphone." height="1216" loading="lazy" src="img/tutor-multidevice.webp" width="2240"/></picture>
+</div>
+<figcaption>A mesma conversa em Chromebook, tablet e smartphone, em escala proporcional. <a class="link-quiet" href="img/tutor-multidevice.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+<dl class="dimensions mt-10">
+<div><dt>Smartphone</dt><dd>Frame de design de 375 × 812</dd></div>
+<div><dt>Tablet</dt><dd>Frame de design de 800 × 1280</dd></div>
+<div><dt>Chromebook</dt><dd>Frame de design de 1280 × 800</dd></div>
+</dl>
+<p class="note">Dimensões usadas no projeto de design. Não representam os únicos tamanhos de tela possíveis.</p>
+</div>
+</div>
+</section>
+<!-- 12 -->
+<section aria-labelledby="resultados" class="pt-16 sm:pt-24 lg:pt-32">
+<div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
+<span class="mono label lg:pt-2">12</span>
+<div>
+<p class="label mb-6">Resultados e próximos passos</p>
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="resultados">Da concepção à preparação para desenvolvimento</h2>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>A jornada mobile foi detalhada e documentada para desenvolvimento, contemplando os fluxos principais, estados secundários e adaptações multidispositivo.</p>
+<p>A proposta recebeu aprovação das áreas envolvidas e teve uma receptividade interna positiva.</p>
+</div>
+<ul class="order plain">
+<li>Discovery e benchmarking estruturados</li>
+<li>Arquitetura e pontos de entrada definidos</li>
+<li>Jornada mobile desenhada</li>
+<li>Estados secundários documentados</li>
+<li>Adaptação para três formatos de dispositivos</li>
+<li>Documentação e handoff</li>
+<li>Aprovação das áreas envolvidas</li>
+</ul>
+<dl class="rows">
+<div><dt>Status atual</dt><dd>Design concluído. Aguardando aprovação financeira.</dd></div>
+<div><dt>Indicadores</dt><dd>Por se tratar de um projeto ainda não lançado, indicadores de adoção, engajamento e impacto na aprendizagem ainda não estão disponíveis.</dd></div>
+</dl>
+</div>
+</div>
+</section>
+<!-- Reflexão -->
+<section aria-labelledby="reflexao" class="pt-16 sm:pt-24 lg:pt-32">
+<div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
+<span aria-hidden="true" class="mono label lg:pt-2">—</span>
+<div>
+<p class="label mb-6">Reflexão final</p>
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="reflexao">A inteligência está também na experiência</h2>
+<div class="prose mt-8 text-[1rem] sm:text-[1.0625rem]">
+<p>Projetar experiências com inteligência artificial exige mais do que compreender as possibilidades da tecnologia.</p>
+<p>Exige compreender o contexto humano em que essa tecnologia será utilizada, suas limitações, as necessidades das pessoas e os impactos que sua introdução pode gerar em um ecossistema existente.</p>
+<p>Neste projeto, o desafio não foi simplesmente adicionar uma IA ao aplicativo, mas construir uma experiência que respeitasse o propósito educacional do produto e contribuísse para a autonomia do estudante.</p>
+</div>
+<p class="pull">Integrar inteligência artificial a um produto é compreender quando, onde e de que maneira essa inteligência pode contribuir para a experiência humana.</p>
+</div>
+</div>
+</section>
+<!-- Navegação entre cases ------------------------------------------------------------------------------- -->
+<nav aria-label="Navegação entre cases" class="rule-top mt-16 sm:mt-24 lg:mt-32 pt-10 pb-4 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-4">
+<a class="nav-link mono text-[0.8125rem] font-medium" href="../index.html">
+<span aria-hidden="true" class="arrow">←</span> Todos os cases
+    </a>
+<a class="nav-link nav-next text-[1.0625rem] sm:text-[1.25rem] font-semibold" href="./estadao-templates.html" style="color: var(--ink);">Próximo case · Estadão — Evolução da experiência de leitura <span aria-hidden="true" class="arrow">→</span></a>
+</nav>
+<footer class="rule-top mt-12 sm:mt-16 py-8 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+<span class="label">Rê Trocoli · Senior Product Designer · Estratégia, UX &amp; UI</span>
+<span class="label mono">© 2026</span>
+</footer>
+</div>
+<script>
+  // Abrir sempre no topo: o navegador (e o visualizador de artifacts) tende a restaurar
+  // a posição de rolagem anterior ao navegar entre as páginas do portfólio.
+  (function () {
+    try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (e) {}
+    function toTop() {
+      if (location.hash) return; // respeita links âncora
+      window.scrollTo(0, 0);
+      if (document.scrollingElement) document.scrollingElement.scrollTop = 0;
+    }
+    toTop();
+    window.addEventListener("pageshow", toTop);
+    window.addEventListener("load", toTop);
+  })();
+</script>
+</body>
+</html>
