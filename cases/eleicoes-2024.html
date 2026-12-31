@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
-<title>Eleições Estadão — Rê Trocoli</title>
+<title>Eleições 2024: Transformando dados em informação — Rê Trocoli</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
@@ -70,6 +70,21 @@
 
   .rule-top { border-top: 1px solid var(--rule); }
 
+  /* Quiet inline links ---------------------------------------------------- */
+  .link-quiet {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 1px;
+    transition: color 200ms ease, border-color 200ms ease;
+  }
+  .link-quiet:hover { color: var(--accent); border-color: var(--accent); }
+  .link-quiet:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
   /* Navegação ---------------------------------------------------------------- */
   .nav-link { color: var(--ink-muted); text-decoration: none; transition: color 200ms ease; }
   .nav-link:hover { color: var(--accent); }
@@ -78,18 +93,7 @@
   .nav-link:hover .arrow { transform: translateX(-0.2rem); }
   .nav-next:hover .arrow { transform: translateX(0.2rem); }
 
-  /* Tags ---------------------------------------------------------------------- */
-  .tag {
-    font-size: 0.75rem;
-    line-height: 1;
-    padding: 0.375rem 0.5625rem;
-    border-radius: 4px;
-    background: var(--ground-soft);
-    color: var(--ink-muted);
-  }
-  .tags { display: flex; flex-wrap: wrap; gap: 0.375rem; }
-
-  /* Placeholders --------------------------------------------------------------- */
+  /* Imagens -------------------------------------------------------------------- */
   figure { margin: 0; }
   .shot {
     border-radius: 10px;
@@ -99,25 +103,29 @@
     display: grid;
     place-items: center;
     text-align: center;
-    padding: 1.75rem 1.25rem;
+    padding: 2rem 1.5rem;
+    position: relative;
   }
   .shot img { width: 100%; height: auto; display: block; border-radius: 10px; }
-  .shot-note { font-size: 0.8125rem; line-height: 1.5; color: var(--ink-faint); max-width: 34ch; }
-  .shot-note-sm { font-size: 0.75rem; line-height: 1.45; color: var(--ink-faint); max-width: 24ch; }
+  /* Com imagem, o quadro acompanha a proporção original: sem corte nem sobra */
+  .shot:has(img) { padding: 0; aspect-ratio: auto; }
+  .shot-note { font-size: 0.8125rem; line-height: 1.5; color: var(--ink-faint); max-width: 36ch; }
   figcaption { margin-top: 0.75rem; font-size: 0.8125rem; line-height: 1.55; color: var(--ink-muted); }
 
   /* Destaque editorial ---------------------------------------------------------- */
   .pull {
     border-left: 2px solid var(--rule);
     padding-left: 1.5rem;
+    margin-top: 2.5rem;
+    font-size: clamp(1.125rem, 2.2vw, 1.5rem);
     font-weight: 600;
     letter-spacing: -0.015em;
     line-height: 1.35;
     color: var(--ink);
   }
 
-  /* Cadeia / passos -------------------------------------------------------------- */
-  .chain { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.625rem; list-style: none; margin: 0; padding: 0; }
+  /* Cadeia da jornada / passos -------------------------------------------------- */
+  .chain { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.625rem; }
   .chain li { display: flex; align-items: center; gap: 0.625rem; }
   .chain .step {
     font-size: 0.8125rem;
@@ -130,77 +138,122 @@
   }
   .chain .sep { color: var(--ink-faint); }
 
-  /* Dimensões do desafio / aprendizados ------------------------------------------- */
-  .dims { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
-  @media (min-width: 640px) { .dims { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3rem; } }
-  .dims li { padding: 1.125rem 0; border-top: 1px solid var(--rule); }
-  .dims dt, .dims .k {
-    font-size: 0.6875rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--ink);
-    font-weight: 600;
-  }
-  .dims .d { margin-top: 0.4375rem; font-size: 0.9375rem; line-height: 1.6; color: var(--ink-muted); max-width: 40ch; }
+  /* Dimensão do desafio ----------------------------------------------------------- */
+  .dimensions { margin: 0; display: grid; gap: 0 2rem; }
+  .dimensions > div { border-top: 1px solid var(--rule); padding: 0.875rem 0 1.125rem; }
+  .dimensions dt { font-weight: 600; font-size: 0.9375rem; line-height: 1.4; color: var(--ink); }
+  .dimensions dd { margin: 0.25rem 0 0; font-size: 0.9375rem; line-height: 1.5; color: var(--ink-muted); }
+  @media (min-width: 640px) { .dimensions { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1024px) { .dimensions { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 1024px) { .text-col { padding-left: 5.5rem; } }
+  .note { margin-top: 1.25rem; font-size: 0.8125rem; line-height: 1.55; color: var(--ink-muted); }
 
-  /* Listas em colunas -------------------------------------------------------------- */
-  .spec-list { columns: 1; column-gap: 4rem; list-style: none; margin: 0; padding: 0; }
-  @media (min-width: 640px) { .spec-list { columns: 2; } }
-  .spec-list li {
-    break-inside: avoid;
-    padding: 0.625rem 0;
+  /* Atuação e contribuições: duas colunas ------------------------------------------ */
+  .scope { display: grid; gap: 2rem; margin-top: 2rem; }
+  .scope ul { list-style: none; margin: 0; padding: 0; }
+  .scope li {
     border-top: 1px solid var(--rule);
+    padding: 0.75rem 0;
     font-size: 0.9375rem;
-    line-height: 1.5;
+    line-height: 1.55;
     color: var(--ink-muted);
   }
+  @media (min-width: 768px) { .scope { grid-template-columns: 1fr 1fr; gap: 3rem; } }
 
-  /* Hierarquia numerada ------------------------------------------------------------ */
-  .ranked { list-style: none; margin: 0; padding: 0; counter-reset: r; }
-  .ranked li {
-    display: flex;
-    align-items: baseline;
-    gap: 1rem;
-    padding: 0.6875rem 0;
+  /* Linhas de leitura: termo e explicação ------------------------------------------- */
+  .rows { margin: 2rem 0 0; border-bottom: 1px solid var(--rule); }
+  .rows > div {
+    display: grid;
+    gap: 0.25rem 1.5rem;
     border-top: 1px solid var(--rule);
-    counter-increment: r;
+    padding: 0.875rem 0;
+    font-size: 0.9375rem;
+    line-height: 1.55;
   }
-  .ranked li::before {
-    content: counter(r, decimal-leading-zero);
-    font-family: "IBM Plex Mono", ui-monospace, monospace;
-    font-size: 0.6875rem;
-    letter-spacing: 0.14em;
-    color: var(--ink-faint);
-    min-width: 2rem;
-  }
-  .ranked .name { font-size: 0.9375rem; font-weight: 500; color: var(--ink); }
-
-  /* Escala ------------------------------------------------------------------------- */
-  .facts { list-style: none; margin: 0; padding: 0; }
-  .facts li {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.5rem 1.5rem;
-    padding: 0.9375rem 0;
-    border-top: 1px solid var(--rule);
-  }
-  .facts .k { font-size: 0.6875rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-faint); }
-  .facts .v { font-size: clamp(1rem, 1.8vw, 1.25rem); font-weight: 600; letter-spacing: -0.02em; color: var(--ink); text-align: right; }
+  .rows dt { font-weight: 600; color: var(--ink); }
+  .rows dd { margin: 0; color: var(--ink-muted); }
+  @media (min-width: 640px) { .rows > div { grid-template-columns: 11rem minmax(0, 1fr); } }
 
   .prose { color: var(--ink-muted); line-height: 1.7; }
+  /* Títulos e textos das seções vão até a borda direita das imagens */
+  section[aria-labelledby] h2 { text-wrap: wrap; line-height: 1.05; }
+  figcaption .link-quiet { white-space: nowrap; }
   .prose p + p { margin-top: 1.125rem; }
+  .prose ul { margin: 1.125rem 0 0; padding-left: 1.125rem; }
+  .prose li + li { margin-top: 0.4375rem; }
 
   @media (prefers-reduced-motion: reduce) {
     * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
     .nav-link .arrow { transform: none !important; }
   }
+
+  /* Imagens lado a lado ------------------------------------------------------------- */
+  .duo { display: grid; gap: 2rem; margin-top: 2.5rem; }
+  @media (min-width: 640px) { .duo { grid-template-columns: 1fr 1fr; gap: 2rem 1.5rem; } }
+
+  /* Jornada: um momento, uma tela, uma lista ------------------------------------------ */
+  .moments { list-style: none; margin: 2.5rem 0 0; padding: 0; display: grid; gap: 2.5rem; }
+  .moments h3 { margin: 0; font-weight: 600; font-size: 1.125rem; line-height: 1.3; letter-spacing: -0.015em; }
+  .moments .label { display: block; margin-bottom: 0.375rem; }
+  .moments ul { list-style: none; margin: 1rem 0 0; padding: 0; }
+  .moments ul li {
+    border-top: 1px solid var(--rule);
+    padding: 0.5625rem 0;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--ink-muted);
+  }
+  .moments > li { display: grid; gap: 1.25rem; align-content: start; }
+  @media (min-width: 480px) and (max-width: 767px) {
+    .moments > li { grid-template-columns: 13rem minmax(0, 1fr); gap: 1.5rem; }
+  }
+  @media (min-width: 768px) { .moments { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; } }
+
+  /* Arquitetura: entradas, contexto e caminhos ----------------------------------------- */
+  .system { margin: 2.5rem 0 0; }
+  .system > div { border: 1px solid var(--rule); border-radius: 10px; padding: 1.25rem; }
+  .system > .is-context { background: var(--ground-soft); }
+  .system dt { font-weight: 600; font-size: 0.9375rem; line-height: 1.4; }
+  .system dt span { font-weight: 400; color: var(--ink-muted); }
+  .system dd { margin: 0.875rem 0 0; }
+  .system .step { background: var(--ground); font-size: 0.875rem; }
+  .system .down { border: 0; padding: 0.375rem 0; text-align: center; color: var(--ink-muted); line-height: 1.2; }
+  .chain { list-style: none; margin: 0; padding: 0; }
+  .paths { display: grid; gap: 0.875rem 2rem; }
+  @media (min-width: 1024px) { .system > div { padding: 1.5rem; } .system > .down { padding: 0.375rem 0; } }
+
+  /* Decisões de design ------------------------------------------------------------------- */
+  .decision { margin-top: 3.5rem; border-top: 1px solid var(--rule); padding-top: 1.75rem; }
+  .decision h3 { margin: 0.5rem 0 0; font-weight: 600; font-size: clamp(1.25rem, 2.2vw, 1.5rem); line-height: 1.25; letter-spacing: -0.02em; text-wrap: wrap; }
+  @media (min-width: 1024px) { .decision { margin-top: 4.5rem; } }
+
+  /* Ordem de leitura --------------------------------------------------------------------- */
+  .order { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 0 2rem; counter-reset: o; }
+  .order li {
+    counter-increment: o;
+    border-top: 1px solid var(--rule);
+    padding: 0.75rem 0;
+    display: flex;
+    gap: 0.875rem;
+    align-items: baseline;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+  .order li::before {
+    content: counter(o);
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-weight: 400;
+    font-size: 0.8125rem;
+    color: var(--ink-muted);
+  }
+  @media (min-width: 640px) { .order { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1024px) { .order { grid-template-columns: repeat(4, 1fr); } }
 </style>
-<meta content="Nas eleições municipais de 2024, fui responsável pelo projeto completo da experiência digital de eleições do Estadão — da investigação inicial ao design final das interfaces." name="description"/>
+<meta content="Concepção de um ecossistema editorial para organizar dados eleitorais em larga escala, traduzindo informações dinâmicas em experiências claras, confiáveis e acessíveis." name="description"/>
 <meta content="website" property="og:type"/>
-<meta content="Eleições Estadão — Rê Trocoli" property="og:title"/>
-<meta content="Nas eleições municipais de 2024, fui responsável pelo projeto completo da experiência digital de eleições do Estadão — da investigação inicial ao design final das interfaces." property="og:description"/>
+<meta content="Eleições 2024: Transformando dados em informação — Rê Trocoli" property="og:title"/>
+<meta content="Concepção de um ecossistema editorial para organizar dados eleitorais em larga escala, traduzindo informações dinâmicas em experiências claras, confiáveis e acessíveis." property="og:description"/>
 <meta content="pt_BR" property="og:locale"/>
 <meta content="#F8F9FA" name="theme-color"/>
 <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231A1A1A'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Inter,Arial,sans-serif' font-weight='600' font-size='30' fill='%23F8F9FA'%3ERT%3C/text%3E%3C/svg%3E" rel="icon"/>
@@ -215,541 +268,438 @@
     </a>
 <a class="nav-link mono text-[0.8125rem] font-medium" href="../index.html" style="color: var(--ink);">Rê Trocoli</a>
 </header>
-<!-- 1. Hero ---------------------------------------------------------------------- -->
-<section class="rule-top pt-10 pb-10 sm:pt-14 sm:pb-12 lg:pt-20">
-<p class="label mb-8 sm:mb-10">Estadão · Product Design</p>
-<div class="grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end">
-<h1 class="display text-[clamp(2.25rem,6.5vw,4.5rem)] max-w-[12ch]">
-        Eleições Estadão
-      </h1>
-<div class="lg:pb-2">
-<p class="max-w-[46ch] text-[clamp(1.0625rem,1.4vw,1.3125rem)] leading-[1.6]" style="color: var(--ink-muted);">
-          Um sistema editorial para conhecer candidatos e acompanhar resultados.
-        </p>
-<p class="mono mt-6 text-[0.8125rem] leading-[1.75]" style="color: var(--ink-faint);">
-          Estadão · Eleições municipais de 2024 · Product Design<br/>
-          Pesquisa exploratória · UX/UI · Desktop, tablet e mobile
-        </p>
-</div>
-</div>
+<!-- Hero -->
+<section class="rule-top pt-10 pb-12 sm:pt-14 sm:pb-16 lg:pt-20 lg:pb-20">
+<p class="label mb-8 sm:mb-10">Estadão · Product Design · Design de Informação</p>
+<h1 class="display text-[clamp(2.25rem,6vw,4.25rem)] max-w-[24ch]">Eleições 2024 — Transformando dados em informação</h1>
+<p class="mt-8 sm:mt-10 max-w-[58ch] text-[clamp(1.0625rem,1.5vw,1.375rem)] leading-[1.6]" style="color: var(--ink-muted);">Concepção de um ecossistema editorial para organizar dados eleitorais em larga escala, traduzindo informações dinâmicas em experiências claras, confiáveis e acessíveis.</p>
+<p class="mono mt-8 text-[0.8125rem] leading-[1.7]" style="color: var(--ink-muted);">Estadão · Product Designer Sênior · 2024 · Desktop, tablet e mobile</p>
 </section>
-<!-- IMAGEM 01 — abertura composta ------------------------------------------------ -->
-<figure class="pb-16 sm:pb-24">
+<figure>
 <div class="shot">
-<img alt="Módulo de apuração das Eleições 2024 na home do Estadão, em mobile e desktop, com percentual de urnas apuradas, candidatos à prefeitura de São Paulo e legenda de status" src="img/eleicoes-01-abertura.png"/>
+<img alt="Dois formatos do módulo de apuração da home do Estadão, mobile e desktop: percentual de urnas apuradas, candidatos com foto e percentual, legenda de status e acesso à apuração completa." height="1260" src="img/eleicoes-01-abertura.png" width="2240"/>
 </div>
+<figcaption>Módulo de apuração da home, em mobile e desktop. <a class="link-quiet" href="img/eleicoes-01-abertura.png" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
 </figure>
-<!-- 2. Visão geral ---------------------------------------------------------------- -->
-<section aria-labelledby="visao-geral" class="rule-top pt-14 sm:pt-20">
-<div class="grid gap-x-16 gap-y-7 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)]">
+<p class="note">As imagens reproduzem as telas originais do projeto. Nomes, números e status exibidos são conteúdo de preenchimento do layout e não representam resultados eleitorais.</p>
+<div class="pt-16 sm:pt-20 lg:pt-24"></div>
+<!-- 01 -->
+<section aria-labelledby="contexto" class="rule-top pt-14 sm:pt-20 lg:pt-28">
+<div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
+<span class="mono label lg:pt-2">01</span>
 <div>
-<p class="label mono mb-5">01</p>
-<h2 class="display text-[clamp(1.75rem,3.6vw,2.5rem)] max-w-[14ch]" id="visao-geral">
-          Visão geral
-        </h2>
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="contexto">Contexto e desafio estratégico</h2>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>Nas eleições municipais, a mesma cobertura precisa servir a quem ainda procura um candidato, a quem acompanha a contagem dos votos e a quem quer entender o resultado da sua cidade. Entre um momento e outro, os dados mudam, chegam em partes e às vezes ainda não existem.</p>
+<p>O desafio não era desenhar uma página de resultados. Era conceber um sistema editorial capaz de organizar esse volume de informação, acompanhar sua transformação e circular pelos espaços do jornal, sem sobrecarregar o leitor e sem perder precisão, neutralidade e confiança.</p>
 </div>
-<div class="prose max-w-[58ch] text-[1rem] sm:text-[1.0625rem]">
-<p>
-          Nas eleições municipais de 2024, fui responsável pelo projeto completo da experiência
-          digital de eleições do Estadão — da investigação inicial ao design final das interfaces.
-        </p>
-<p>
-          O desafio era transformar um grande volume de cidades, candidatos, cargos e resultados em
-          uma experiência clara e acessível. Mais do que criar uma página de apuração, era
-          necessário construir um sistema capaz de acompanhar diferentes necessidades do leitor
-          antes, durante e depois da votação.
-        </p>
-<p>
-          Conduzi o benchmarking e a pesquisa exploratória, reuni e organizei as informações do
-          produto, analisei referências nacionais e internacionais e propus novos formatos para a
-          cobertura. A partir desses aprendizados, estruturei a arquitetura da informação, os
-          fluxos, os estados da experiência e toda a camada visual.
-        </p>
-<p>
-          A solução reuniu perfis de candidatos, busca por cidade, índices, mapas, listas de
-          vereadores, resultados por partido, componentes de apuração e formatos adaptados para
-          home, matérias e parceiros — em versões desktop e mobile.
-        </p>
+<dl class="dimensions mt-10">
+<div><dt>Escala de informação</dt><dd>Cidades, candidatos, cargos e resultados convivem na mesma cobertura.</dd></div>
+<div><dt>Evolução temporal</dt><dd>O que o leitor procura muda antes, durante e depois da votação.</dd></div>
+<div><dt>Estados incompletos e provisórios</dt><dd>A experiência precisa fazer sentido mesmo quando o dado ainda não chegou.</dd></div>
+<div><dt>Distribuição editorial</dt><dd>A informação aparece na home, em matérias, em páginas próprias e em parceiros.</dd></div>
+<div><dt>Confiança e neutralidade</dt><dd>Candidatos de um mesmo cargo seguem a mesma estrutura de apresentação.</dd></div>
+<div><dt>Adaptação a dispositivos</dt><dd>Mapas, listas e filtros precisam ser lidos em telas grandes e pequenas.</dd></div>
+</dl>
 </div>
 </div>
 </section>
-<!-- 3. O desafio ------------------------------------------------------------------- -->
-<section aria-labelledby="desafio" class="pt-16 sm:pt-24 lg:pt-28">
-<div class="grid gap-x-16 gap-y-7 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)]">
+<!-- 02 -->
+<section aria-labelledby="atuacao" class="pt-16 sm:pt-24 lg:pt-32">
+<div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
+<span class="mono label lg:pt-2">02</span>
 <div>
-<p class="label mono mb-5">02</p>
-<h2 class="display text-[clamp(1.75rem,3.6vw,2.5rem)] max-w-[14ch]" id="desafio">
-          O desafio
-        </h2>
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="atuacao">Minha atuação</h2>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>Como Product Designer Sênior, fui responsável pela concepção da experiência digital de eleições do Estadão, da investigação exploratória à definição da arquitetura da informação, dos fluxos, dos estados de interface e do design final.</p>
+<p>Minha atuação envolveu transformar informações eleitorais complexas em uma estrutura de experiência coerente, capaz de funcionar em diferentes momentos da jornada, superfícies editoriais e dispositivos.</p>
 </div>
-<div class="prose max-w-[58ch] text-[1rem] sm:text-[1.0625rem]">
-<p>
-          Uma cobertura eleitoral não é uma experiência estática. As informações mudam ao longo do
-          processo e precisam responder a diferentes intenções: conhecer candidatos, encontrar uma
-          cidade, acompanhar a contagem dos votos ou analisar o resultado final.
-        </p>
-<p>
-          O projeto precisava organizar essa complexidade sem sobrecarregar o leitor e, ao mesmo
-          tempo, manter precisão, neutralidade e confiança.
-        </p>
+<dl class="rows">
+<div><dt>Investigar</dt><dd>Benchmarking de coberturas eleitorais, levantamento e organização das informações do produto, análise de oportunidades.</dd></div>
+<div><dt>Estruturar</dt><dd>Arquitetura da informação, jornadas, fluxos e a hierarquia de leitura dos dados.</dd></div>
+<div><dt>Projetar</dt><dd>Visualizações, estados de interface, interações, componentes e design visual.</dd></div>
+<div><dt>Adaptar</dt><dd>Comportamento responsivo e aplicações para home, matérias e parceiros.</dd></div>
+</dl>
 </div>
-</div>
-<ul class="dims mt-12 sm:mt-14">
-<li>
-<p class="k">Escala</p>
-<p class="d">Milhares de cidades, candidatos e cargos disputados ao mesmo tempo.</p>
-</li>
-<li>
-<p class="k">Tempo</p>
-<p class="d">A informação muda antes, durante e depois da votação.</p>
-</li>
-<li>
-<p class="k">Estado</p>
-<p class="d">Nem todo dado está disponível: a experiência precisa funcionar incompleta.</p>
-</li>
-<li>
-<p class="k">Distribuição</p>
-<p class="d">O mesmo conteúdo precisa aparecer na home, em matérias e em parceiros.</p>
-</li>
-</ul>
-</section>
-<!-- 4. Minha responsabilidade -------------------------------------------------------- -->
-<section aria-labelledby="responsabilidade" class="pt-16 sm:pt-24 lg:pt-28">
-<div class="rule-top pt-10 grid gap-x-16 gap-y-7 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)]">
-<div>
-<p class="label mono mb-5">03</p>
-<h2 class="display text-[clamp(1.5rem,2.8vw,2rem)] max-w-[14ch]" id="responsabilidade">
-          Minha responsabilidade
-        </h2>
-<p class="prose mt-6 max-w-[38ch] text-[1rem]">
-          Fui responsável pelo projeto completo, desde a investigação das referências e organização
-          das informações até a definição da experiência e o desenho final das interfaces.
-        </p>
-</div>
-<ul class="spec-list">
-<li>Benchmarking</li>
-<li>Pesquisa exploratória</li>
-<li>Organização das informações</li>
-<li>Arquitetura da informação</li>
-<li>Jornadas e fluxos</li>
-<li>UX</li>
-<li>UI</li>
-<li>Responsividade</li>
-<li>Componentes</li>
-<li>Aplicações editoriais</li>
-</ul>
 </div>
 </section>
-<!-- 5. Benchmarking ------------------------------------------------------------------- -->
-<section aria-labelledby="bench" class="pt-16 sm:pt-24 lg:pt-32">
-<div class="grid gap-x-16 gap-y-7 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)]">
+<!-- 03 -->
+<section aria-labelledby="investigacao" class="pt-16 sm:pt-24 lg:pt-32">
+<div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
+<span class="mono label lg:pt-2">03</span>
 <div>
-<p class="label mono mb-5">04</p>
-<h2 class="display text-[clamp(1.75rem,3.6vw,2.5rem)] max-w-[18ch]" id="bench">
-          Entendendo como diferentes produtos transformavam dados em informação
-        </h2>
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="investigacao">Investigação e direcionadores</h2>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>Parti de um benchmarking de veículos nacionais e internacionais para entender como cada produto apresentava candidatos, localidades, mapas e resultados. A análise se organizou em quatro frentes.</p>
 </div>
-<div class="prose max-w-[58ch] text-[1rem] sm:text-[1.0625rem]">
-<p>
-          Analisei experiências nacionais e internacionais para entender como diferentes produtos
-          apresentavam candidatos, localidades, mapas e resultados.
-        </p>
-<p>
-          A investigação também incluiu formatos de comparação, debates, checagem de declarações,
-          jogos e simulações. O objetivo não era apenas identificar padrões de interface, mas
-          ampliar as possibilidades para a cobertura eleitoral do Estadão.
-        </p>
+<div class="duo">
+<figure>
+<div class="shot">
+<img alt="Módulos de apuração do La Nación e do Clarín, com candidatos lado a lado, percentuais e barras." height="1080" loading="lazy" src="img/eleicoes-02-bench-apuracao.webp" width="1440"/>
+</div>
+<figcaption><strong>Apuração e resultados.</strong> Como resumir a contagem em um módulo editorial. La Nación e Clarín. <a class="link-quiet" href="img/eleicoes-02-bench-apuracao.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+<figure>
+<div class="shot">
+<img alt="Comparação entre dois candidatos no La Nación, com notas de um analista por critério." height="1080" loading="lazy" src="img/eleicoes-03-bench-comparacao.webp" width="1440"/>
+</div>
+<figcaption><strong>Perfis e comparação de candidatos.</strong> Como colocar candidaturas lado a lado. La Nación. <a class="link-quiet" href="img/eleicoes-03-bench-comparacao.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+<figure>
+<div class="shot">
+<img alt="Mapa do G1 com o resultado de São Paulo por zona eleitoral e lista de candidatos ao lado." height="1080" loading="lazy" src="img/eleicoes-04-bench-mapas.webp" width="1440"/>
+</div>
+<figcaption><strong>Mapas e leitura territorial.</strong> Como relacionar território e lista. G1. <a class="link-quiet" href="img/eleicoes-04-bench-mapas.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+<figure>
+<div class="shot">
+<img alt="Página de checagem de declarações do La Nación, com frases classificadas por candidato." height="1080" loading="lazy" src="img/eleicoes-05-bench-checagem.webp" width="1440"/>
+</div>
+<figcaption><strong>Engajamento e formatos experimentais.</strong> Como a cobertura vai além do resultado. La Nación. <a class="link-quiet" href="img/eleicoes-05-bench-checagem.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+</div>
+<div class="prose mt-10 text-[1rem] sm:text-[1.0625rem]">
+<p>As imagens acima são referências analisadas, não telas do projeto. Debates, checagem de declarações, jogos e simulações também entraram na investigação, para ampliar o repertório de possibilidades da cobertura. O desenho final se concentrou em busca, perfis, apuração, mapas, resultados e aplicações editoriais.</p>
+</div>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>Da investigação exploratória saíram seis direcionadores. Eles não vêm de testes com usuários: são a síntese do que as referências e o levantamento das informações mostraram, e orientaram as decisões seguintes.</p>
+</div>
+<dl class="rows">
+<div><dt>A cidade orienta a experiência</dt><dd>Em uma eleição municipal, o que é relevante depende da localidade. A cidade virou a primeira escolha do fluxo.</dd></div>
+<div><dt>A informação é progressiva</dt><dd>Localidade, cargo, turno e estágio da apuração vêm antes dos detalhes.</dd></div>
+<div><dt>O produto começa antes da votação</dt><dd>Perfis, busca e índice passaram a fazer parte do mesmo sistema da apuração.</dd></div>
+<div><dt>Listas e mapas se complementam</dt><dd>Cada formato responde a uma pergunta diferente e os dois compartilham o mesmo contexto.</dd></div>
+<div><dt>Estados incompletos são projeto</dt><dd>Ausência de dado, dado parcial e resultado definitivo receberam desenho próprio.</dd></div>
+<div><dt>O conteúdo precisa circular</dt><dd>Os módulos foram pensados para sair da página especial e ocupar outros espaços.</dd></div>
+</dl>
 </div>
 </div>
-<div class="mt-10 sm:mt-12 grid gap-8 sm:gap-10 sm:grid-cols-2 lg:grid-cols-4">
-<div>
-<p class="label mb-2">Frente 01</p>
-<p class="text-[0.9375rem] font-medium">Apuração e resultados</p>
-</div>
-<div>
-<p class="label mb-2">Frente 02</p>
-<p class="text-[0.9375rem] font-medium">Perfis e comparação de candidatos</p>
-</div>
-<div>
-<p class="label mb-2">Frente 03</p>
-<p class="text-[0.9375rem] font-medium">Mapas e leitura territorial</p>
-</div>
-<div>
-<p class="label mb-2">Frente 04</p>
-<p class="text-[0.9375rem] font-medium">Engajamento e formatos experimentais</p>
-</div>
-</div>
-<!-- IMAGENS 02–07 — curadoria de referências do benchmark -->
-
 </section>
-<!-- 6. Síntese ------------------------------------------------------------------------- -->
-<section aria-labelledby="sintese" class="pt-16 sm:pt-24 lg:pt-32">
-<p class="label mono mb-5">05</p>
-<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)] max-w-[16ch]" id="sintese">
-      O que a investigação mostrou
-    </h2>
-<ul class="dims mt-10 sm:mt-12">
-<li>
-<p class="k">A cidade orienta a experiência</p>
-<p class="d">O conteúdo relevante depende da localidade do leitor.</p>
-</li>
-<li>
-<p class="k">A informação precisa ser progressiva</p>
-<p class="d">Localidade, cargo, turno e estágio da apuração precisam ser compreendidos antes dos detalhes.</p>
-</li>
-<li>
-<p class="k">O produto começa antes da votação</p>
-<p class="d">Perfis e conteúdos editoriais ajudam o leitor a conhecer as candidaturas.</p>
-</li>
-<li>
-<p class="k">Listas e mapas são complementares</p>
-<p class="d">Listas facilitam consulta e comparação; mapas revelam padrões territoriais.</p>
-</li>
-<li>
-<p class="k">Estados incompletos precisam ser projetados</p>
-<p class="d">A experiência deve funcionar antes dos dados, durante a apuração e após o resultado.</p>
-</li>
-<li>
-<p class="k">O conteúdo precisa circular</p>
-<p class="d">As informações devem ser adaptadas para home, matérias, parceiros e diferentes telas.</p>
-</li>
-</ul>
-</section>
-<!-- 7. A jornada eleitoral ---------------------------------------------------------------- -->
+<!-- 04 -->
 <section aria-labelledby="jornada" class="pt-16 sm:pt-24 lg:pt-32">
-<p class="label mono mb-5">06</p>
-<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)] max-w-[14ch]" id="jornada">
-      A jornada eleitoral
-    </h2>
-<div class="mt-10 sm:mt-12 grid gap-10 sm:gap-8 md:grid-cols-3">
-<div class="rule-top pt-6">
-<p class="label mb-4">Antes da votação</p>
-<ul class="text-[0.9375rem] leading-[1.7]" style="color: var(--ink-muted);">
+<div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
+<span class="mono label lg:pt-2">04</span>
+<div>
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="jornada">A jornada eleitoral</h2>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>A cobertura foi pensada como uma jornada contínua. Em cada momento o leitor chega com uma pergunta diferente, e o produto muda de ênfase sem mudar de lógica.</p>
+</div>
+<ol class="moments">
+<li>
+<figure>
+<div class="shot">
+<img alt="Perfil de candidata fictícia no mobile, com foto, número, partido, coligação e dados pessoais." height="1120" loading="lazy" src="img/eleicoes-06-jornada-antes.webp" width="800"/>
+</div>
+<figcaption>Perfil no mobile. <a class="link-quiet" href="img/eleicoes-06-jornada-antes.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+<div>
+<span class="label">Antes</span>
+<h3>Conhecer</h3>
+<ul>
 <li>Encontrar a cidade</li>
-<li>Conhecer candidatos</li>
-<li>Consultar perfis</li>
-<li>Explorar informações eleitorais</li>
+<li>Consultar candidatos</li>
+<li>Explorar perfis</li>
+<li>Acessar informações eleitorais e conteúdo jornalístico</li>
 </ul>
 </div>
-<div class="rule-top pt-6">
-<p class="label mb-4">Durante a apuração</p>
-<ul class="text-[0.9375rem] leading-[1.7]" style="color: var(--ink-muted);">
-<li>Acompanhar percentual de urnas</li>
-<li>Ver posições</li>
+</li>
+<li>
+<figure>
+<div class="shot">
+<img alt="Apuração no mobile, com percentual de urnas, legenda de status e lista de candidatos." height="1120" loading="lazy" src="img/eleicoes-07-jornada-durante.webp" width="800"/>
+</div>
+<figcaption>Apuração no mobile. <a class="link-quiet" href="img/eleicoes-07-jornada-durante.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+<div>
+<span class="label">Durante</span>
+<h3>Acompanhar</h3>
+<ul>
+<li>Ver o percentual de urnas apuradas</li>
+<li>Acompanhar os resultados disponíveis</li>
 <li>Alternar entre cargos</li>
-<li>Entender estados provisórios</li>
-<li>Identificar segundo turno ou eleição definida</li>
+<li>Reconhecer estados provisórios e situações eleitorais, conforme os dados</li>
 </ul>
 </div>
-<div class="rule-top pt-6">
-<p class="label mb-4">Depois do resultado</p>
-<ul class="text-[0.9375rem] leading-[1.7]" style="color: var(--ink-muted);">
-<li>Consultar eleitos</li>
+</li>
+<li>
+<figure>
+<div class="shot">
+<img alt="Gráfico de barras no mobile com a quantidade de vereadores eleitos por partido." height="1120" loading="lazy" src="img/eleicoes-08-jornada-depois.webp" width="800"/>
+</div>
+<figcaption>Partidos no mobile. <a class="link-quiet" href="img/eleicoes-08-jornada-depois.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+<div>
+<span class="label">Depois</span>
+<h3>Compreender</h3>
+<ul>
+<li>Consultar os eleitos</li>
 <li>Encontrar vereadores</li>
 <li>Ver resultados por partido</li>
-<li>Explorar mapas e padrões territoriais</li>
+<li>Entender a distribuição territorial</li>
 </ul>
 </div>
-</div>
-<!-- IMAGEM 08 — telas dos três momentos -->
-
-</section>
-<!-- 8. Arquitetura do produto ----------------------------------------------------------------- -->
-<section aria-labelledby="arquitetura" class="pt-16 sm:pt-24 lg:pt-32">
-<div class="grid gap-x-16 gap-y-7 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)]">
-<div>
-<p class="label mono mb-5">07</p>
-<h2 class="display text-[clamp(1.75rem,3.6vw,2.5rem)] max-w-[14ch]" id="arquitetura">
-          Arquitetura do produto
-        </h2>
-</div>
-<div class="prose max-w-[58ch] text-[1rem] sm:text-[1.0625rem]">
-<p>
-          Em vez de uma única página extensa, organizei a cobertura como um sistema de pontos de
-          entrada conectados. O leitor poderia iniciar pela busca, por uma matéria, pela home ou
-          pelo perfil de um candidato e continuar explorando o mesmo ecossistema.
-        </p>
-</div>
-</div>
-<ul aria-label="Percurso principal" class="chain mt-10 sm:mt-12">
-<li><span class="step">Busca ou índice</span><span aria-hidden="true" class="sep">→</span></li>
-<li><span class="step">Cidade</span><span aria-hidden="true" class="sep">→</span></li>
-<li><span class="step">Candidatos</span><span aria-hidden="true" class="sep">→</span></li>
-<li><span class="step">Perfil</span><span aria-hidden="true" class="sep">→</span></li>
-<li><span class="step">Apuração</span><span aria-hidden="true" class="sep">→</span></li>
-<li><span class="step">Mapas e resultados</span></li>
-</ul>
-<div class="mt-8">
-<p class="label mb-3">Pontos de entrada conectados</p>
-<div class="tags">
-<span class="tag">Home</span>
-<span class="tag">Matérias</span>
-<span class="tag">Widgets</span>
-<span class="tag">Parceiros</span>
-<span class="tag">Conteúdos relacionados</span>
-</div>
-</div>
-</section>
-<!-- 9. Busca e localização ---------------------------------------------------------------------- -->
-<section aria-labelledby="busca" class="pt-16 sm:pt-24 lg:pt-32">
-<div class="grid gap-x-16 gap-y-7 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)]">
-<div>
-<p class="label mono mb-5">08</p>
-<h2 class="display text-[clamp(1.75rem,3.6vw,2.5rem)] max-w-[14ch]" id="busca">
-          Busca e localização
-        </h2>
-</div>
-<div>
-<p class="pull max-w-[46ch] text-[clamp(1.0625rem,2vw,1.375rem)]">
-          A seleção da cidade funciona como contexto para toda a experiência, reduzindo o volume
-          inicial de informação e aproximando o conteúdo da realidade do leitor.
-        </p>
-<div class="tags mt-7">
-<span class="tag">Sem cidade selecionada</span>
-<span class="tag">Campo de busca</span>
-<span class="tag">Busca expandida</span>
-<span class="tag">Cidade escolhida</span>
-<span class="tag">Índice de localidades</span>
-<span class="tag">Sem localização</span>
-</div>
-</div>
-</div>
-<!-- IMAGENS 09–10 — sequência de estados + mobile -->
-
-</section>
-<!-- 10. Perfis de candidatos -------------------------------------------------------------------- -->
-<section aria-labelledby="perfis" class="pt-16 sm:pt-24 lg:pt-32">
-<div class="grid gap-x-16 gap-y-7 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)]">
-<div>
-<p class="label mono mb-5">09</p>
-<h2 class="display text-[clamp(1.75rem,3.6vw,2.5rem)] max-w-[14ch]" id="perfis">
-          Perfis de candidatos
-        </h2>
-</div>
-<div>
-<div class="prose max-w-[58ch] text-[1rem] sm:text-[1.0625rem]">
-<p>
-            Os perfis foram pensados para reunir informações eleitorais e conteúdo jornalístico numa
-            mesma experiência. A estrutura precisava acomodar cargos e quantidades de informação
-            diferentes sem perder consistência.
-          </p>
-</div>
-<div class="tags mt-7">
-<span class="tag">Prefeito</span>
-<span class="tag">Vice</span>
-<span class="tag">Vereador</span>
-<span class="tag">Biografia</span>
-<span class="tag">Informações eleitorais</span>
-<span class="tag">Pesquisas</span>
-<span class="tag">Conteúdo relacionado</span>
-<span class="tag">Estados expandidos</span>
-</div>
-</div>
-</div>
-<!-- IMAGENS 11–12 — perfil desktop/mobile + evolução 2022→2024 -->
-
-</section>
-<!-- 11. Apuração ------------------------------------------------------------------------------- -->
-<section aria-labelledby="apuracao" class="pt-16 sm:pt-24 lg:pt-32">
-<div class="grid gap-x-16 gap-y-7 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)]">
-<div>
-<p class="label mono mb-5">10</p>
-<h2 class="display text-[clamp(1.75rem,3.6vw,2.5rem)] max-w-[14ch]" id="apuracao">
-          Apuração
-        </h2>
-<p class="prose mt-6 max-w-[38ch] text-[1rem]">
-          Durante a contagem, a ordem em que a informação aparece é o que sustenta a confiança: o
-          leitor precisa saber onde está e quanto já foi apurado antes de interpretar qualquer
-          número.
-        </p>
-</div>
-<ol class="ranked">
-<li><span class="name">Cidade</span></li>
-<li><span class="name">Turno</span></li>
-<li><span class="name">Percentual de urnas apuradas</span></li>
-<li><span class="name">Cargo</span></li>
-<li><span class="name">Candidatos</span></li>
-<li><span class="name">Votos e percentuais</span></li>
-<li><span class="name">Status eleitoral</span></li>
-<li><span class="name">Resultados complementares</span></li>
+</li>
 </ol>
 </div>
-<div class="mt-10">
-<p class="label mb-3">Estados projetados</p>
-<div class="tags">
-<span class="tag">Em andamento</span>
-<span class="tag">Eleito</span>
-<span class="tag">Reeleito</span>
-<span class="tag">Segundo turno</span>
-<span class="tag">Resultado ainda indefinido</span>
 </div>
-</div>
-<!-- IMAGENS 13–14 — apuração completa + detalhe ampliado -->
-
-
 </section>
-<!-- 12. Mapas e resultados ------------------------------------------------------------------------ -->
-<section aria-labelledby="mapas" class="pt-16 sm:pt-24 lg:pt-32">
-<div class="grid gap-x-16 gap-y-7 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)]">
+<!-- 05 -->
+<section aria-labelledby="arquitetura" class="pt-16 sm:pt-24 lg:pt-32">
+<div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
+<span class="mono label lg:pt-2">05</span>
 <div>
-<p class="label mono mb-5">11</p>
-<h2 class="display text-[clamp(1.75rem,3.6vw,2.5rem)] max-w-[16ch]" id="mapas">
-          Mapas e resultados detalhados
-        </h2>
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="arquitetura">Arquitetura do produto</h2>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>Em vez de uma única página extensa, organizei a cobertura como um sistema de pontos de entrada conectados. O leitor pode começar pela home, por uma matéria ou pela busca. Em qualquer caso, a cidade dá o contexto e os caminhos seguintes se mantêm os mesmos.</p>
 </div>
-<div>
-<div class="prose max-w-[58ch] text-[1rem] sm:text-[1.0625rem]">
-<p>
-            Enquanto as listas facilitavam a consulta objetiva, os mapas permitiam compreender a
-            dimensão territorial do resultado. As duas formas de visualização foram tratadas como
-            complementares.
-          </p>
-</div>
-<div class="tags mt-7">
-<span class="tag">Resultado para prefeito</span>
-<span class="tag">Vereadores</span>
-<span class="tag">Resultado por partido</span>
-<span class="tag">Ordenação por votação</span>
-<span class="tag">Ordenação alfabética</span>
-<span class="tag">Sem localização</span>
+<dl class="system">
+<div><dt>Pontos de entrada <span>· onde o leitor começa</span></dt><dd><ul class="chain"><li><span class="step">Home</span></li><li><span class="step">Matérias</span></li><li><span class="step">Widgets</span></li><li><span class="step">Parceiros</span></li><li><span class="step">Busca ou índice</span></li></ul></dd></div>
+<div aria-hidden="true" class="down">↓</div>
+<div class="is-context"><dt>Contexto <span>· o que define tudo o que vem depois</span></dt><dd><ul class="chain"><li><span class="step">Cidade</span></li></ul></dd></div>
+<div aria-hidden="true" class="down">↓</div>
+<div><dt>Caminhos <span>· conhecer e acompanhar, sempre conectados</span></dt><dd class="paths"><ol class="chain"><li><span class="step">Candidatos</span></li><li><span aria-hidden="true" class="sep">→</span><span class="step">Perfil</span></li></ol><ol class="chain"><li><span class="step">Apuração</span></li><li><span aria-hidden="true" class="sep">→</span><span class="step">Mapas</span></li><li><span aria-hidden="true" class="sep">→</span><span class="step">Resultados</span></li></ol></dd></div>
+</dl>
+<p class="note">Os caminhos se cruzam: o perfil leva à apuração completa, e o card do candidato dentro da matéria leva ao perfil e às notícias.</p>
 </div>
 </div>
-</div>
-<!-- IMAGENS 15–16 — mapa + lista lado a lado -->
-
 </section>
-<!-- 13. Produto distribuído ------------------------------------------------------------------------- -->
-<section aria-labelledby="distribuido" class="pt-16 sm:pt-24 lg:pt-32">
-<div class="grid gap-x-16 gap-y-7 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)]">
+<!-- 06 -->
+<section aria-labelledby="decisoes" class="pt-16 sm:pt-24 lg:pt-32">
+<div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
+<span class="mono label lg:pt-2">06</span>
 <div>
-<p class="label mono mb-5">12</p>
-<h2 class="display text-[clamp(1.75rem,3.6vw,2.5rem)] max-w-[14ch]" id="distribuido">
-          Um produto distribuído
-        </h2>
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="decisoes">Decisões de design</h2>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>Cinco decisões sustentam o sistema. Todas respondem à mesma questão: o que o leitor precisa saber antes de interpretar o próximo dado.</p>
 </div>
-<div>
-<div class="prose max-w-[58ch] text-[1rem] sm:text-[1.0625rem]">
-<p>
-            Os dados eleitorais precisavam acompanhar o leitor dentro do ecossistema editorial. Por
-            isso, a solução foi adaptada para diferentes superfícies, mantendo a mesma lógica de
-            leitura em formatos mais compactos.
-          </p>
+<div class="decision">
+<span class="label mono">Decisão 01</span>
+<h3>A cidade como contexto</h3>
+<div class="prose mt-5 text-[1rem] sm:text-[1.0625rem]">
+<p>Em uma eleição municipal, quase nada faz sentido fora da localidade. Por isso a cidade abre a consulta, em vez de ser um filtro entre outros. Enquanto não é escolhida, os demais campos permanecem visíveis, mas inativos, e mostram o que será possível refinar depois.</p>
+<p>Para quem prefere navegar a buscar, o índice organiza os candidatos de cada cidade a partir da mesma escolha.</p>
 </div>
-<div class="tags mt-7">
-<span class="tag">Página especial</span>
-<span class="tag">Home</span>
-<span class="tag">Matérias</span>
-<span class="tag">Três colunas</span>
-<span class="tag">Quatro colunas</span>
-<span class="tag">Parceiros</span>
-<span class="tag">Tooltips</span>
-<span class="tag">Manchetes</span>
-<span class="tag">Com e sem fotografia</span>
+<figure class="mt-10 sm:mt-12">
+<div class="shot">
+<img alt="Busca de candidatos em dois estados: sem cidade, com os filtros inativos, e com São Paulo selecionada, com todos os filtros ativos e a lista de resultados." height="1496" loading="lazy" src="img/eleicoes-09-busca.webp" width="2240"/>
+</div>
+<figcaption>Antes e depois da escolha da cidade: a estrutura é a mesma, o que muda é o que está disponível. <a class="link-quiet" href="img/eleicoes-09-busca.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+<figure class="mt-10 sm:mt-12">
+<div class="shot">
+<img alt="Índice de candidatos de São Paulo em desktop e mobile, com seleção de UF e cidade no topo e cards de candidatos." height="1166" loading="lazy" src="img/eleicoes-10-indice.webp" width="2240"/>
+</div>
+<figcaption>Índice de candidatos por cidade, em desktop e mobile. <a class="link-quiet" href="img/eleicoes-10-indice.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+</div>
+<div class="decision">
+<span class="label mono">Decisão 02</span>
+<h3>Informação progressiva</h3>
+<div class="prose mt-5 text-[1rem] sm:text-[1.0625rem]">
+<p>O perfil responde primeiro ao essencial: quem é, a que cargo concorre, por qual partido e em que situação está a candidatura. Trajetória, propostas e bens declarados vêm em seguida, em abas e trechos que se expandem.</p>
+<p>A estrutura é a mesma para cargos diferentes e aceita quantidades diferentes de informação. Quando um perfil tem menos conteúdo, a página encolhe sem parecer incompleta.</p>
+</div>
+<div class="duo">
+<figure>
+<div class="shot">
+<img alt="Perfil de candidata fictícia a prefeita, com dados eleitorais e abas de trajetória política, propostas e bens declarados." height="954" loading="lazy" src="img/eleicoes-11-perfil-prefeito.webp" width="1440"/>
+</div>
+<figcaption>Perfil para prefeito, com três abas de conteúdo. <a class="link-quiet" href="img/eleicoes-11-perfil-prefeito.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+<figure>
+<div class="shot">
+<img alt="Perfil de candidata fictícia a vereadora, com a mesma estrutura e apenas a aba de bens declarados." height="954" loading="lazy" src="img/eleicoes-12-perfil-vereador.webp" width="1440"/>
+</div>
+<figcaption>Perfil para vereador: mesma estrutura, menos conteúdo. <a class="link-quiet" href="img/eleicoes-12-perfil-vereador.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+</div>
+</div>
+<div class="decision">
+<span class="label mono">Decisão 03</span>
+<h3>Contexto antes dos números</h3>
+<div class="prose mt-5 text-[1rem] sm:text-[1.0625rem]">
+<p>Um percentual isolado pode ser lido como resultado final quando ainda é parcial. A tela de apuração segue uma ordem de leitura que situa o leitor antes de apresentar votos.</p>
+</div>
+<ol class="order">
+<li>Cidade</li>
+<li>Turno</li>
+<li>Percentual de urnas apuradas</li>
+<li>Cargo</li>
+<li>Candidatos</li>
+<li>Votos e percentuais</li>
+<li>Status eleitoral</li>
+<li>Resultados complementares</li>
+</ol>
+<div class="prose mt-8 text-[1rem] sm:text-[1.0625rem]">
+<p>A sequência orienta a hierarquia em todos os formatos. No status, cor, forma e texto trabalham juntos, para que a situação de cada candidato não dependa só da cor. Repetir essa lógica torna a leitura previsível, e a previsibilidade ajuda a sustentar a confiança.</p>
+</div>
+<figure class="mt-10 sm:mt-12">
+<div class="shot">
+<img alt="Página de apuração em desktop: filtros e turno no topo, mapa de São Paulo com tooltip de uma zona eleitoral, lista de candidatos, legenda de status e percentual de urnas apuradas." height="1474" loading="lazy" src="img/eleicoes-13-apuracao.webp" width="2240"/>
+</div>
+<figcaption>Apuração em desktop: filtros, turno e legenda no topo, mapa e candidatos no mesmo campo de visão. <a class="link-quiet" href="img/eleicoes-13-apuracao.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+</div>
+<div class="decision">
+<span class="label mono">Decisão 04</span>
+<h3>Listas e mapas como formas complementares de leitura</h3>
+<div class="prose mt-5 text-[1rem] sm:text-[1.0625rem]">
+<p>A lista serve para consultar e comparar. O mapa mostra como o resultado se distribui no território. Em vez de escolher um, coloquei os dois sob o mesmo contexto, para que o leitor passe de uma pergunta a outra sem recomeçar.</p>
+<p>Nas listas de vereadores, a ordenação traduz intenções: por votação, para acompanhar a disputa; em ordem alfabética, para encontrar um nome; por partido, para entender a composição. Na ordem alfabética, a posição na votação continua visível ao lado do nome.</p>
+</div>
+<div class="duo">
+<figure>
+<div class="shot">
+<img alt="Lista de vereadores ordenada por votação, do primeiro ao décimo terceiro colocado." height="1112" loading="lazy" src="img/eleicoes-14-lista-votacao.webp" width="1440"/>
+</div>
+<figcaption>Ordenação por votação: acompanhar a disputa. <a class="link-quiet" href="img/eleicoes-14-lista-votacao.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+<figure>
+<div class="shot">
+<img alt="A mesma lista de vereadores em ordem alfabética, mantendo a posição de cada um na votação." height="1112" loading="lazy" src="img/eleicoes-15-lista-alfabetica.webp" width="1440"/>
+</div>
+<figcaption>Ordem alfabética: encontrar um nome sem perder a posição. <a class="link-quiet" href="img/eleicoes-15-lista-alfabetica.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+</div>
+</div>
+<div class="decision">
+<span class="label mono">Decisão 05</span>
+<h3>Projetar para a ausência e a transformação dos dados</h3>
+<div class="prose mt-5 text-[1rem] sm:text-[1.0625rem]">
+<p>Em uma apuração, a tela cheia de dados é apenas um dos estados possíveis. Desenhei a experiência também para quando a localização não é conhecida, a contagem não começou ou o resultado ainda é parcial.</p>
+</div>
+<dl class="rows">
+<div><dt>Indisponível</dt><dd>Sem localização ou sem dados, a estrutura permanece e indica o que será exibido.</dd></div>
+<div><dt>Incompleto</dt><dd>Campos e listas aceitam informação parcial sem quebrar a leitura.</dd></div>
+<div><dt>Provisório</dt><dd>O percentual de urnas acompanha os números e o status diferencia o que ainda pode mudar.</dd></div>
+<div><dt>Definitivo</dt><dd>Eleitos e resultados por partido ganham destaque, na mesma estrutura.</dd></div>
+</dl>
+<figure class="mt-10 sm:mt-12">
+<div class="shot">
+<img alt="Página de apuração sem localização definida, em desktop e mobile: mapa do Brasil, candidatos em estado vazio e barra de urnas sem preenchimento." height="1098" loading="lazy" src="img/eleicoes-16-sem-localizacao.webp" width="2240"/>
+</div>
+<figcaption>Sem localização: o mapa do Brasil assume o lugar da cidade e a lista antecipa a estrutura que virá. <a class="link-quiet" href="img/eleicoes-16-sem-localizacao.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
 </div>
 </div>
 </div>
-<!-- IMAGEM 17 — o mesmo dado em superfícies diferentes -->
-
 </section>
-<!-- 14. Sistema de componentes ------------------------------------------------------------------------ -->
+<!-- 07 -->
+<section aria-labelledby="aplicacoes" class="pt-16 sm:pt-24 lg:pt-32">
+<div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
+<span class="mono label lg:pt-2">07</span>
+<div>
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="aplicacoes">A experiência e suas aplicações</h2>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>A informação eleitoral não vive só na página especial. Ela precisa encontrar o leitor onde ele está, com a mesma lógica e em formatos que respeitam cada contexto editorial.</p>
+</div>
+<dl class="dimensions mt-10">
+<div><dt>Página especial</dt><dd>Apuração completa, com mapas, listas e resultados por partido.</dd></div>
+<div><dt>Home</dt><dd>Módulo resumido, que convive com as manchetes e leva à apuração completa.</dd></div>
+<div><dt>Matérias</dt><dd>Tooltip com o card do candidato no texto e módulo de apuração entre parágrafos.</dd></div>
+<div><dt>Widgets</dt><dd>Versões com e sem lista de vereadores, conforme o espaço.</dd></div>
+<div><dt>Parceiros</dt><dd>Módulo com identificação do Estadão para uso em outros sites.</dd></div>
+<div><dt>Variações</dt><dd>Larguras de coluna diferentes e composições com e sem foto.</dd></div>
+</dl>
+<figure class="mt-10 sm:mt-12">
+<div class="shot">
+<img alt="Recortes de uma matéria em desktop e mobile: tooltip com o card de um candidato sobre o texto e módulo de apuração com lista de vereadores." height="2056" loading="lazy" src="img/eleicoes-17-materia.webp" width="2240"/>
+</div>
+<figcaption>Recortes da matéria, em desktop e mobile: o card do candidato aparece no texto e a apuração acompanha a leitura. <a class="link-quiet" href="img/eleicoes-17-materia.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+</div>
+</div>
+</section>
+<!-- 08 -->
 <section aria-labelledby="componentes" class="pt-16 sm:pt-24 lg:pt-32">
-<div class="grid gap-x-16 gap-y-7 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)]">
+<div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
+<span class="mono label lg:pt-2">08</span>
 <div>
-<p class="label mono mb-5">13</p>
-<h2 class="display text-[clamp(1.75rem,3.6vw,2.5rem)] max-w-[14ch]" id="componentes">
-          Sistema de componentes
-        </h2>
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="componentes">Sistema de componentes</h2>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>Para que a cobertura coubesse em tantos lugares, organizei a interface em um sistema de componentes específico para eleições. Cada peça guarda uma regra de apresentação e pode ser recombinada sem redesenhar a informação.</p>
 </div>
-<div>
-<div class="prose max-w-[58ch] text-[1rem] sm:text-[1.0625rem]">
-<p>
-            Para sustentar diferentes páginas, cargos, estados e tamanhos de tela, organizei a
-            interface a partir de padrões reutilizáveis. Isso permitia manter consistência sem
-            limitar as necessidades específicas de cada contexto editorial.
-          </p>
+<dl class="rows">
+<div><dt>Contexto</dt><dd>Busca, filtros, seleção de cidade e alternância de turno.</dd></div>
+<div><dt>Candidatos</dt><dd>Cards, listas e tooltips, com e sem foto.</dd></div>
+<div><dt>Apuração</dt><dd>Barras de progresso, percentuais, status e legenda.</dd></div>
+<div><dt>Território</dt><dd>Módulos de mapa com detalhe por área.</dd></div>
+<div><dt>Distribuição</dt><dd>Widgets em diferentes larguras de coluna.</dd></div>
+</dl>
+<figure class="mt-10 sm:mt-12">
+<div class="shot">
+<img alt="O mesmo módulo de apuração em quatro larguras: doze colunas, quatro colunas, três colunas e mobile." height="1550" loading="lazy" src="img/eleicoes-18-componentes.webp" width="2240"/>
 </div>
-<div class="tags mt-7">
-<span class="tag">Card de candidato</span>
-<span class="tag">Busca</span>
-<span class="tag">Filtro</span>
-<span class="tag">Status eleitoral</span>
-<span class="tag">Barra de resultado</span>
-<span class="tag">Tooltip</span>
-<span class="tag">Lista</span>
-<span class="tag">Widget</span>
-<span class="tag">Módulo de mapa</span>
+<figcaption>O mesmo módulo em quatro larguras. O que se repete é a ordem da informação; o que varia é quanto dela aparece. <a class="link-quiet" href="img/eleicoes-18-componentes.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+<div class="prose mt-8 text-[1rem] sm:text-[1.0625rem]">
+<p>O reuso traz consistência para quem lê e torna o sistema mais simples de ampliar: um novo formato parte de peças e regras que já existem.</p>
 </div>
 </div>
 </div>
-<!-- IMAGEM 18 — biblioteca de componentes -->
-
 </section>
-<!-- 15. Responsividade e casos extremos ------------------------------------------------------------------ -->
-<section aria-labelledby="responsivo" class="pt-16 sm:pt-24 lg:pt-32">
-<div class="grid gap-x-16 gap-y-7 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)]">
+<!-- 09 -->
+<section aria-labelledby="responsividade" class="pt-16 sm:pt-24 lg:pt-32">
+<div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
+<span class="mono label lg:pt-2">09</span>
 <div>
-<p class="label mono mb-5">14</p>
-<h2 class="display text-[clamp(1.75rem,3.6vw,2.5rem)] max-w-[16ch]" id="responsivo">
-          Responsividade e casos extremos
-        </h2>
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="responsividade">Responsividade e estados alternativos</h2>
+<p class="pull">Em telas menores, a decisão não é o que cabe, e sim o que precisa ser lido primeiro.</p>
+<div class="prose mt-10 text-[1rem] sm:text-[1.0625rem]">
+<p>No desktop, mapa e candidatos dividem a tela. No mobile, a ordem é refeita: urnas apuradas e candidatos vêm antes, o mapa entra em seguida e os vereadores vêm na sequência.</p>
 </div>
+<figure class="mt-10 sm:mt-12">
+<div class="shot">
+<img alt="Quatro recortes mobile: busca com filtros recolhidos, busca com filtros abertos, topo da apuração com candidatos e continuação com mapa e lista de vereadores." height="1440" loading="lazy" src="img/eleicoes-19-mobile.webp" width="2240"/>
+</div>
+<figcaption>No mobile: busca com filtros recolhidos e abertos, topo da apuração e sua continuação, com mapa e vereadores. <a class="link-quiet" href="img/eleicoes-19-mobile.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+<dl class="dimensions mt-10">
+<div><dt>Listas extensas</dt><dd>Carregamento por etapas, para que a página não comece longa demais.</dd></div>
+<div><dt>Quantidades variáveis</dt><dd>Poucos ou muitos candidatos ocupam a mesma estrutura.</dd></div>
+<div><dt>Com e sem foto</dt><dd>A leitura se mantém quando a imagem não está disponível.</dd></div>
+<div><dt>Busca aberta e fechada</dt><dd>Filtros recolhidos ou abertos, conforme a necessidade de refinar.</dd></div>
+<div><dt>Sem localização</dt><dd>A página orienta a escolha da cidade em vez de aparecer vazia.</dd></div>
+<div><dt>Resultados provisórios</dt><dd>Urnas e status permanecem próximos dos números.</dd></div>
+</dl>
+</div>
+</div>
+</section>
+<!-- 10 -->
+<section aria-labelledby="contribuicoes" class="pt-16 sm:pt-24 lg:pt-32">
+<div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
+<span class="mono label lg:pt-2">10</span>
 <div>
-<p class="prose max-w-[58ch] text-[1rem] sm:text-[1.0625rem]">
-          Em telas menores, a decisão não é o que cabe, e sim o que precisa ser lido primeiro —
-          especialmente quando a lista é longa, a foto não existe ou o dado ainda não chegou.
-        </p>
-<ul class="spec-list mt-7">
-<li>Reorganização da hierarquia</li>
-<li>Listas extensas</li>
-<li>Diferentes quantidades de candidatos</li>
-<li>Conteúdo com e sem imagem</li>
-<li>Busca aberta e fechada</li>
-<li>Ausência de localização</li>
-<li>Estados provisórios</li>
-<li>Páginas longas</li>
-</ul>
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="contribuicoes">Escala e contribuições</h2>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>A abrangência do projeto está na quantidade de situações que a mesma lógica precisava resolver.</p>
+</div>
+<dl class="dimensions mt-10">
+<div><dt>Perfis e cargos</dt><dd>Prefeito, vice e vereador.</dd></div>
+<div><dt>Pontos de entrada</dt><dd>Home, matérias, busca, índice, widgets e parceiros.</dd></div>
+<div><dt>Tipos de visualização</dt><dd>Listas, mapas, barras e resultados por partido.</dd></div>
+<div><dt>Superfícies</dt><dd>Página especial, home, matérias e sites parceiros.</dd></div>
+<div><dt>Dispositivos</dt><dd>Desktop, tablet e mobile.</dd></div>
+<div><dt>Componentes e estados</dt><dd>Da ausência de dados ao resultado definitivo.</dd></div>
+</dl>
+<div class="prose mt-10 text-[1rem] sm:text-[1.0625rem]">
+<p>Não há métricas de uso disponíveis para este case. O que apresento como resultado é a contribuição do design: uma arquitetura que conecta toda a jornada eleitoral, uma hierarquia comum para ler dados em transformação, um sistema de componentes para diferentes superfícies e estados previstos para o que ainda não se sabe.</p>
 </div>
 </div>
-<!-- IMAGENS 19–20 — três larguras + casos extremos -->
-
-
+</div>
 </section>
-<!-- 16. Escala da solução ---------------------------------------------------------------------------- -->
-<section aria-labelledby="escala" class="pt-16 sm:pt-24 lg:pt-32">
-<p class="label mono mb-5">15</p>
-<h2 class="display text-[clamp(1.75rem,3.6vw,2.5rem)] max-w-[14ch]" id="escala">
-      Escala da solução
-    </h2>
-<ul class="facts mt-10 max-w-[58rem]">
-<li><span class="k">Perfis</span><span class="v">Prefeito, vice e vereador</span></li>
-<li><span class="k">Entrada</span><span class="v">Busca por cidade e índice de localidades</span></li>
-<li><span class="k">Resultados</span><span class="v">Apuração, mapas e resultados por partido</span></li>
-<li><span class="k">Distribuição</span><span class="v">Página especial, home, matérias e parceiros</span></li>
-<li><span class="k">Telas</span><span class="v">Desktop, tablet e mobile</span></li>
-<li><span class="k">Interface</span><span class="v">Uma biblioteca de componentes com múltiplos estados</span></li>
-</ul>
-</section>
-<!-- 17. Aprendizados ---------------------------------------------------------------------------------- -->
+<!-- Reflexão -->
 <section aria-labelledby="aprendizados" class="pt-16 sm:pt-24 lg:pt-32">
-<div class="rule-top pt-10 sm:pt-12">
+<div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
+<span aria-hidden="true" class="mono label lg:pt-2">—</span>
+<div>
 <p class="label mb-6">O que ficou</p>
-<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)] max-w-[24ch]" id="aprendizados">
-        Os dados mudam em tempo real. A interface precisa continuar previsível.
-      </h2>
-<div class="prose mt-8 max-w-[62ch] text-[1rem] sm:text-[1.0625rem]">
-<p>
-          Projetar uma cobertura eleitoral exige equilibrar precisão, velocidade e clareza. Os dados
-          mudam em tempo real, mas a interface precisa continuar previsível e confiável.
-        </p>
-<p>
-          O projeto reforçou a importância de pensar em sistemas, não em páginas isoladas. Busca,
-          perfis, apuração, mapas e componentes editoriais precisavam funcionar individualmente e,
-          ao mesmo tempo, formar uma experiência coerente.
-        </p>
-<p>
-          Também mostrou que, em produtos orientados por dados, estados incompletos e situações
-          excepcionais não são casos secundários: fazem parte da experiência principal.
-        </p>
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="aprendizados">Os dados mudam em tempo real. A interface precisa continuar previsível.</h2>
+<div class="prose mt-8 text-[1rem] sm:text-[1.0625rem]">
+<p>Em uma cobertura eleitoral, precisão, velocidade e clareza disputam o mesmo espaço. O projeto reforçou que essa tensão se resolve na estrutura: quando a ordem de leitura é estável, o número pode mudar sem que o leitor perca a referência.</p>
+<p>Isso só se sustenta quando se projeta o sistema, e não a página. É ele que permite que um componente mude de tamanho, de lugar ou de estado e continue dizendo a mesma coisa.</p>
+<p>E o estado incompleto deixou de ser exceção. Em produtos orientados por dados, dizer com clareza o que ainda não se sabe também é informar.</p>
+</div>
 </div>
 </div>
 </section>
