@@ -311,7 +311,7 @@
 <div>
 <h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="atuacao">Minha atuação</h2>
 <div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
-<p>Como Product Designer Sênior, fui responsável pela concepção da experiência digital de eleições do Estadão, da investigação exploratória à definição da arquitetura da informação, dos fluxos, dos estados de interface e do design final.</p>
+<p>Como Product Designer Sênior, fui responsável pela concepção da experiência de apuração e resultados das eleições no Estadão, da investigação exploratória à definição da arquitetura da informação, dos fluxos, dos estados de interface e do design final.</p>
 <p>Minha atuação envolveu transformar informações eleitorais complexas em uma estrutura de experiência coerente, capaz de funcionar em diferentes momentos da jornada, superfícies editoriais e dispositivos.</p>
 </div>
 <dl class="rows">
@@ -359,15 +359,15 @@
 </figure>
 </div>
 <div class="prose mt-10 text-[1rem] sm:text-[1.0625rem]">
-<p>As imagens acima são referências analisadas, não telas do projeto. Debates, checagem de declarações, jogos e simulações também entraram na investigação, para ampliar o repertório de possibilidades da cobertura. O desenho final se concentrou em busca, perfis, apuração, mapas, resultados e aplicações editoriais.</p>
+<p>As imagens acima são referências analisadas, não telas do projeto. Debates, checagem de declarações, jogos e simulações também entraram na investigação, para ampliar o repertório de possibilidades da cobertura. Meu trabalho se concentrou em apuração, mapas, resultados e aplicações editoriais.</p>
 </div>
 <div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
 <p>Da investigação exploratória saíram seis direcionadores. Eles não vêm de testes com usuários: são a síntese do que as referências e o levantamento das informações mostraram, e orientaram as decisões seguintes.</p>
 </div>
 <dl class="rows">
-<div><dt>A cidade orienta a experiência</dt><dd>Em uma eleição municipal, o que é relevante depende da localidade. A cidade virou a primeira escolha do fluxo.</dd></div>
+<div><dt>A cidade orienta a experiência</dt><dd>Em uma eleição municipal, o que é relevante depende da localidade.</dd></div>
 <div><dt>A informação é progressiva</dt><dd>Localidade, cargo, turno e estágio da apuração vêm antes dos detalhes.</dd></div>
-<div><dt>O produto começa antes da votação</dt><dd>Perfis, busca e índice passaram a fazer parte do mesmo sistema da apuração.</dd></div>
+<div><dt>O produto começa antes da votação</dt><dd>A cobertura já é útil quando o leitor ainda está conhecendo as candidaturas.</dd></div>
 <div><dt>Listas e mapas se complementam</dt><dd>Cada formato responde a uma pergunta diferente e os dois compartilham o mesmo contexto.</dd></div>
 <div><dt>Estados incompletos são projeto</dt><dd>Ausência de dado, dado parcial e resultado definitivo receberam desenho próprio.</dd></div>
 <div><dt>O conteúdo precisa circular</dt><dd>Os módulos foram pensados para sair da página especial e ocupar outros espaços.</dd></div>
@@ -388,18 +388,17 @@
 <li>
 <figure>
 <div class="shot">
-<img alt="Perfil de candidata fictícia no mobile, com foto, número, partido, coligação e dados pessoais." height="1120" loading="lazy" src="img/eleicoes-06-jornada-antes.webp" width="800"/>
+<img alt="Matéria no mobile com o card de um candidato aberto sobre o texto: foto, número, partido, cargo, vice e acesso a notícias." height="1120" loading="lazy" src="img/eleicoes-20-jornada-materia.webp" width="800"/>
 </div>
-<figcaption>Perfil no mobile. <a class="link-quiet" href="img/eleicoes-06-jornada-antes.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+<figcaption>Matéria no mobile. <a class="link-quiet" href="img/eleicoes-20-jornada-materia.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
 </figure>
 <div>
 <span class="label">Antes</span>
 <h3>Conhecer</h3>
 <ul>
-<li>Encontrar a cidade</li>
-<li>Consultar candidatos</li>
-<li>Explorar perfis</li>
-<li>Acessar informações eleitorais e conteúdo jornalístico</li>
+<li>Reconhecer candidatos citados na matéria</li>
+<li>Ver número, partido, cargo e vice</li>
+<li>Acessar notícias relacionadas</li>
 </ul>
 </div>
 </li>
@@ -450,16 +449,16 @@
 <div>
 <h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="arquitetura">Arquitetura do produto</h2>
 <div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
-<p>Em vez de uma única página extensa, organizei a cobertura como um sistema de pontos de entrada conectados. O leitor pode começar pela home, por uma matéria ou pela busca. Em qualquer caso, a cidade dá o contexto e os caminhos seguintes se mantêm os mesmos.</p>
+<p>Em vez de uma única página extensa, organizei a apuração como um sistema de pontos de entrada conectados. O leitor pode começar pela home, por uma matéria ou por um site parceiro. Em qualquer caso, cidade, turno e cargo situam a leitura dos resultados.</p>
 </div>
 <dl class="system">
-<div><dt>Pontos de entrada <span>· onde o leitor começa</span></dt><dd><ul class="chain"><li><span class="step">Home</span></li><li><span class="step">Matérias</span></li><li><span class="step">Widgets</span></li><li><span class="step">Parceiros</span></li><li><span class="step">Busca ou índice</span></li></ul></dd></div>
+<div><dt>Pontos de entrada <span>· onde o leitor começa</span></dt><dd><ul class="chain"><li><span class="step">Home</span></li><li><span class="step">Matérias</span></li><li><span class="step">Widgets</span></li><li><span class="step">Parceiros</span></li></ul></dd></div>
 <div aria-hidden="true" class="down">↓</div>
-<div class="is-context"><dt>Contexto <span>· o que define tudo o que vem depois</span></dt><dd><ul class="chain"><li><span class="step">Cidade</span></li></ul></dd></div>
+<div class="is-context"><dt>Contexto <span>· o que situa a leitura</span></dt><dd><ul class="chain"><li><span class="step">Cidade</span></li><li><span class="step">Turno</span></li><li><span class="step">Cargo</span></li></ul></dd></div>
 <div aria-hidden="true" class="down">↓</div>
-<div><dt>Caminhos <span>· conhecer e acompanhar, sempre conectados</span></dt><dd class="paths"><ol class="chain"><li><span class="step">Candidatos</span></li><li><span aria-hidden="true" class="sep">→</span><span class="step">Perfil</span></li></ol><ol class="chain"><li><span class="step">Apuração</span></li><li><span aria-hidden="true" class="sep">→</span><span class="step">Mapas</span></li><li><span aria-hidden="true" class="sep">→</span><span class="step">Resultados</span></li></ol></dd></div>
+<div><dt>Caminho <span>· da contagem ao resultado</span></dt><dd class="paths"><ol class="chain"><li><span class="step">Apuração</span></li><li><span aria-hidden="true" class="sep">→</span><span class="step">Mapas</span></li><li><span aria-hidden="true" class="sep">→</span><span class="step">Resultados</span></li></ol></dd></div>
 </dl>
-<p class="note">Os caminhos se cruzam: o perfil leva à apuração completa, e o card do candidato dentro da matéria leva ao perfil e às notícias.</p>
+<p class="note">Dentro da matéria, o card do candidato leva às notícias relacionadas, e o módulo de apuração leva à página completa.</p>
 </div>
 </div>
 </section>
@@ -470,52 +469,10 @@
 <div>
 <h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="decisoes">Decisões de design</h2>
 <div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
-<p>Cinco decisões sustentam o sistema. Todas respondem à mesma questão: o que o leitor precisa saber antes de interpretar o próximo dado.</p>
+<p>Três decisões sustentam o sistema. Todas respondem à mesma questão: o que o leitor precisa saber antes de interpretar o próximo dado.</p>
 </div>
 <div class="decision">
 <span class="label mono">Decisão 01</span>
-<h3>A cidade como contexto</h3>
-<div class="prose mt-5 text-[1rem] sm:text-[1.0625rem]">
-<p>Em uma eleição municipal, quase nada faz sentido fora da localidade. Por isso a cidade abre a consulta, em vez de ser um filtro entre outros. Enquanto não é escolhida, os demais campos permanecem visíveis, mas inativos, e mostram o que será possível refinar depois.</p>
-<p>Para quem prefere navegar a buscar, o índice organiza os candidatos de cada cidade a partir da mesma escolha.</p>
-</div>
-<figure class="mt-10 sm:mt-12">
-<div class="shot">
-<img alt="Busca de candidatos em dois estados: sem cidade, com os filtros inativos, e com São Paulo selecionada, com todos os filtros ativos e a lista de resultados." height="1496" loading="lazy" src="img/eleicoes-09-busca.webp" width="2240"/>
-</div>
-<figcaption>Antes e depois da escolha da cidade: a estrutura é a mesma, o que muda é o que está disponível. <a class="link-quiet" href="img/eleicoes-09-busca.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
-</figure>
-<figure class="mt-10 sm:mt-12">
-<div class="shot">
-<img alt="Índice de candidatos de São Paulo em desktop e mobile, com seleção de UF e cidade no topo e cards de candidatos." height="1166" loading="lazy" src="img/eleicoes-10-indice.webp" width="2240"/>
-</div>
-<figcaption>Índice de candidatos por cidade, em desktop e mobile. <a class="link-quiet" href="img/eleicoes-10-indice.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
-</figure>
-</div>
-<div class="decision">
-<span class="label mono">Decisão 02</span>
-<h3>Informação progressiva</h3>
-<div class="prose mt-5 text-[1rem] sm:text-[1.0625rem]">
-<p>O perfil responde primeiro ao essencial: quem é, a que cargo concorre, por qual partido e em que situação está a candidatura. Trajetória, propostas e bens declarados vêm em seguida, em abas e trechos que se expandem.</p>
-<p>A estrutura é a mesma para cargos diferentes e aceita quantidades diferentes de informação. Quando um perfil tem menos conteúdo, a página encolhe sem parecer incompleta.</p>
-</div>
-<div class="duo">
-<figure>
-<div class="shot">
-<img alt="Perfil de candidata fictícia a prefeita, com dados eleitorais e abas de trajetória política, propostas e bens declarados." height="954" loading="lazy" src="img/eleicoes-11-perfil-prefeito.webp" width="1440"/>
-</div>
-<figcaption>Perfil para prefeito, com três abas de conteúdo. <a class="link-quiet" href="img/eleicoes-11-perfil-prefeito.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
-</figure>
-<figure>
-<div class="shot">
-<img alt="Perfil de candidata fictícia a vereadora, com a mesma estrutura e apenas a aba de bens declarados." height="954" loading="lazy" src="img/eleicoes-12-perfil-vereador.webp" width="1440"/>
-</div>
-<figcaption>Perfil para vereador: mesma estrutura, menos conteúdo. <a class="link-quiet" href="img/eleicoes-12-perfil-vereador.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
-</figure>
-</div>
-</div>
-<div class="decision">
-<span class="label mono">Decisão 03</span>
 <h3>Contexto antes dos números</h3>
 <div class="prose mt-5 text-[1rem] sm:text-[1.0625rem]">
 <p>Um percentual isolado pode ser lido como resultado final quando ainda é parcial. A tela de apuração segue uma ordem de leitura que situa o leitor antes de apresentar votos.</p>
@@ -541,7 +498,7 @@
 </figure>
 </div>
 <div class="decision">
-<span class="label mono">Decisão 04</span>
+<span class="label mono">Decisão 02</span>
 <h3>Listas e mapas como formas complementares de leitura</h3>
 <div class="prose mt-5 text-[1rem] sm:text-[1.0625rem]">
 <p>A lista serve para consultar e comparar. O mapa mostra como o resultado se distribui no território. Em vez de escolher um, coloquei os dois sob o mesmo contexto, para que o leitor passe de uma pergunta a outra sem recomeçar.</p>
@@ -563,7 +520,7 @@
 </div>
 </div>
 <div class="decision">
-<span class="label mono">Decisão 05</span>
+<span class="label mono">Decisão 03</span>
 <h3>Projetar para a ausência e a transformação dos dados</h3>
 <div class="prose mt-5 text-[1rem] sm:text-[1.0625rem]">
 <p>Em uma apuração, a tela cheia de dados é apenas um dos estados possíveis. Desenhei a experiência também para quando a localização não é conhecida, a contagem não começou ou o resultado ainda é parcial.</p>
@@ -620,7 +577,7 @@
 <p>Para que a cobertura coubesse em tantos lugares, organizei a interface em um sistema de componentes específico para eleições. Cada peça guarda uma regra de apresentação e pode ser recombinada sem redesenhar a informação.</p>
 </div>
 <dl class="rows">
-<div><dt>Contexto</dt><dd>Busca, filtros, seleção de cidade e alternância de turno.</dd></div>
+<div><dt>Contexto</dt><dd>Filtros de localidade e alternância de turno.</dd></div>
 <div><dt>Candidatos</dt><dd>Cards, listas e tooltips, com e sem foto.</dd></div>
 <div><dt>Apuração</dt><dd>Barras de progresso, percentuais, status e legenda.</dd></div>
 <div><dt>Território</dt><dd>Módulos de mapa com detalhe por área.</dd></div>
@@ -650,15 +607,15 @@
 </div>
 <figure class="mt-10 sm:mt-12">
 <div class="shot">
-<img alt="Quatro recortes mobile: busca com filtros recolhidos, busca com filtros abertos, topo da apuração com candidatos e continuação com mapa e lista de vereadores." height="1440" loading="lazy" src="img/eleicoes-19-mobile.webp" width="2240"/>
+<img alt="Quatro recortes da apuração no mobile: topo com urnas e candidatos, mapa com lista de vereadores, vereadores por partido e estado sem localização." height="1440" loading="lazy" src="img/eleicoes-21-mobile-apuracao.webp" width="2240"/>
 </div>
-<figcaption>No mobile: busca com filtros recolhidos e abertos, topo da apuração e sua continuação, com mapa e vereadores. <a class="link-quiet" href="img/eleicoes-19-mobile.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+<figcaption>Apuração no mobile: urnas e candidatos, mapa e vereadores, resultado por partido e estado sem localização. <a class="link-quiet" href="img/eleicoes-21-mobile-apuracao.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
 </figure>
 <dl class="dimensions mt-10">
 <div><dt>Listas extensas</dt><dd>Carregamento por etapas, para que a página não comece longa demais.</dd></div>
 <div><dt>Quantidades variáveis</dt><dd>Poucos ou muitos candidatos ocupam a mesma estrutura.</dd></div>
 <div><dt>Com e sem foto</dt><dd>A leitura se mantém quando a imagem não está disponível.</dd></div>
-<div><dt>Busca aberta e fechada</dt><dd>Filtros recolhidos ou abertos, conforme a necessidade de refinar.</dd></div>
+<div><dt>Mapa</dt><dd>O detalhe por área continua disponível, a partir do toque.</dd></div>
 <div><dt>Sem localização</dt><dd>A página orienta a escolha da cidade em vez de aparecer vazia.</dd></div>
 <div><dt>Resultados provisórios</dt><dd>Urnas e status permanecem próximos dos números.</dd></div>
 </dl>
@@ -675,15 +632,15 @@
 <p>As telas do projeto apresentadas aqui foram publicadas na cobertura do Estadão. A abrangência está na quantidade de situações que a mesma lógica precisava resolver.</p>
 </div>
 <dl class="dimensions mt-10">
-<div><dt>Perfis e cargos</dt><dd>Prefeito, vice e vereador.</dd></div>
-<div><dt>Pontos de entrada</dt><dd>Home, matérias, busca, índice, widgets e parceiros.</dd></div>
+<div><dt>Cargos</dt><dd>Prefeito e vereador.</dd></div>
+<div><dt>Pontos de entrada</dt><dd>Home, matérias, widgets e parceiros.</dd></div>
 <div><dt>Tipos de visualização</dt><dd>Listas, mapas, barras e resultados por partido.</dd></div>
 <div><dt>Superfícies</dt><dd>Página especial, home, matérias e sites parceiros.</dd></div>
 <div><dt>Dispositivos</dt><dd>Desktop e mobile.</dd></div>
 <div><dt>Componentes e estados</dt><dd>Da ausência de dados ao resultado definitivo.</dd></div>
 </dl>
 <div class="prose mt-10 text-[1rem] sm:text-[1.0625rem]">
-<p>Não há métricas de uso disponíveis para este case. O que apresento como resultado é a contribuição do design: uma arquitetura que conecta toda a jornada eleitoral, uma hierarquia comum para ler dados em transformação, um sistema de componentes para diferentes superfícies e estados previstos para o que ainda não se sabe.</p>
+<p>Não há métricas de uso disponíveis para este case. O que apresento como resultado é a contribuição do design: uma arquitetura que conecta a apuração aos diferentes espaços do jornal, uma hierarquia comum para ler dados em transformação, um sistema de componentes para diferentes superfícies e estados previstos para o que ainda não se sabe.</p>
 </div>
 </div>
 </div>
