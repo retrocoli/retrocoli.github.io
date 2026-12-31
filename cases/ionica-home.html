@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
-<title>iônica — Evolução da Home — Rê Trocoli</title>
+<title>iônica: De vitrine de funcionalidades a hub educacional — Rê Trocoli</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
@@ -103,8 +103,8 @@
     position: relative;
   }
   .shot img { width: 100%; height: auto; display: block; border-radius: 10px; }
-  .shot-note { font-size: 0.8125rem; line-height: 1.5; color: var(--ink-faint); max-width: 34ch; }
-  .shot-note-sm { font-size: 0.75rem; line-height: 1.45; color: var(--ink-faint); max-width: 24ch; }
+  /* Com imagem, o quadro acompanha a proporção original: sem corte nem sobra */
+  .shot:has(img) { padding: 0; aspect-ratio: auto; }
   figcaption { margin-top: 0.75rem; font-size: 0.8125rem; line-height: 1.55; color: var(--ink-muted); }
 
   /* Destaque editorial ---------------------------------------------------------- */
@@ -117,136 +117,105 @@
     color: var(--ink);
   }
 
-  /* Nota discreta ---------------------------------------------------------------- */
-  .note {
-    border-left: 2px solid var(--rule);
-    padding-left: 1.125rem;
-    font-size: 0.875rem;
-    line-height: 1.6;
-    color: var(--ink-faint);
-    max-width: 56ch;
-  }
+  .pull { margin-top: 2.5rem; font-size: clamp(1.125rem, 2.2vw, 1.5rem); }
+  .pull-lg { font-size: clamp(1.375rem, 3vw, 2rem); letter-spacing: -0.02em; line-height: 1.25; }
 
-  /* Listas em colunas -------------------------------------------------------------- */
-  .spec-list { columns: 1; column-gap: 4rem; list-style: none; margin: 0; padding: 0; }
-  @media (min-width: 640px) { .spec-list { columns: 2; } }
-  .spec-list li {
-    break-inside: avoid;
-    padding: 0.5625rem 0;
-    border-top: 1px solid var(--rule);
-    font-size: 0.9375rem;
-    line-height: 1.5;
-    color: var(--ink-muted);
-  }
-
-  /* Blocos rotulados (fontes, princípios, perfis) ------------------------------------ */
-  .blocks { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 3rem; }
-  @media (min-width: 640px) { .blocks.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (min-width: 900px) { .blocks.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  .blocks li { padding: 1.125rem 0; border-top: 1px solid var(--rule); }
-  .blocks .k {
-    font-size: 0.6875rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+  /* Links discretos --------------------------------------------------------------- */
+  .link-quiet {
     color: var(--ink);
-    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 1px;
+    transition: color 200ms ease, border-color 200ms ease;
   }
-  .blocks .d { margin-top: 0.4375rem; font-size: 0.9375rem; line-height: 1.6; color: var(--ink-muted); max-width: 44ch; }
+  .link-quiet:hover { color: var(--accent); border-color: var(--accent); }
+  .link-quiet:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+  figcaption .link-quiet { white-space: nowrap; }
 
-  /* Evidência → interpretação ---------------------------------------------------------- */
-  .finding { border-top: 1px solid var(--rule); padding: 1.5rem 0; }
-  .finding h3 {
-    font-weight: 700;
-    letter-spacing: -0.015em;
-    line-height: 1.25;
-    font-size: clamp(1.0625rem, 1.7vw, 1.25rem);
-    max-width: 30ch;
-  }
-  .finding .pair { display: grid; gap: 1rem 3rem; margin-top: 0.875rem; }
-  @media (min-width: 720px) { .finding .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  .finding .pair .t {
-    font-size: 0.6875rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-  }
-  .finding .pair p { margin: 0.375rem 0 0; font-size: 0.9375rem; line-height: 1.65; color: var(--ink-muted); max-width: 46ch; }
+  /* Nota discreta ---------------------------------------------------------------- */
+  .note { margin-top: 1.25rem; font-size: 0.8125rem; line-height: 1.55; color: var(--ink-muted); }
 
-  /* Evidência → decisão (tabela responsiva) ---------------------------------------------- */
-  .decisions { list-style: none; margin: 0; padding: 0; }
-  .decisions li {
-    border-top: 1px solid var(--rule);
-    padding: 1.125rem 0;
-    display: grid;
-    gap: 0.5rem 3rem;
-  }
-  @media (min-width: 720px) {
-    .decisions li { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: baseline; }
-  }
+  /* Dimensão da investigação -------------------------------------------------------- */
+  .evidence { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem 1.5rem; }
+  .evidence > div { display: flex; flex-direction: column; border-top: 1px solid var(--rule); padding-top: 1rem; }
+  .evidence dt { order: 2; margin-top: 0.625rem; font-weight: 600; font-size: 0.9375rem; line-height: 1.4; color: var(--ink); }
+  .evidence .n { order: 1; margin: 0; font-weight: 700; letter-spacing: -0.04em; line-height: 1; font-size: clamp(1.75rem, 4vw, 2.75rem); color: var(--ink); }
+  .evidence .d { order: 3; margin: 0.25rem 0 0; font-size: 0.875rem; line-height: 1.5; color: var(--ink-muted); }
+  @media (min-width: 1024px) { .evidence { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; } }
+
+  /* Listas em duas colunas ------------------------------------------------------------ */
+  .scope { display: grid; gap: 2rem; margin-top: 2rem; }
+  .scope ul { list-style: none; margin: 0; padding: 0; }
+  .scope li { border-top: 1px solid var(--rule); padding: 0.75rem 0; font-size: 0.9375rem; line-height: 1.55; color: var(--ink-muted); }
+  @media (min-width: 768px) { .scope { grid-template-columns: 1fr 1fr; gap: 3rem; } }
+
+  /* Linhas de leitura: termo e explicação ----------------------------------------------- */
+  .rows { margin: 2rem 0 0; border-bottom: 1px solid var(--rule); }
+  .rows > div { display: grid; gap: 0.25rem 1.5rem; border-top: 1px solid var(--rule); padding: 0.875rem 0; font-size: 0.9375rem; line-height: 1.55; }
+  .rows dt { font-weight: 600; color: var(--ink); }
+  .rows dd { margin: 0; color: var(--ink-muted); }
+  @media (min-width: 640px) { .rows > div { grid-template-columns: 14rem minmax(0, 1fr); } }
+
+  /* Evidência → interpretação ------------------------------------------------------------ */
+  .finding { border-top: 1px solid var(--rule); padding: 1.25rem 0 1.375rem; }
+  .finding h3 { font-weight: 700; letter-spacing: -0.015em; line-height: 1.3; font-size: clamp(1.0625rem, 1.7vw, 1.1875rem); }
+  .finding .pair { display: grid; gap: 0.875rem 3rem; margin-top: 0.75rem; }
+  @media (min-width: 768px) { .finding .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .finding .t { font-size: 0.6875rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-faint); }
+  .finding .pair p + p { margin: 0.375rem 0 0; font-size: 0.9375rem; line-height: 1.6; color: var(--ink-muted); }
+
+  /* Evidência → decisão -------------------------------------------------------------------- */
+  .decisions { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--rule); }
+  .decisions li { border-top: 1px solid var(--rule); padding: 1.25rem 0; display: grid; gap: 0.625rem 3rem; }
   .decisions .ev { font-size: 0.9375rem; line-height: 1.55; color: var(--ink-muted); }
-  .decisions .de { font-size: 0.9375rem; line-height: 1.55; color: var(--ink); font-weight: 500; }
-  .decisions .de::before {
-    content: "→ ";
-    color: var(--ink-faint);
-    font-weight: 400;
-  }
-  @media (min-width: 720px) { .decisions .de::before { content: ""; } }
+  .decisions .de strong { display: block; font-weight: 600; font-size: clamp(1.0625rem, 1.7vw, 1.1875rem); letter-spacing: -0.015em; line-height: 1.35; color: var(--ink); }
+  .decisions .de strong::before { content: "→ "; color: var(--ink-faint); font-weight: 400; }
+  .decisions .de span { display: block; margin-top: 0.3125rem; font-size: 0.9375rem; line-height: 1.55; color: var(--ink-muted); }
   .decisions-head { display: none; }
-  @media (min-width: 720px) {
-    .decisions-head {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 3rem;
-      padding-bottom: 0.5rem;
-    }
+  @media (min-width: 768px) {
+    .decisions li, .decisions-head { display: grid; grid-template-columns: minmax(0, 0.38fr) minmax(0, 0.62fr); column-gap: 3rem; }
+    .decisions-head { padding-bottom: 0.625rem; }
+    .decisions .ev { padding-top: 0.125rem; }
   }
-
-  /* Escopo da análise ---------------------------------------------------------------------- */
-  .facts { list-style: none; margin: 0; padding: 0; }
-  .facts li {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.5rem 1.5rem;
-    padding: 0.9375rem 0;
-    border-top: 1px solid var(--rule);
-  }
-  .facts .k { font-size: 0.6875rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-faint); }
-  .facts .v { font-size: clamp(1rem, 1.8vw, 1.25rem); font-weight: 600; letter-spacing: -0.02em; color: var(--ink); text-align: right; }
 
   /* Hierarquia ordenada ---------------------------------------------------------------------- */
   .ranked { list-style: none; margin: 0; padding: 0; counter-reset: r; }
-  .ranked li {
-    display: flex;
-    align-items: baseline;
-    gap: 1rem;
-    padding: 0.625rem 0;
-    border-top: 1px solid var(--rule);
-    counter-increment: r;
-  }
+  .ranked li { display: flex; align-items: baseline; gap: 1rem; padding: 0.625rem 0; border-top: 1px solid var(--rule); counter-increment: r; font-size: 0.9375rem; line-height: 1.5; color: var(--ink); }
   .ranked li::before {
     content: counter(r, decimal-leading-zero);
     font-family: "IBM Plex Mono", ui-monospace, monospace;
     font-size: 0.6875rem;
     letter-spacing: 0.14em;
     color: var(--ink-faint);
-    min-width: 2rem;
+    min-width: 1.5rem;
   }
-  .ranked .name { font-size: 0.9375rem; font-weight: 500; color: var(--ink); }
+
+  /* Etapas dentro de um capítulo ---------------------------------------------------------------- */
+  .step-title { font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; font-size: clamp(1.25rem, 2.2vw, 1.5rem); color: var(--ink); }
+  @media (min-width: 1024px) { .text-col { padding-left: 5.5rem; } }
+
+  .mt-4 { margin-top: 1rem; }
+  .gap-block { margin-top: 3.5rem; }
+  .hero-shot { padding-bottom: 3.5rem; }
+  @media (min-width: 640px) { .gap-block { margin-top: 5rem; } .hero-shot { padding-bottom: 5rem; } }
+
+  /* Impacto ---------------------------------------------------------------------------------------- */
+  .legacy { margin-top: 2.5rem; border-top: 2px solid var(--ink); padding-top: 1.25rem; }
 
   .prose { color: var(--ink-muted); line-height: 1.7; }
   .prose p + p { margin-top: 1.125rem; }
+  /* Títulos e textos das seções vão até a borda direita das imagens */
+  section[aria-labelledby] h2 { text-wrap: wrap; line-height: 1.05; }
 
   @media (prefers-reduced-motion: reduce) {
     * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
     .nav-link .arrow { transform: none !important; }
   }
 </style>
-<meta content="A Home da iônica reunia acessos para Biblioteca, Atividades, Cursos e ferramentas de inteligência artificial. Apesar da quantidade de recursos disponíveis, os dados mostravam que ela não era…" name="description"/>
+<meta content="Uma investigação comportamental que redefiniu o papel da Home, transformando evidências de uso em uma experiência orientada à ação, à continuidade e às necessidades de professores e estudantes." name="description"/>
 <meta content="website" property="og:type"/>
-<meta content="iônica — Evolução da Home — Rê Trocoli" property="og:title"/>
-<meta content="A Home da iônica reunia acessos para Biblioteca, Atividades, Cursos e ferramentas de inteligência artificial. Apesar da quantidade de recursos disponíveis, os dados mostravam que ela não era…" property="og:description"/>
+<meta content="iônica: De vitrine de funcionalidades a hub educacional — Rê Trocoli" property="og:title"/>
+<meta content="Uma investigação comportamental que redefiniu o papel da Home, transformando evidências de uso em uma experiência orientada à ação, à continuidade e às necessidades de professores e estudantes." property="og:description"/>
 <meta content="pt_BR" property="og:locale"/>
 <meta content="#F8F9FA" name="theme-color"/>
 <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231A1A1A'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Inter,Arial,sans-serif' font-weight='600' font-size='30' fill='%23F8F9FA'%3ERT%3C/text%3E%3C/svg%3E" rel="icon"/>
@@ -261,651 +230,537 @@
     </a>
 <a class="nav-link mono text-[0.8125rem] font-medium" href="../index.html" style="color: var(--ink);">Rê Trocoli</a>
 </header>
-<!-- 1. Hero ---------------------------------------------------------------------- -->
-<section class="rule-top pt-10 pb-10 sm:pt-14 sm:pb-12 lg:pt-20">
-<p class="label mb-8 sm:mb-10">FTD Educação · UX/UI</p>
-<div class="grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end">
-<h1 class="display text-[clamp(2.25rem,6vw,4.25rem)] max-w-[14ch]">
-        iônica — Evolução da Home
-      </h1>
-<div class="lg:pb-2">
-<p class="max-w-[46ch] text-[clamp(1.0625rem,1.4vw,1.3125rem)] leading-[1.6]" style="color: var(--ink-muted);">
-          Transformando dados de comportamento em uma experiência orientada à ação.
-        </p>
-<p class="mono mt-6 text-[0.8125rem] leading-[1.75]" style="color: var(--ink-faint);">
-          FTD Educação · iônica · 2025–2026<br/>
-          Pesquisa comportamental · UX/UI · Desktop, tablet e mobile
-        </p>
-</div>
-</div>
-</section>
-<!-- IMAGEM 01 — abertura ---------------------------------------------------------- -->
-<figure class="pb-16 sm:pb-24">
-<div class="shot" style="aspect-ratio: 2240 / 1260;">
-<img alt="Nova Home da iônica (perfil professor) em destaque, acompanhada de um recorte de mapa de calor da Home anterior como evidência de pesquisa." src="img/home-01-abertura.png"/>
-</div>
-</figure>
-<!-- 2. Visão geral ---------------------------------------------------------------- -->
-<section aria-labelledby="visao-geral" class="rule-top pt-14 sm:pt-20">
-<div class="grid gap-x-16 gap-y-7 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)]">
-<div>
-<p class="label mono mb-5">01</p>
-<h2 class="display text-[clamp(1.75rem,3.6vw,2.5rem)] max-w-[14ch]" id="visao-geral">
-          Visão geral
-        </h2>
-</div>
-<div class="prose max-w-[58ch] text-[1rem] sm:text-[1.0625rem]">
-<p>
-          A Home da iônica reunia acessos para Biblioteca, Atividades, Cursos e ferramentas de
-          inteligência artificial. Apesar da quantidade de recursos disponíveis, os dados mostravam
-          que ela não era utilizada como o principal ponto de partida da plataforma.
-        </p>
-<p>
-          A partir de apontamentos de CSAT, sessões de shadowing e mapas de calor, investiguei como
-          professores e estudantes realmente navegavam pela experiência. A análise revelou uma
-          diferença importante entre a estrutura da interface e o comportamento dos usuários:
-          enquanto a Home apresentava conteúdos e comunicações, as pessoas chegavam à plataforma com
-          tarefas específicas e procuravam o caminho mais rápido para executá-las.
-        </p>
-<p>
-          Fui responsável por analisar as evidências, consolidar os padrões de comportamento, definir
-          os direcionadores da nova experiência e criar os wireframes e as interfaces finais para
-          desktop, tablet e mobile.
-        </p>
-<p>
-          A proposta transformou a Home em um dashboard mais compacto e orientado à ação,
-          priorizando conteúdos recentes, tarefas relevantes e próximos passos.
-        </p>
-</div>
-</div>
-</section>
-<!-- 3. Contexto ---------------------------------------------------------------------- -->
-<section aria-labelledby="contexto" class="pt-16 sm:pt-24 lg:pt-28">
-<div class="grid gap-x-16 gap-y-7 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)]">
-<div>
-<p class="label mono mb-5">02</p>
-<h2 class="display text-[clamp(1.75rem,3.6vw,2.5rem)] max-w-[14ch]" id="contexto">
-          Um produto já em uso
-        </h2>
-</div>
-<div class="prose max-w-[58ch] text-[1rem] sm:text-[1.0625rem]">
-<p>
-          Diferentemente de um produto criado do zero, a evolução da Home precisava considerar
-          comportamentos já estabelecidos, diferentes configurações institucionais e funcionalidades
-          distribuídas por toda a plataforma.
-        </p>
-<p>
-          A iônica já era um LMS em operação, com professores e estudantes de necessidades distintas.
-          A Home concentrava funcionalidades importantes, o produto passava por evolução contínua e a
-          estrutura precisaria continuar funcionando durante a transição para o LMS 3.0.
-        </p>
-</div>
-</div>
-</section>
-<!-- 4. O problema ---------------------------------------------------------------------- -->
-<section aria-labelledby="problema" class="pt-16 sm:pt-24 lg:pt-28">
-<p class="label mono mb-5">03</p>
-<h2 class="sr-only" id="problema">O problema</h2>
-<p class="pull max-w-[36ch] text-[clamp(1.5rem,3.6vw,2.375rem)] display">
-      A Home concentrava funcionalidades importantes, mas os usuários frequentemente a ignoravam e
-      recorriam diretamente ao menu lateral.
+<!-- Hero ----------------------------------------------------------------------- -->
+<section class="rule-top pt-10 pb-12 sm:pt-14 sm:pb-16 lg:pt-20 lg:pb-20">
+<p class="label mb-8 sm:mb-10">FTD Educação · Product Design · Discovery</p>
+<h1 class="display text-[clamp(2.25rem,6vw,4.25rem)] max-w-[24ch]">
+      iônica — De vitrine de funcionalidades a hub educacional
+    </h1>
+<p class="mt-8 sm:mt-10 max-w-[58ch] text-[clamp(1.0625rem,1.5vw,1.375rem)] leading-[1.6]" style="color: var(--ink-muted);">
+      Uma investigação comportamental que redefiniu o papel da Home, transformando evidências de
+      uso em uma experiência orientada à ação, à continuidade e às necessidades de professores e
+      estudantes.
     </p>
-<ul aria-label="Sinais iniciais" class="blocks cols-2 mt-12 sm:mt-14">
-<li><p class="k">Baixa percepção de valor</p></li>
-<li><p class="k">Conteúdo relevante abaixo da primeira dobra</p></li>
-<li><p class="k">Destaques visuais com pouca interação</p></li>
-<li><p class="k">Dependência da navegação lateral</p></li>
-</ul>
+<p class="mono mt-8 text-[0.8125rem] leading-[1.7]" style="color: var(--ink-faint);">
+      FTD Educação · Product Designer Sênior · 2025–2026 · Desktop, tablet e mobile
+    </p>
 </section>
-<!-- 5. Minha responsabilidade ------------------------------------------------------------- -->
-<section aria-labelledby="responsabilidade" class="pt-16 sm:pt-24 lg:pt-28">
-<div class="rule-top pt-10 grid gap-x-16 gap-y-7 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)]">
+<!-- Dimensão da investigação ------------------------------------------------------ -->
+<section aria-label="Dimensão da investigação" class="rule-top py-10 sm:py-14">
+<p class="label mb-8">Dimensão da investigação</p>
+<dl class="evidence">
 <div>
-<p class="label mono mb-5">04</p>
-<h2 class="display text-[clamp(1.5rem,2.8vw,2rem)] max-w-[16ch]" id="responsabilidade">
-          Minha responsabilidade
-        </h2>
-<p class="prose mt-6 max-w-[38ch] text-[1rem]">
-          Atuei como UX Designer, com responsabilidade central sobre a pesquisa comportamental e a
-          construção da experiência. O projeto teve colaboração de produto, conteúdo, design e
-          desenvolvimento.
-        </p>
+<dt>exibições da Home</dt>
+<dd class="n">45.369</dd>
+<dd class="d">registradas no mapa de calor</dd>
 </div>
-<ul class="blocks cols-2">
-<li>
-<p class="k">Investigação</p>
-<p class="d">CSAT, planejamento da análise, sessões no Microsoft Clarity e mapas de calor.</p>
-</li>
-<li>
-<p class="k">Síntese</p>
-<p class="d">Consolidação das evidências e identificação de padrões de comportamento.</p>
-</li>
-<li>
-<p class="k">Estratégia</p>
-<p class="d">Formulação de hipóteses e definição dos direcionadores da nova experiência.</p>
-</li>
-<li>
-<p class="k">UX</p>
-<p class="d">Reestruturação da arquitetura da Home e criação dos wireframes.</p>
-</li>
-<li>
-<p class="k">UI</p>
-<p class="d">Interfaces finais, componentes e revisão dos empty states.</p>
-</li>
-<li>
-<p class="k">Responsividade</p>
-<p class="d">Versões para desktop, tablet e mobile.</p>
-</li>
-<li>
-<p class="k">Entrega e evolução</p>
-<p class="d">Preparação para desenvolvimento e adaptação para a convivência com o LMS 3.0.</p>
-</li>
-</ul>
+<div>
+<dt>cliques na Home</dt>
+<dd class="n">60.921</dd>
+<dd class="d">registrados no mapa de calor</dd>
 </div>
+<div>
+<dt>fontes de evidência</dt>
+<dd class="n">3</dd>
+<dd class="d">CSAT, shadowing e mapas de calor</dd>
+</div>
+<div>
+<dt>perfis investigados</dt>
+<dd class="n">2</dd>
+<dd class="d">Professor e Estudante</dd>
+</div>
+</dl>
+<p class="note">
+      Os números são a base da análise comportamental, anterior ao redesign. Não são resultados do
+      projeto nem indicam quantidade de pessoas. O shadowing foi realizado de 4 a 29 de agosto de 2025.
+    </p>
 </section>
-<!-- 6. Triangulação -------------------------------------------------------------------------- -->
-<section aria-labelledby="triangulacao" class="pt-16 sm:pt-24 lg:pt-32">
-<div class="grid gap-x-16 gap-y-7 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)]">
+<!-- IMAGEM 01 — abertura -->
+<figure class="hero-shot">
+<div class="shot">
+<img alt="Nova Home da iônica (perfil professor) em destaque, acompanhada de um recorte de mapa de calor da Home anterior como evidência de pesquisa." height="1260" src="img/home-01-abertura.png" width="2240"/>
+</div>
+<figcaption>A nova Home, no perfil Professor, e o mapa de calor da Home anterior.
+        <a class="link-quiet" href="img/home-01-abertura.png" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+<!-- 01 · Uma Home cheia de recursos, usada como passagem -->
+<section aria-labelledby="contexto" class="rule-top pt-14 sm:pt-20 lg:pt-28">
+<div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
+<span class="mono label lg:pt-2">01</span>
 <div>
-<p class="label mono mb-5">05</p>
-<h2 class="display text-[clamp(1.75rem,3.6vw,2.5rem)] max-w-[16ch]" id="triangulacao">
-          Três fontes, uma leitura mais completa
-        </h2>
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="contexto">Uma Home cheia de recursos, usada como passagem</h2>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>A iônica é um LMS em operação, com comportamentos já estabelecidos, escolas em diferentes configurações e necessidades próprias de Professores e Estudantes. A Home reunia acessos para Biblioteca, Atividades, Cursos e ferramentas de inteligência artificial.</p>
+<p>Comentários de CSAT apontaram a Home como um dos pontos a melhorar. Ao observar o uso, a distância entre oferta e valor ficou visível: as pessoas recorriam ao menu lateral, interagiam pouco com o que a tela mais destacava e raramente chegavam aos conteúdos abaixo da primeira dobra.</p>
 </div>
-<div class="prose max-w-[58ch] text-[1rem] sm:text-[1.0625rem]">
-<p>
-          Nenhuma fonte foi interpretada isoladamente. O cruzamento entre percepção, comportamento
-          observado e dados de interação ajudou a diferenciar problemas pontuais de padrões
-          estruturais.
-        </p>
+<p class="pull pull-lg">A Home concentrava funcionalidades importantes, mas os usuários frequentemente a ignoravam e recorriam diretamente ao menu lateral.</p>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>Modernizar a interface não responderia à questão principal. Era preciso entender por que uma tela com tantos recursos relevantes não funcionava como ponto de partida, e o que precisaria mudar para que ela passasse a ter esse papel.</p>
 </div>
-</div>
-<ul class="blocks cols-3 mt-10 sm:mt-12">
-<li>
-<p class="k">CSAT</p>
-<p class="d">Indicava percepções, insatisfações e expectativas relacionadas à Home.</p>
-</li>
-<li>
-<p class="k">Shadowing</p>
-<p class="d">Revelava como professores e estudantes realmente navegavam e quais caminhos priorizavam.</p>
-</li>
-<li>
-<p class="k">Mapas de calor</p>
-<p class="d">Mostravam a recorrência dos comportamentos por meio da concentração de cliques e da exploração da página.</p>
-</li>
-</ul>
-</section>
-<!-- 7. Escopo da análise ---------------------------------------------------------------------- -->
-<section aria-labelledby="escopo" class="pt-16 sm:pt-24 lg:pt-28">
-<div class="grid gap-x-16 gap-y-7 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)]">
-<div>
-<p class="label mono mb-5">06</p>
-<h2 class="display text-[clamp(1.5rem,2.8vw,2rem)] max-w-[14ch]" id="escopo">
-          Escopo da análise
-        </h2>
-</div>
-<div>
-<ul class="facts">
-<li><span class="k">Shadowing</span><span class="v">4 a 29 de agosto de 2025</span></li>
-<li><span class="k">Perfis observados</span><span class="v">Professor e estudante</span></li>
-<li><span class="k">Exibições</span><span class="v mono">45.369</span></li>
-<li><span class="k">Cliques</span><span class="v mono">60.921</span></li>
-</ul>
-<p class="note mt-7">
-          Esses números representam a base da análise comportamental, não os resultados posteriores
-          do redesign.
-        </p>
 </div>
 </div>
 </section>
-<!-- 8. O que observamos ------------------------------------------------------------------------ -->
+<!-- 02 · Meu papel -->
+<section aria-labelledby="papel" class="pt-16 sm:pt-24 lg:pt-32">
+<div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
+<span class="mono label lg:pt-2">02</span>
+<div>
+<h2 class="display text-[clamp(1.5rem,3vw,2.125rem)]" id="papel">Meu papel</h2>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>Como Product Designer Sênior, tive a responsabilidade central pela investigação comportamental e pela construção da nova experiência. Conduzi o trabalho da leitura dos apontamentos de CSAT à entrega para desenvolvimento, e segui adaptando a solução quando o produto mudou.</p>
+<p>Essa continuidade manteve a pesquisa presente nas decisões: os padrões que identifiquei sustentaram as hipóteses, e delas saíram os direcionadores da arquitetura e das interfaces.</p>
+</div>
+<div class="scope">
+<div>
+<p class="label mb-3">O que esteve sob minha responsabilidade</p>
+<ul>
+<li>Planejar e conduzir a análise comportamental, interpretando CSAT, sessões gravadas no Microsoft Clarity e mapas de calor</li>
+<li>Identificar padrões, consolidar as evidências e formular hipóteses</li>
+<li>Definir os direcionadores e reestruturar a arquitetura da informação da Home</li>
+<li>Criar os wireframes e as interfaces finais para desktop, tablet e mobile</li>
+<li>Preparar as entregas para desenvolvimento e evoluir a solução para outras configurações do produto</li>
+</ul>
+</div>
+<div>
+<p class="label mb-3">O que foi construído em colaboração</p>
+<ul>
+<li>O ponto de partida, que reuniu comentários de CSAT e feedbacks da liderança e de outros times</li>
+<li>As demandas de evolução da Home, vindas de Produto, Design e Desenvolvimento</li>
+<li>Os textos da interface e dos empty states, com Content Design</li>
+<li>A implementação, com Desenvolvimento</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 03 · Três fontes, uma leitura mais completa -->
+<section aria-labelledby="investigacao" class="pt-16 sm:pt-24 lg:pt-32">
+<div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
+<span class="mono label lg:pt-2">03</span>
+<div>
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="investigacao">Três fontes, uma leitura mais completa</h2>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>Nenhuma fonte foi interpretada isoladamente. Cada uma respondia a uma pergunta diferente e tinha um limite que as outras ajudavam a compensar.</p>
+</div>
+<dl class="rows">
+<div>
+<dt>CSAT</dt>
+<dd>Percepção e satisfação. Indicava insatisfações e expectativas em relação à Home, sem mostrar como elas apareciam no uso.</dd>
+</div>
+<div>
+<dt>Shadowing</dt>
+<dd>Comportamento e caminhos. A observação de sessões gravadas mostrava por onde Professores e Estudantes navegavam e o que priorizavam.</dd>
+</div>
+<div>
+<dt>Mapas de calor</dt>
+<dd>Distribuição e recorrência. Mostravam onde os cliques se concentravam em maior escala, sem explicar a motivação de cada pessoa.</dd>
+</div>
+</dl>
+<div class="prose mt-8 text-[1rem] sm:text-[1.0625rem]">
+<p>O cruzamento ajudou a separar problemas pontuais de padrões estruturais. Os livros são um exemplo. Nas sessões, Biblioteca e livros apareciam como destino constante. No mapa de calor, o botão da Home que levava à Biblioteca reunia 743 cliques, 1,22% do total. A leitura conjunta sustentou uma hipótese que nenhuma das fontes mostraria sozinha: o interesse existia, mas a Home não era o principal caminho até ele.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 04 · O que observamos -->
 <section aria-labelledby="observacoes" class="pt-16 sm:pt-24 lg:pt-32">
-<p class="label mono mb-5">07</p>
-<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)] max-w-[14ch]" id="observacoes">
-      O que observamos
-    </h2>
-<div class="mt-10 sm:mt-12">
+<div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
+<span class="mono label lg:pt-2">04</span>
+<div>
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="observacoes">O que observamos</h2>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>As interpretações são hipóteses sustentadas pelo cruzamento das fontes, não relações de causa comprovadas.</p>
+</div>
+<div class="mt-8">
 <article class="finding">
-<h3>Menu lateral concentrava a navegação</h3>
+<h3>O menu lateral concentrava a navegação</h3>
 <div class="pair">
 <div><p class="t mono">Evidência</p><p>Os maiores volumes de cliques apareciam no menu lateral e na barra superior.</p></div>
-<div><p class="t mono">Interpretação</p><p>A Home era utilizada como passagem; os usuários chegavam procurando uma função específica.</p></div>
+<div><p class="t mono">Interpretação</p><p>A Home parecia funcionar como passagem para quem já chegava procurando uma função específica.</p></div>
 </div>
 </article>
 <article class="finding">
-<h3>Banner ocupava espaço sem gerar ação</h3>
+<h3>O banner ocupava espaço sem gerar ação</h3>
 <div class="pair">
-<div><p class="t mono">Evidência</p><p>Apesar da posição acima da dobra, o banner apresentava baixa interação.</p></div>
+<div><p class="t mono">Evidência</p><p>Mesmo acima da dobra, o banner tinha baixa interação. O link “Conferir novidades” somava 84 cliques, 0,14% do total.</p></div>
 <div><p class="t mono">Interpretação</p><p>Uma área valiosa da tela estava dedicada a uma comunicação pouco relevante para a rotina.</p></div>
 </div>
 </article>
 <article class="finding">
 <h3>Biblioteca e livros respondiam a necessidades imediatas</h3>
 <div class="pair">
-<div><p class="t mono">Evidência</p><p>Biblioteca e livros recentes apareciam repetidamente nos dois perfis.</p></div>
-<div><p class="t mono">Interpretação</p><p>Professores e estudantes queriam retomar materiais já conhecidos.</p></div>
+<div><p class="t mono">Evidência</p><p>Biblioteca e livros recentes apareciam repetidamente nas sessões dos dois perfis.</p></div>
+<div><p class="t mono">Interpretação</p><p>Professores e Estudantes pareciam querer retomar materiais já conhecidos.</p></div>
 </div>
 </article>
 <article class="finding">
-<h3>Conteúdo abaixo da dobra era pouco explorado</h3>
+<h3>O conteúdo abaixo da dobra era pouco explorado</h3>
 <div class="pair">
 <div><p class="t mono">Evidência</p><p>Atividades, Cursos e próximas entregas recebiam pouca atenção.</p></div>
-<div><p class="t mono">Interpretação</p><p>A hierarquia escondia conteúdos potencialmente relevantes.</p></div>
+<div><p class="t mono">Interpretação</p><p>A hierarquia podia estar escondendo conteúdos relevantes.</p></div>
 </div>
 </article>
 <article class="finding">
-<h3>Empty states interrompiam a jornada</h3>
+<h3>Os empty states interrompiam a jornada</h3>
 <div class="pair">
-<div><p class="t mono">Evidência</p><p>Estados sem conteúdo ocupavam grandes áreas e não ofereciam ações seguintes.</p></div>
+<div><p class="t mono">Evidência</p><p>Estados sem conteúdo ocupavam grandes áreas e não ofereciam uma ação seguinte.</p></div>
 <div><p class="t mono">Interpretação</p><p>A ausência de conteúdo era tratada como fim do fluxo.</p></div>
 </div>
 </article>
 <article class="finding">
-<h3>Ferramentas de IA estavam fragmentadas</h3>
+<h3>As ferramentas de IA estavam fragmentadas</h3>
 <div class="pair">
 <div><p class="t mono">Evidência</p><p>Diferentes recursos apareciam em pontos e chamadas distintas.</p></div>
-<div><p class="t mono">Interpretação</p><p>A dispersão dificultava a compreensão do ecossistema de IA.</p></div>
+<div><p class="t mono">Interpretação</p><p>A dispersão podia dificultar a compreensão do conjunto.</p></div>
 </div>
 </article>
 </div>
-<!-- IMAGENS 02–03 — mapa de calor e Home anterior -->
-<div class="mt-12 sm:mt-16 grid gap-6 sm:gap-8 lg:grid-cols-2">
-<figure>
-<div class="shot" style="aspect-ratio: 1600 / 1200;">
-<img alt="Mapa de calor da Home anterior da iônica, com maior concentração de cliques no menu lateral e na barra superior" src="img/home-02-heatmap.png"/>
 </div>
-<figcaption>A concentração de cliques fora da área central da Home.</figcaption>
+</div>
+<!-- IMAGENS 02–03 -->
+<div class="mt-10 sm:mt-14 grid gap-8 lg:grid-cols-2">
+<figure>
+<div class="shot">
+<img alt="Mapa de calor da Home anterior da iônica, com maior concentração de cliques no menu lateral e na barra superior" height="1200" loading="lazy" src="img/home-02-heatmap.png" width="1600"/>
+</div>
+<figcaption>Mapa de calor da Home anterior. Os cliques se concentram fora da área central.
+        <a class="link-quiet" href="img/home-02-heatmap.png" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
 </figure>
 <figure>
-<div class="shot" style="aspect-ratio: 1600 / 1200;">
-<img alt="Home anterior da iônica anotada: hub central fraco, banner sem entregar valor e ferramentas de IA fragmentadas" src="img/home-03-home-anterior.png"/>
+<div class="shot">
+<img alt="Home anterior da iônica anotada: hub central fraco, banner sem entregar valor e ferramentas de IA fragmentadas" height="1200" loading="lazy" src="img/home-03-home-anterior.png" width="1600"/>
 </div>
-<figcaption>Banner, hub central e ferramentas de IA fragmentadas.</figcaption>
+<figcaption>A Home anterior anotada: hub central, banner, livros recentes e ferramentas de IA.
+        <a class="link-quiet" href="img/home-03-home-anterior.png" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
 </figure>
 </div>
 </section>
-<!-- 9. Diferenças entre os perfis --------------------------------------------------------------- -->
+<!-- 05 · Diferentes perfis, diferentes necessidades -->
 <section aria-labelledby="perfis" class="pt-16 sm:pt-24 lg:pt-32">
-<div class="grid gap-x-16 gap-y-7 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)]">
+<div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
+<span class="mono label lg:pt-2">05</span>
 <div>
-<p class="label mono mb-5">08</p>
-<h2 class="display text-[clamp(1.75rem,3.6vw,2.5rem)] max-w-[16ch]" id="perfis">
-          Diferenças entre os perfis
-        </h2>
-<p class="note mt-6">
-          Padrões observados nas sessões e nos mapas de calor — não personas.
-        </p>
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="perfis">Diferentes perfis, diferentes necessidades</h2>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>Professores e Estudantes compartilhavam o interesse por Biblioteca e livros, mas navegavam com intenções diferentes. São padrões observados nas sessões e nos mapas de calor, não personas.</p>
 </div>
-<div class="grid gap-8 sm:grid-cols-2">
+<div class="scope">
 <div>
-<p class="label mb-4">Professor</p>
-<ul class="text-[0.9375rem] leading-[1.75]" style="color: var(--ink-muted);">
-<li>Navegação mais objetiva</li>
+<p class="label mb-3">Professor</p>
+<ul>
+<li>Navegação mais objetiva, com baixa disposição para exploração</li>
 <li>Uso frequente da Busca Inteligente</li>
 <li>Acesso direto à Biblioteca e aos livros</li>
 <li>Necessidade de acompanhar e criar atividades</li>
-<li>Baixa disposição para exploração</li>
 </ul>
 </div>
 <div>
-<p class="label mb-4">Estudante</p>
-<ul class="text-[0.9375rem] leading-[1.75]" style="color: var(--ink-muted);">
-<li>Biblioteca e livros como pontos centrais</li>
+<p class="label mb-3">Estudante</p>
+<ul>
 <li>Navegação relativamente mais exploratória</li>
+<li>Biblioteca e livros como pontos centrais</li>
 <li>Acesso pontual a Cursos e Atividades</li>
 <li>Necessidade de visualizar pendências e continuidade</li>
 </ul>
 </div>
 </div>
+<div class="prose mt-8 text-[1rem] sm:text-[1.0625rem]">
+<p>A consequência para o projeto foi manter uma estrutura comum e variar o que cada bloco prioriza. No mesmo módulo de Atividades, o Professor precisa criar e corrigir, enquanto o Estudante precisa saber o que entregar e o que já foi corrigido.</p>
+</div>
+</div>
 </div>
 </section>
-<!-- 10. Mapa de convergência ----------------------------------------------------------------------- -->
+<!-- 06 · O problema da Home fazia parte de um padrão maior -->
 <section aria-labelledby="convergencia" class="pt-16 sm:pt-24 lg:pt-32">
-<div class="grid gap-x-16 gap-y-7 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)]">
+<div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
+<span class="mono label lg:pt-2">06</span>
 <div>
-<p class="label mono mb-5">09</p>
-<h2 class="display text-[clamp(1.75rem,3.6vw,2.5rem)] max-w-[18ch]" id="convergencia">
-          O problema da Home fazia parte de um padrão maior
-        </h2>
+<h2 class="display text-[clamp(2rem,5vw,3.5rem)]" id="convergencia">O problema da Home fazia parte de um padrão maior</h2>
+<div class="prose mt-7 text-[1.0625rem] sm:text-[1.125rem]">
+<p>A investigação comportamental também contemplou Atividades, Minhas Questões e Cursos. Em Atividades, o foco era criar. Em Minhas Questões, a busca era o ponto de partida. Em Cursos, as pessoas procuravam um curso específico. Junto com a Home, as quatro áreas apontavam para um comportamento recorrente, orientado à tarefa.</p>
 </div>
-<div>
-<div class="prose max-w-[58ch] text-[1rem] sm:text-[1.0625rem]">
-<p>
-            O mesmo cruzamento de evidências foi aplicado a outras áreas do produto. Colocadas lado
-            a lado — Home, Atividades, Minhas Questões e Cursos —, elas apontavam para a mesma
-            leitura.
-          </p>
-</div>
-<p class="pull mt-7 max-w-[48ch] text-[clamp(1.0625rem,1.8vw,1.25rem)]">
-          Os usuários apresentavam comportamento orientado à tarefa e buscavam executar ações
-          rapidamente, com pouca exploração. Entretanto, diferentes áreas do produto ainda
-          priorizavam organização e estrutura em vez de ação.
-        </p>
+<p class="pull pull-lg">Os usuários buscavam executar ações rapidamente, enquanto diferentes áreas do produto ainda priorizavam organização e estrutura.</p>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>Esse diagnóstico ampliou o alcance da investigação. A Home deixou de ser vista como um problema isolado de interface, e cada área analisada passou a ter uma oportunidade de evolução identificada a partir das mesmas evidências.</p>
 </div>
 </div>
-<!-- IMAGEM 04 — recorte do mapa de convergência -->
-<figure class="mt-12 sm:mt-16">
-<div class="shot" style="aspect-ratio: 2400 / 1871;">
-<img alt="Mapa de convergência cruzando shadowing, mapa de calor, ponto convergente e oportunidade de melhoria para Home, Atividades, Minhas questões e Cursos, com a linha Home destacada" src="img/home-04-convergencia.png"/>
 </div>
-<figcaption>Shadowing · mapa de calor · ponto convergente · oportunidade de melhoria — a linha Home confirma o mesmo padrão identificado nas demais áreas do produto.</figcaption>
+<!-- IMAGEM 04 -->
+<figure class="mt-10 sm:mt-14">
+<div class="shot">
+<img alt="Mapa de convergência cruzando shadowing, mapa de calor, ponto convergente e oportunidade de melhoria para Home, Atividades, Minhas questões e Cursos, com a linha Home destacada" height="1871" loading="lazy" src="img/home-04-convergencia.png" width="2400"/>
+</div>
+<figcaption>Mapa de convergência: shadowing, mapa de calor, ponto convergente e oportunidade de melhoria. A linha da Home está em destaque.
+        <a class="link-quiet" href="img/home-04-convergencia.png" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
 </figure>
-<p class="note mt-7">
-      Atividades, Minhas Questões e Cursos aparecem aqui apenas como contexto da investigação
-      comportamental. Cada uma teve seu próprio desdobramento, fora do escopo deste case.
-    </p>
+<p class="note text-col">Atividades, Minhas Questões e Cursos aparecem como contexto da investigação e não fazem parte deste redesign. As oportunidades do mapa são direcionamentos, não uma lista de entregas implementadas.</p>
 </section>
-<!-- 11. Diagnóstico ---------------------------------------------------------------------------------- -->
+<!-- 07 · Do diagnóstico aos direcionadores -->
 <section aria-labelledby="diagnostico" class="pt-16 sm:pt-24 lg:pt-32">
-<p class="label mono mb-5">10</p>
-<h2 class="sr-only" id="diagnostico">Diagnóstico</h2>
-<p class="pull max-w-[32ch] text-[clamp(1.5rem,3.6vw,2.375rem)] display">
-      A Home não estava alinhada ao modelo mental de usuários orientados à tarefa.
-    </p>
-<div class="mt-10 sm:mt-12">
-<p class="label mb-4">Consequências</p>
-<div class="tags">
-<span class="tag">Baixa exploração</span>
-<span class="tag">Dependência do menu</span>
-<span class="tag">Conteúdo central ignorado</span>
-<span class="tag">Maior esforço de navegação</span>
-<span class="tag">Falta de clareza sobre próximos passos</span>
-<span class="tag">Menor percepção de valor</span>
+<div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
+<span class="mono label lg:pt-2">07</span>
+<div>
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="diagnostico">Do diagnóstico aos direcionadores</h2>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>O diagnóstico foi que a Home não estava alinhada ao modelo mental de usuários orientados à tarefa. O resultado era mais esforço de navegação, pouca clareza sobre os próximos passos e menor percepção de valor.</p>
+</div>
+<p class="pull pull-lg">A Home precisava deixar de apresentar funcionalidades e passar a apoiar as tarefas dos usuários.</p>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>Desse princípio saíram sete direcionadores. Cada um responde a algo observado na investigação:</p>
+</div>
+<dl class="rows">
+<div>
+<dt>Orientação à ação</dt>
+<dd>As pessoas chegavam com uma tarefa. Cada bloco deveria responder a ela.</dd>
+</div>
+<div>
+<dt>Relevância no primeiro scroll</dt>
+<dd>O que ficava abaixo da dobra quase não era visto. O mais importante deveria aparecer antes.</dd>
+</div>
+<div>
+<dt>Continuidade</dt>
+<dd>Livros eram um destino recorrente. Conteúdos recentes deveriam facilitar a retomada.</dd>
+</div>
+<div>
+<dt>Clareza contextual</dt>
+<dd>O título “Livros” não dizia que eram acessos recentes. Os textos deveriam explicar o conteúdo.</dd>
+</div>
+<div>
+<dt>Empty states acionáveis</dt>
+<dd>A falta de conteúdo encerrava o fluxo. Deveria oferecer uma ação útil.</dd>
+</div>
+<div>
+<dt>Adaptação por perfil</dt>
+<dd>Professor e Estudante tinham prioridades diferentes. A hierarquia deveria refletir isso.</dd>
+</div>
+<div>
+<dt>Menor dependência do menu</dt>
+<dd>A navegação dependia do menu lateral. Tarefas recorrentes deveriam começar na própria tela.</dd>
+</div>
+</dl>
 </div>
 </div>
 </section>
-<!-- 12. Princípios ------------------------------------------------------------------------------------- -->
-<section aria-labelledby="principios" class="pt-16 sm:pt-24 lg:pt-32">
-<p class="label mono mb-5">11</p>
-<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)] max-w-[16ch]" id="principios">
-      Princípios da nova experiência
-    </h2>
-<ul class="blocks cols-2 mt-10 sm:mt-12">
-<li>
-<p class="k">Orientação à ação</p>
-<p class="d">Cada bloco deveria responder a uma tarefa ou próximo passo.</p>
-</li>
-<li>
-<p class="k">Relevância no primeiro scroll</p>
-<p class="d">O conteúdo mais importante deveria aparecer sem depender de rolagem extensa.</p>
-</li>
-<li>
-<p class="k">Continuidade</p>
-<p class="d">Livros e conteúdos recentes deveriam facilitar a retomada.</p>
-</li>
-<li>
-<p class="k">Clareza contextual</p>
-<p class="d">Títulos e microtextos deveriam explicar o que estava sendo apresentado.</p>
-</li>
-<li>
-<p class="k">Empty states acionáveis</p>
-<p class="d">A ausência de conteúdo deveria oferecer uma ação útil.</p>
-</li>
-<li>
-<p class="k">Adaptação por perfil</p>
-<p class="d">Professor e estudante deveriam receber hierarquias relacionadas às suas necessidades.</p>
-</li>
-<li>
-<p class="k">Menor dependência do menu</p>
-<p class="d">Tarefas recorrentes deveriam poder começar diretamente na Home.</p>
-</li>
-</ul>
-</section>
-<!-- 13. Nova hierarquia ------------------------------------------------------------------------------------ -->
-<section aria-labelledby="hierarquia" class="pt-16 sm:pt-24 lg:pt-32">
-<div class="grid gap-x-16 gap-y-7 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)]">
-<div>
-<p class="label mono mb-5">12</p>
-<h2 class="display text-[clamp(1.75rem,3.6vw,2.5rem)] max-w-[14ch]" id="hierarquia">
-          Reestruturando a hierarquia
-        </h2>
-<p class="prose mt-6 max-w-[38ch] text-[1rem]">
-          A nova hierarquia não adicionava mais conteúdo. Ela reorganizava os elementos existentes a
-          partir de relevância, frequência e contexto.
-        </p>
-</div>
-<div class="grid gap-10 sm:grid-cols-2">
-<div>
-<p class="label mb-1">Professor</p>
-<ol class="ranked">
-<li><span class="name">Banner contextual e facultativo</span></li>
-<li><span class="name">Livros recentes</span></li>
-<li><span class="name">Atividades, entregas e correções</span></li>
-<li><span class="name">Cursos ou turmas recentes</span></li>
-<li><span class="name">Acesso às funcionalidades de IA</span></li>
-</ol>
-</div>
-<div>
-<p class="label mb-1">Estudante</p>
-<ol class="ranked">
-<li><span class="name">Banner contextual</span></li>
-<li><span class="name">Continuidade dos livros</span></li>
-<li><span class="name">Atividades pendentes ou corrigidas</span></li>
-<li><span class="name">Cursos recentes</span></li>
-<li><span class="name">CTAs diretos</span></li>
-</ol>
-</div>
-</div>
-</div>
-</section>
-<!-- 14. Wireframes -------------------------------------------------------------------------------------------- -->
-<section aria-labelledby="wireframes" class="pt-16 sm:pt-24 lg:pt-32">
-<div class="grid gap-x-16 gap-y-7 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)]">
-<div>
-<p class="label mono mb-5">13</p>
-<h2 class="display text-[clamp(1.75rem,3.6vw,2.5rem)] max-w-[14ch]" id="wireframes">
-          Wireframes
-        </h2>
-</div>
-<div>
-<p class="prose max-w-[58ch] text-[1rem] sm:text-[1.0625rem]">
-          Os wireframes traduziram os princípios em estrutura: módulos horizontais, conteúdo
-          relevante já no primeiro scroll, CTAs diretos, menos áreas vazias e uma ordem definida
-          pelas tarefas de cada perfil.
-        </p>
-<div class="tags mt-7">
-<span class="tag">Módulos horizontais</span>
-<span class="tag">Primeiro scroll</span>
-<span class="tag">CTAs diretos</span>
-<span class="tag">Redução dos vazios</span>
-<span class="tag">Ordem por tarefa</span>
-<span class="tag">Diferenças por perfil</span>
-<span class="tag">Direção para centralizar a IA</span>
-</div>
-</div>
-</div>
-<!-- IMAGENS 05–06 — wireframes professor e estudante -->
-<div class="mt-12 sm:mt-16 grid gap-6 sm:gap-8 lg:grid-cols-2">
-<figure>
-<div class="shot" style="aspect-ratio: 1600 / 1200;">
-<img alt="Wireframe da nova Home do professor, com módulos horizontais e CTAs diretos" src="img/home-05-wireframe-professor.png"/>
-</div>
-<figcaption>Wireframe da Home do Professor.</figcaption>
-</figure>
-<figure>
-<div class="shot" style="aspect-ratio: 1600 / 1200;">
-<img alt="Wireframe da nova Home do estudante, com continuidade dos livros e atividades pendentes" src="img/home-06-wireframe-estudante.png"/>
-</div>
-<figcaption>Wireframe da Home do Estudante.</figcaption>
-</figure>
-</div>
-</section>
-<!-- 15. Da evidência à decisão --------------------------------------------------------------------------------- -->
+<!-- 08 · Da evidência à decisão -->
 <section aria-labelledby="evidencia-decisao" class="pt-16 sm:pt-24 lg:pt-32">
-<p class="label mono mb-5">14</p>
-<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)] max-w-[16ch]" id="evidencia-decisao">
-      Da evidência à decisão
-    </h2>
-<div class="mt-10 sm:mt-12">
-<div aria-hidden="true" class="decisions-head">
-<span class="label">Evidência</span>
-<span class="label">Decisão</span>
-</div>
+<div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
+<span class="mono label lg:pt-2">08</span>
+<div>
+<h2 class="display text-[clamp(2rem,5vw,3.5rem)]" id="evidencia-decisao">Da evidência à decisão</h2>
+<div class="mt-10">
+<div aria-hidden="true" class="decisions-head"><span class="label">Evidência</span><span class="label">Decisão</span></div>
 <ul class="decisions">
-<li><span class="ev">Banner com baixa interação</span><span class="de">Uso contextual e redução de espaço</span></li>
-<li><span class="ev">Dependência do menu</span><span class="de">Ações recorrentes diretamente na Home</span></li>
-<li><span class="ev">Recorrência de livros</span><span class="de">Continuidade com últimos acessos</span></li>
-<li><span class="ev">Conteúdo abaixo da dobra</span><span class="de">Reorganização das prioridades</span></li>
-<li><span class="ev">Empty states passivos</span><span class="de">CTAs contextuais</span></li>
-<li><span class="ev">IA fragmentada</span><span class="de">Direção para acesso centralizado</span></li>
+<li><div class="ev">Baixa interação com o banner</div><div class="de"><strong>Menos espaço e uso contextual</strong><span>A faixa que abria a página virou um cartão compacto, reservado a novidades, comunicados e primeiros acessos. Para o Professor, é facultativo.</span></div></li>
+<li><div class="ev">Dependência do menu lateral</div><div class="de"><strong>Ações recorrentes diretamente na Home</strong><span>Abrir um livro, criar uma atividade ou acessar um curso passam a começar na própria tela.</span></div></li>
+<li><div class="ev">Recorrência de acessos aos livros</div><div class="de"><strong>Continuidade pelos materiais recentes</strong><span>O módulo passa a se chamar “Livros recentes” e informa que ali estão os livros que a pessoa já acessou.</span></div></li>
+<li><div class="ev">Conteúdos pouco vistos abaixo da dobra</div><div class="de"><strong>Reorganização das prioridades</strong><span>Livros, atividades e cursos passam a dividir um espaço mais compacto, pensado para o primeiro scroll.</span></div></li>
+<li><div class="ev">Empty states passivos</div><div class="de"><strong>Ações contextuais</strong><span>Cada estado sem conteúdo indica o que fazer em seguida, como adicionar livros, criar uma atividade ou criar um curso.</span></div></li>
+<li><div class="ev">Recursos de IA fragmentados</div><div class="de"><strong>Direcionamento para um acesso centralizado</strong><span>A proposta era reunir os recursos em um único ponto de entrada, sinalizado por um ícone flutuante. É uma direção de produto, que ainda estava em estudo nesta etapa.</span></div></li>
 </ul>
 </div>
+</div>
+</div>
 </section>
-<!-- 16. Solução final ------------------------------------------------------------------------------------------- -->
+<!-- 09 · A nova Home -->
 <section aria-labelledby="solucao" class="pt-16 sm:pt-24 lg:pt-32">
-<p class="label mono mb-5">15</p>
-<h2 class="display text-[clamp(2rem,4.5vw,3.25rem)] max-w-[14ch]" id="solucao">
-      A nova Home
-    </h2>
-<!-- IMAGEM 07 — visão geral desktop + mobile -->
-<figure class="mt-10 sm:mt-14">
-<div class="shot" style="aspect-ratio: 2240 / 1260;">
-<img alt="Nova Home da iônica para o perfil professor, em desktop e em mobile, com conteúdo preenchido" src="img/home-07-solucao-desktop.png"/>
+<div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
+<span class="mono label lg:pt-2">09</span>
+<div>
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="solucao">A nova Home</h2>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>A transformação aconteceu na priorização e na organização das informações. A nova hierarquia não acrescentava conteúdo: reorganizava os elementos existentes por relevância, frequência e contexto.</p>
 </div>
-<figcaption>Desktop e mobile, perfil professor.</figcaption>
-</figure>
-<div class="mt-6 sm:mt-8 grid gap-6 sm:gap-8 lg:grid-cols-2">
+<h3 class="step-title mt-10">Uma estrutura, duas hierarquias</h3>
+<div class="scope">
+<div>
+<p class="label mb-3">Professor</p>
+<ol class="ranked">
+<li>Banner contextual e facultativo</li>
+<li>Livros recentes</li>
+<li>Atividades, entregas e correções</li>
+<li>Cursos ou turmas recentes</li>
+<li>Acesso às funcionalidades de IA</li>
+</ol>
+</div>
+<div>
+<p class="label mb-3">Estudante</p>
+<ol class="ranked">
+<li>Banner contextual</li>
+<li>Continuidade dos livros</li>
+<li>Atividades pendentes ou corrigidas</li>
+<li>Cursos recentes</li>
+<li>CTAs diretos</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+<div class="gap-block text-col">
+<h3 class="step-title">Dos direcionadores aos wireframes</h3>
+<div class="prose mt-4 text-[1rem] sm:text-[1.0625rem]">
+<p>Os wireframes organizaram essa hierarquia em módulos horizontais, com ações diretas e menos áreas vazias. A diferença entre os perfis fica clara em Atividades: o Professor vê entregas, correções pendentes e “Criar atividade”. O Estudante vê o que precisa entregar, o que foi corrigido e “Acessar atividades”.</p>
+</div>
+</div>
+<!-- IMAGENS 05–06 -->
+<div class="mt-8 sm:mt-10 grid gap-8 lg:grid-cols-2">
 <figure>
-<div class="shot" style="aspect-ratio: 1600 / 924;">
-<img alt="Recorte ampliado do módulo Livros recentes da nova Home, com anotação explicando que os itens exibidos são os últimos materiais acessados pelo usuário, não recomendações" src="img/home-08-modulo.png"/>
+<div class="shot">
+<img alt="Wireframe da nova Home do professor, com módulos horizontais e CTAs diretos" height="1200" loading="lazy" src="img/home-05-wireframe-professor.png" width="1600"/>
 </div>
-<figcaption>Reforçamos que são acessos recentes, não recomendações.</figcaption>
+<figcaption>Wireframe da Home do Professor.
+        <a class="link-quiet" href="img/home-05-wireframe-professor.png" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
 </figure>
 <figure>
-<div class="shot" style="aspect-ratio: 1600 / 924;">
-<img alt="Novos empty states da Home, com ilustração e ação direta para criar atividade, criar curso ou adicionar livros" src="img/home-09-empty-states.png"/>
+<div class="shot">
+<img alt="Wireframe da nova Home do estudante, com continuidade dos livros e atividades pendentes" height="1200" loading="lazy" src="img/home-06-wireframe-estudante.png" width="1600"/>
 </div>
-<figcaption>A ausência de conteúdo com um próximo passo.</figcaption>
+<figcaption>Wireframe da Home do Estudante.
+        <a class="link-quiet" href="img/home-06-wireframe-estudante.png" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
 </figure>
 </div>
-<!-- IMAGEM 11 — antes e depois -->
-<figure class="mt-10 sm:mt-14">
-<div class="shot" style="aspect-ratio: 2240 / 1089;">
-<img alt="Comparação entre a Home anterior e a nova Home da iônica, no mesmo enquadramento" src="img/home-11-antes-depois.png"/>
+<div class="gap-block text-col">
+<h3 class="step-title">Das decisões às interfaces finais</h3>
+<div class="prose mt-4 text-[1rem] sm:text-[1.0625rem]">
+<p>Nas interfaces finais, a mesma ordem de prioridades se mantém entre dispositivos. No desktop, os módulos dividem a tela. No mobile, eles se empilham e a ação principal de cada um ocupa toda a largura.</p>
 </div>
-<figcaption>O que mudou é a ordem, não a quantidade de conteúdo.</figcaption>
+</div>
+<!-- IMAGEM 07 -->
+<figure class="mt-8 sm:mt-10">
+<div class="shot">
+<img alt="Nova Home da iônica para o perfil professor, em desktop e em mobile, com conteúdo preenchido" height="1260" loading="lazy" src="img/home-07-solucao-desktop.png" width="2240"/>
+</div>
+<figcaption>A Home do Professor em mobile e desktop, com conteúdo preenchido e sem o banner, que é facultativo.
+        <a class="link-quiet" href="img/home-07-solucao-desktop.png" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+<!-- IMAGENS 08–09 -->
+<div class="mt-8 sm:mt-10 grid gap-8 lg:grid-cols-2">
+<figure>
+<div class="shot">
+<img alt="Recorte ampliado do módulo Livros recentes da nova Home, com anotação explicando que os itens exibidos são os últimos materiais acessados pelo usuário, não recomendações" height="924" loading="lazy" src="img/home-08-modulo.png" width="1600"/>
+</div>
+<figcaption>Livros recentes reúne os últimos materiais que a própria pessoa acessou. Não são recomendações personalizadas.
+        <a class="link-quiet" href="img/home-08-modulo.png" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+<figure>
+<div class="shot">
+<img alt="Novos empty states da Home, com ilustração e ação direta para criar atividade, criar curso ou adicionar livros" height="924" loading="lazy" src="img/home-09-empty-states.png" width="1600"/>
+</div>
+<figcaption>Empty states acionáveis: cada módulo sem conteúdo oferece um próximo passo.
+        <a class="link-quiet" href="img/home-09-empty-states.png" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+</div>
+<div class="gap-block text-col">
+<h3 class="step-title">Antes e depois</h3>
+<div class="prose mt-4 text-[1rem] sm:text-[1.0625rem]">
+<p>Na Home anterior, o banner abria a página e empurrava livros, atividades e cursos para baixo. Na nova, os três aparecem juntos, com as ações correspondentes.</p>
+</div>
+</div>
+<!-- IMAGEM 11 -->
+<figure class="mt-8 sm:mt-10">
+<div class="shot">
+<img alt="Comparação entre a Home anterior e a nova Home da iônica, no mesmo enquadramento" height="1089" loading="lazy" src="img/home-11-antes-depois.png" width="2240"/>
+</div>
+<figcaption>O que mudou foi a ordem e o espaço de cada elemento, não a quantidade de conteúdo.
+        <a class="link-quiet" href="img/home-11-antes-depois.png" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
 </figure>
 </section>
-<!-- 17. Produto vivo ---------------------------------------------------------------------------------------------- -->
+<!-- 10 · Evoluindo um produto vivo -->
 <section aria-labelledby="produto-vivo" class="pt-16 sm:pt-24 lg:pt-32">
-<div class="grid gap-x-16 gap-y-7 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)]">
+<div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
+<span class="mono label lg:pt-2">10</span>
 <div>
-<p class="label mono mb-5">16</p>
-<h2 class="display text-[clamp(1.75rem,3.6vw,2.5rem)] max-w-[14ch]" id="produto-vivo">
-          Evoluindo um produto vivo
-        </h2>
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="produto-vivo">Evoluindo um produto vivo</h2>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>A nova Home não foi tratada como uma entrega isolada. Com a chegada do LMS 3.0, o produto passou a ter visões alternativas da Home, ativadas de acordo com a necessidade de cada escola. A arquitetura precisava acomodar essas configurações sem perder a lógica de prioridades.</p>
+</div>
+<dl class="rows">
+<div>
+<dt>Salas e Cursos</dt>
+<dd>Na convivência com o LMS 3.0, o módulo de cursos passa a ter duas abas. Na visão 3.0, Salas ocupa o lugar de Cursos.</dd>
 </div>
 <div>
-<div class="prose max-w-[58ch] text-[1rem] sm:text-[1.0625rem]">
-<p>
-            A nova Home não foi tratada como uma entrega isolada. A estrutura precisou continuar
-            evoluindo para conviver com diferentes configurações do LMS e necessidades
-            institucionais.
-          </p>
+<dt>Informação nos cards</dt>
+<dd>Os cards passam a trazer o contexto da Sala, como nome, ano e quantidade de estudantes.</dd>
 </div>
-<div class="tags mt-7">
-<span class="tag">Convivência com o LMS 3.0</span>
-<span class="tag">Configurações de escola</span>
-<span class="tag">Salas e cursos separados</span>
-<span class="tag">Informações contextuais nos cards</span>
-<span class="tag">Novos empty states</span>
-<span class="tag">Adaptações por perfil</span>
+<div>
+<dt>Novos empty states</dt>
+<dd>Cada configuração prevê seus próprios estados sem conteúdo.</dd>
+</div>
+<div>
+<dt>Perfis</dt>
+<dd>Professor e Estudante recebem adaptações específicas, também nos cards de Atividades.</dd>
+</div>
+</dl>
+<div class="prose mt-8 text-[1rem] sm:text-[1.0625rem]">
+<p>A estrutura em módulos permitiu fazer essas mudanças preservando a organização geral da tela.</p>
 </div>
 </div>
 </div>
-<!-- IMAGEM 12 — adaptações LMS 3.0 -->
-<figure class="mt-12 sm:mt-16">
-<div class="shot" style="aspect-ratio: 2240 / 1260;">
-<img alt="Adaptações da Home para a convivência com o LMS 3.0: aviso de boas-vindas ao recurso Salas e a aba Salas convivendo com Cursos recentes" src="img/home-12-lms3.png"/>
+<!-- IMAGEM 12 -->
+<figure class="mt-10 sm:mt-14">
+<div class="shot">
+<img alt="Adaptações da Home para a convivência com o LMS 3.0: aviso de boas-vindas ao recurso Salas e a aba Salas convivendo com Cursos recentes" height="1260" loading="lazy" src="img/home-12-lms3.png" width="2240"/>
 </div>
-<figcaption>A mesma lógica, em configurações institucionais diferentes — aqui, a chegada de Salas.</figcaption>
+<figcaption>A chegada de Salas: à esquerda, o aviso de boas-vindas ao recurso. À direita, as abas Cursos e Salas no mesmo módulo.
+        <a class="link-quiet" href="img/home-12-lms3.png" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
 </figure>
 </section>
-<!-- 18. Resultados e legado ---------------------------------------------------------------------------------------- -->
-<section aria-labelledby="resultados" class="pt-16 sm:pt-24 lg:pt-32">
-<div class="rule-top pt-10 grid gap-x-16 gap-y-7 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)]">
+<!-- 11 · Impacto e legado -->
+<section aria-labelledby="impacto" class="pt-16 sm:pt-24 lg:pt-32">
+<div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
+<span class="mono label lg:pt-2">11</span>
 <div>
-<p class="label mono mb-5">17</p>
-<h2 class="display text-[clamp(1.75rem,3.6vw,2.5rem)] max-w-[14ch]" id="resultados">
-          Resultados e legado
-        </h2>
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="impacto">Impacto e legado</h2>
+<div class="scope">
+<div>
+<p class="label mb-3">Impacto no comportamento</p>
+<div class="prose text-[1rem] sm:text-[1.0625rem]"><p>Após a implementação, acompanhamos um aumento nos acessos e nas interações com a Home em relação ao comportamento observado no início do projeto. Os dados quantitativos detalhados não estão mais disponíveis, nem há uma nova medição de CSAT para comparação.</p></div>
 </div>
 <div>
-<div class="prose max-w-[58ch] text-[1rem] sm:text-[1.0625rem]">
-<p>
-            Após a implementação das mudanças, acompanhamos um aumento nos acessos e nas interações
-            com a Home, indicando uma evolução em relação ao comportamento observado no início do
-            projeto.
-          </p>
-<p>
-            A nova experiência também foi muito bem recebida pelos stakeholders. A reorganização da
-            hierarquia e a transformação da Home em um painel mais orientado à ação tornaram mais
-            clara a função da tela inicial dentro da plataforma.
-          </p>
-<p>
-            Embora os números detalhados e uma nova medição de CSAT não estejam disponíveis, o
-            trabalho produziu um legado importante: os estudos de comportamento, os princípios e os
-            direcionadores definidos para essa evolução serviram como uma das bases para a construção
-            da Home da iônica V3 web.
-          </p>
-<p>
-            Mais do que melhorar uma interface existente, o projeto ajudou a estabelecer uma nova
-            compreensão sobre o papel da Home no produto — menos como uma vitrine de funcionalidades
-            e mais como um ponto de partida contextual para as tarefas dos usuários.
-          </p>
+<p class="label mb-3">Impacto organizacional</p>
+<div class="prose text-[1rem] sm:text-[1.0625rem]"><p>A nova experiência foi muito bem recebida pelos stakeholders, e a função da tela inicial dentro da plataforma ficou mais clara. É uma percepção qualitativa do período, não o resultado de uma pesquisa formal de satisfação.</p></div>
 </div>
-<p class="note mt-8">
-          Os dados detalhados do período não estão mais disponíveis; os resultados apresentados se
-          baseiam no acompanhamento realizado após a implementação.
-        </p>
+</div>
+<div class="legacy">
+<p class="label mb-4">Legado estratégico</p>
+<p class="step-title">O conhecimento produzido aqui serviu como uma das bases para a construção da Home da iônica V3 Web.</p>
+<div class="prose mt-4 text-[1rem] sm:text-[1.0625rem]">
+<p>A Home da V3 Web foi projetada por outra frente de Design. O que este projeto levou até ela foram os estudos comportamentais, os princípios e os direcionadores.</p>
+<p>Mais do que melhorar uma interface, o trabalho ajudou a estabelecer uma nova compreensão sobre o papel da Home no produto: menos vitrine de funcionalidades, mais ponto de partida para as tarefas de cada pessoa.</p>
+</div>
+</div>
 </div>
 </div>
 </section>
-<!-- 19. Aprendizados -------------------------------------------------------------------------------------------------- -->
+<!-- — · Visibilidade não significa utilidade. -->
 <section aria-labelledby="aprendizados" class="pt-16 sm:pt-24 lg:pt-32">
-<div class="rule-top pt-10 sm:pt-12">
+<div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
+<span aria-hidden="true" class="mono label lg:pt-2">—</span>
+<div>
 <p class="label mb-6">O que ficou</p>
-<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)] max-w-[22ch]" id="aprendizados">
-        Visibilidade não significa utilidade.
-      </h2>
-<div class="prose mt-8 max-w-[62ch] text-[1rem] sm:text-[1.0625rem]">
-<p>
-          O projeto reforçou que elementos grandes e visualmente destacados podem permanecer
-          irrelevantes quando não respondem às intenções reais dos usuários.
-        </p>
-<p>
-          O cruzamento entre CSAT, shadowing e mapas de calor permitiu enxergar não apenas onde as
-          pessoas clicavam, mas por que determinados caminhos se repetiam. A Home precisava deixar
-          de ser uma vitrine de funcionalidades e assumir o papel de painel de ação.
-        </p>
-<p>
-          Também aprendi que, em um produto vivo, a solução precisa ser flexível o suficiente para
-          continuar evoluindo. Mais do que reorganizar uma página, o trabalho estabeleceu uma lógica
-          para priorizar tarefas, conteúdos recentes e próximos passos.
-        </p>
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="aprendizados">Visibilidade não significa utilidade.</h2>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>Um elemento pode ocupar o melhor espaço da tela e continuar irrelevante. O que lhe dá valor é responder à intenção de quem chega, e essa intenção raramente aparece quando se olha só para a interface.</p>
+<p>Observar o comportamento me permitiu questionar o papel da Home antes de redesenhá-la. E, como o produto não parou de mudar, o que mais durou foi o critério para decidir o que merece vir primeiro.</p>
+</div>
 </div>
 </div>
 </section>
-<!-- 20. Relação com o case do app ------------------------------------------------------------------------------------- -->
-<aside aria-labelledby="relacionado" class="pt-14 sm:pt-20">
-<div class="rule-top pt-8 grid gap-x-16 gap-y-5 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)]">
-<div>
+<!-- Projeto relacionado -->
+<aside aria-labelledby="relacionado" class="pt-14 sm:pt-20 text-col">
+<div class="rule-top pt-8">
 <p class="label mb-4">Projeto relacionado</p>
-<h2 class="text-[clamp(1.125rem,1.8vw,1.375rem)] font-bold leading-[1.2] max-w-[22ch]" id="relacionado" style="letter-spacing: -0.015em;">
-          O mesmo produto, outra frente
-        </h2>
-</div>
-<div>
-<p class="prose max-w-[58ch] text-[0.9375rem] sm:text-[1rem]">
-          Veja também como o conhecimento acumulado sobre a iônica contribuiu para o projeto do
-          aplicativo V3 — um projeto distinto, com escopo e narrativa próprios.
-        </p>
+<h2 class="step-title" id="relacionado">O mesmo produto, outra frente</h2>
+<p class="prose mt-4 text-[1rem] sm:text-[1.0625rem]">
+      Veja também como o conhecimento acumulado sobre a iônica contribuiu para o projeto do
+      aplicativo V3, um projeto distinto, com escopo e narrativa próprios.
+    </p>
 <p class="mt-5">
 <a class="nav-link nav-next font-medium" href="./ionica-v3.html" style="color: var(--ink);">
-            Case iônica V3 — Ecossistema educacional mobile <span aria-hidden="true" class="arrow">→</span>
+        Case iônica V3 — Ecossistema educacional mobile <span aria-hidden="true" class="arrow">→</span>
 </a>
 </p>
-</div>
 </div>
 </aside>
 <!-- Navegação entre cases ------------------------------------------------------------------------------------------------ -->
