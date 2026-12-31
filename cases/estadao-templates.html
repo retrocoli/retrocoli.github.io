@@ -182,10 +182,12 @@
     color: var(--ink-muted);
     line-height: 1.7;
   }
+  /* Títulos e textos das seções vão até a borda direita das imagens */
+  section[aria-labelledby] :is(h2, h3) { text-wrap: wrap; }
   .prose p + p { margin-top: 1.125rem; }
 
   /* Atuação: individual × squad ------------------------------------------- */
-  .scope { display: grid; gap: 2rem; max-width: 60rem; }
+  .scope { display: grid; gap: 2rem; }
   .scope ul { list-style: none; margin: 0; padding: 0; }
   .scope li {
     border-top: 1px solid var(--rule);
@@ -223,7 +225,7 @@
   .impact-figure { font-size: 2.25rem; line-height: 1; letter-spacing: -0.04em; }
   .impact-word { font-size: 1.25rem; line-height: 1.2; letter-spacing: -0.02em; }
   @media (min-width: 768px) { .impact-row { grid-template-columns: 12rem 1fr 1fr; } }
-  .impact-note { margin-top: 1.25rem; font-size: 0.8125rem; line-height: 1.55; color: var(--ink-muted); max-width: 62ch; }
+  .impact-note { margin-top: 1.25rem; font-size: 0.8125rem; line-height: 1.55; color: var(--ink-muted); }
 
   @media (prefers-reduced-motion: reduce) {
     * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
@@ -286,10 +288,10 @@
 <div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
 <span class="mono label lg:pt-2">01</span>
 <div>
-<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)] max-w-[20ch]" id="problema">
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="problema">
           O problema não era só de interface
         </h2>
-<div class="prose mt-7 max-w-[62ch] text-[1rem] sm:text-[1.0625rem]">
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
 <p>
             Os templates de matéria são uma das principais superfícies de consumo de conteúdo do
             Estadão. Ali convivem a leitura, a publicidade, o SEO e a recirculação, e qualquer
@@ -323,8 +325,8 @@
 <div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
 <span aria-hidden="true" class="mono label lg:pt-2">—</span>
 <div>
-<h2 class="display text-[clamp(1.5rem,3vw,2.125rem)] max-w-[20ch]" id="papel">Meu papel</h2>
-<div class="prose mt-6 max-w-[62ch] text-[1rem] sm:text-[1.0625rem]">
+<h2 class="display text-[clamp(1.5rem,3vw,2.125rem)]" id="papel">Meu papel</h2>
+<div class="prose mt-6 text-[1rem] sm:text-[1.0625rem]">
 <p>
             Como Senior Product Designer da squad responsável pelo site do Estadão, conduzi o
             processo de design de ponta a ponta, da investigação do problema ao acompanhamento da
@@ -373,7 +375,7 @@
 <div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8 pb-10 sm:pb-12">
 <span class="mono label lg:pt-2">02</span>
 <div>
-<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)] max-w-[18ch]" id="decisoes">
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="decisoes">
           As decisões de design
         </h2>
 </div>
@@ -383,10 +385,10 @@
 <div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
 <span class="mono decision-number lg:pt-2">01</span>
 <div>
-<h3 class="decision-title text-[clamp(1.375rem,2.6vw,1.875rem)] max-w-[22ch]">
+<h3 class="decision-title text-[clamp(1.375rem,2.6vw,1.875rem)]">
             Fazer publicidade e leitura coexistirem
           </h3>
-<div class="prose mt-5 max-w-[60ch] text-[1rem] sm:text-[1.0625rem]">
+<div class="prose mt-5 text-[1rem] sm:text-[1.0625rem]">
 <p>
               Os anúncios sustentavam parte do modelo de negócio, portanto removê-los não era uma
               solução. O problema estava em como apareciam: dividiam o conteúdo e, em alguns casos,
@@ -407,10 +409,10 @@
 <div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
 <span class="mono decision-number lg:pt-2">02</span>
 <div>
-<h3 class="decision-title text-[clamp(1.375rem,2.6vw,1.875rem)] max-w-[22ch]">
+<h3 class="decision-title text-[clamp(1.375rem,2.6vw,1.875rem)]">
             Dar ao leitor orientação durante matérias longas
           </h3>
-<div class="prose mt-5 max-w-[60ch] text-[1rem] sm:text-[1.0625rem]">
+<div class="prose mt-5 text-[1rem] sm:text-[1.0625rem]">
 <p>
               O topo do template anterior era alto e tinha pouco contraste. No celular, título,
               anúncio e assinatura empurravam o primeiro parágrafo para fora da primeira tela, e os
@@ -432,10 +434,10 @@
 <div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
 <span class="mono decision-number lg:pt-2">03</span>
 <div>
-<h3 class="decision-title text-[clamp(1.375rem,2.6vw,1.875rem)] max-w-[22ch]">
+<h3 class="decision-title text-[clamp(1.375rem,2.6vw,1.875rem)]">
             Transformar o fim de uma matéria em começo de outra
           </h3>
-<div class="prose mt-5 max-w-[60ch] text-[1rem] sm:text-[1.0625rem]">
+<div class="prose mt-5 text-[1rem] sm:text-[1.0625rem]">
 <p>
               Os links relacionados eram inconsistentes, o que enfraquecia a navegação entre
               conteúdos. Ao mesmo tempo, cada link a mais competiria com o texto e com os anúncios.
@@ -456,10 +458,10 @@
 <div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
 <span class="mono label lg:pt-2">03</span>
 <div>
-<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)] max-w-[20ch]" id="alternativas">
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="alternativas">
           Testamos alternativas — e o design mudou
         </h2>
-<div class="prose mt-7 max-w-[62ch] text-[1rem] sm:text-[1.0625rem]">
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
 <p>
             Desenvolvi três propostas de estrutura, cada uma com uma resposta diferente para a mesma
             disputa por espaço:
@@ -498,10 +500,10 @@
 <div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8 pb-10 sm:pb-12">
 <span class="mono label lg:pt-2">04</span>
 <div>
-<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)] max-w-[16ch]" id="solucao">
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="solucao">
           A solução
         </h2>
-<div class="prose mt-7 max-w-[62ch] text-[1rem] sm:text-[1.0625rem]">
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
 <p>
             A partir das evidências e das validações, consolidamos uma estrutura editorial que
             integra orientação, legibilidade, publicidade e descoberta de conteúdo, considerando as
@@ -527,10 +529,10 @@
 <div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
 <span class="mono label lg:pt-2">05</span>
 <div>
-<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)] max-w-[20ch]" id="base">
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="base">
           Da solução pontual à escala do produto
         </h2>
-<div class="prose mt-7 max-w-[62ch] text-[1rem] sm:text-[1.0625rem]">
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
 <p>
             O template aprovado passou a funcionar como base estrutural para outras experiências
             editoriais do Estadão. Os padrões de navegação, hierarquia e leitura foram mantidos, e
@@ -567,7 +569,7 @@
 <div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8 pb-10 sm:pb-12">
 <span class="mono label lg:pt-2">06</span>
 <div>
-<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)] max-w-[16ch]" id="impacto">Impacto</h2>
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="impacto">Impacto</h2>
 </div>
 </div>
 <dl class="impact">
@@ -603,10 +605,10 @@
 <span class="mono label lg:pt-2">07</span>
 <div>
 <p class="label mb-6">O que ficou</p>
-<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)] max-w-[22ch]" id="aprendizado">
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="aprendizado">
           Projetar uma boa experiência também significa negociar tensões
         </h2>
-<div class="prose mt-7 max-w-[62ch] text-[1rem] sm:text-[1.0625rem]">
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
 <p>
             Neste projeto, melhorar a experiência não significava maximizar uma única métrica.
             Leitura, publicidade, SEO, performance e necessidades editoriais competiam pelo mesmo
