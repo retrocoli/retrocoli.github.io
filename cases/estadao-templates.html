@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
-<title>Templates do Estadão — Rê Trocoli</title>
+<title>Estadão: Evolução estratégica da experiência de leitura — Rê Trocoli</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
@@ -156,6 +156,8 @@
   .shot-wide  { aspect-ratio: 16 / 9; }
   .shot-tall  { aspect-ratio: 4 / 5; }
   .shot-square{ aspect-ratio: 1 / 1; }
+  /* Com imagem, o quadro acompanha a proporção original: sem corte nem sobra */
+  .shot:has(img) { padding: 0; aspect-ratio: auto; }
   figcaption {
     margin-top: 0.75rem;
     font-size: 0.8125rem;
@@ -180,17 +182,60 @@
     color: var(--ink-muted);
     line-height: 1.7;
   }
+  /* Títulos e textos das seções vão até a borda direita das imagens */
+  section[aria-labelledby] :is(h2, h3) { text-wrap: wrap; }
   .prose p + p { margin-top: 1.125rem; }
+
+  /* Atuação: individual × squad ------------------------------------------- */
+  .scope { display: grid; gap: 2rem; }
+  .scope ul { list-style: none; margin: 0; padding: 0; }
+  .scope li {
+    border-top: 1px solid var(--rule);
+    padding: 0.75rem 0;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--ink-muted);
+  }
+  @media (min-width: 768px) { .scope { grid-template-columns: 1fr 1fr; gap: 3rem; } }
+
+  /* Alternativas avaliadas ------------------------------------------------ */
+  .options { list-style: none; margin: 1.5rem 0; padding: 0; border-bottom: 1px solid var(--rule); }
+  .options li {
+    display: grid;
+    gap: 0.25rem 1.5rem;
+    border-top: 1px solid var(--rule);
+    padding: 0.875rem 0;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+  .options .opt { font-weight: 600; color: var(--ink); }
+  @media (min-width: 640px) { .options li { grid-template-columns: 6rem minmax(0, 1fr); } }
+
+  /* Impacto por dimensão -------------------------------------------------- */
+  .impact { margin: 0; border-bottom: 1px solid var(--rule); }
+  .impact-row {
+    display: grid;
+    gap: 1.5rem 2rem;
+    border-top: 1px solid var(--rule);
+    padding: 2rem 0;
+  }
+  .impact-row dd { margin: 0; font-size: 0.9375rem; line-height: 1.5; color: var(--ink-muted); }
+  .impact-row dd p + p { margin-top: 0.5rem; max-width: 34ch; }
+  .impact-figure, .impact-word { color: var(--ink); font-weight: 700; }
+  .impact-figure { font-size: 2.25rem; line-height: 1; letter-spacing: -0.04em; }
+  .impact-word { font-size: 1.25rem; line-height: 1.2; letter-spacing: -0.02em; }
+  @media (min-width: 768px) { .impact-row { grid-template-columns: 12rem 1fr 1fr; } }
+  .impact-note { margin-top: 1.25rem; font-size: 0.8125rem; line-height: 1.55; color: var(--ink-muted); }
 
   @media (prefers-reduced-motion: reduce) {
     * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
     .nav-link .arrow { transform: none !important; }
   }
 </style>
-<meta content="Os templates de matéria são uma das principais superfícies de consumo do Estadão. O desafio não era simplesmente modernizar sua aparência: a mesma página precisava oferecer uma boa experiência de…" name="description"/>
+<meta content="Redesign dos templates editoriais do Estadão, conciliando experiência do leitor, monetização, SEO e performance em uma solução escalável para o ecossistema de conteúdo digital." name="description"/>
 <meta content="website" property="og:type"/>
-<meta content="Templates do Estadão — Rê Trocoli" property="og:title"/>
-<meta content="Os templates de matéria são uma das principais superfícies de consumo do Estadão. O desafio não era simplesmente modernizar sua aparência: a mesma página precisava oferecer uma boa experiência de…" property="og:description"/>
+<meta content="Estadão: Evolução estratégica da experiência de leitura — Rê Trocoli" property="og:title"/>
+<meta content="Redesign dos templates editoriais do Estadão, conciliando experiência do leitor, monetização, SEO e performance em uma solução escalável para o ecossistema de conteúdo digital." property="og:description"/>
 <meta content="pt_BR" property="og:locale"/>
 <meta content="#F8F9FA" name="theme-color"/>
 <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231A1A1A'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Inter,Arial,sans-serif' font-weight='600' font-size='30' fill='%23F8F9FA'%3ERT%3C/text%3E%3C/svg%3E" rel="icon"/>
@@ -209,18 +254,20 @@
 <section class="rule-top pt-10 pb-12 sm:pt-14 sm:pb-16 lg:pt-20 lg:pb-20">
 <p class="label mb-8 sm:mb-10">Estadão · Product Design</p>
 <h1 class="display text-[clamp(2.25rem,6.5vw,4.5rem)] max-w-[18ch]">
-      Redesign dos templates do Estadão
+      Evolução estratégica da experiência de leitura
     </h1>
 <p class="mt-8 sm:mt-10 max-w-[56ch] text-[clamp(1.0625rem,1.5vw,1.375rem)] leading-[1.6]" style="color: var(--ink-muted);">
-      Equilibrando experiência de leitura, publicidade, SEO e performance em uma das
-      superfícies mais importantes do jornal.
+      Redesign dos templates editoriais do Estadão, conciliando experiência do leitor,
+      monetização, SEO e performance em uma solução escalável para o ecossistema de conteúdo
+      digital.
     </p>
 <p class="mono mt-8 text-[0.8125rem] leading-[1.7]" style="color: var(--ink-faint);">
-      Estadão · Product Designer · Web + Mobile · jun–set 2023 (1ª fase)
+      Estadão · Senior Product Designer · Web + Mobile · jun–set 2023 (1ª fase)
     </p>
 </section>
 <!-- Resultados (primeira dobra) ------------------------------------------ -->
 <section aria-label="Principais resultados" class="rule-top py-10 sm:py-14">
+<p class="label mb-8">Resultados observados após a implementação</p>
 <div class="grid gap-10 sm:gap-8 sm:grid-cols-3">
 <div>
 <p class="stat-figure">~30%</p>
@@ -241,21 +288,24 @@
 <div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
 <span class="mono label lg:pt-2">01</span>
 <div>
-<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)] max-w-[20ch]" id="problema">
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="problema">
           O problema não era só de interface
         </h2>
-<div class="prose mt-7 max-w-[62ch] text-[1rem] sm:text-[1.0625rem]">
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
 <p>
-            Os templates de matéria são uma das principais superfícies de consumo do Estadão.
-            O desafio não era simplesmente modernizar sua aparência: a mesma página precisava
-            oferecer uma boa experiência de leitura, sustentar a monetização por publicidade,
-            melhorar performance e SEO e favorecer a recirculação de conteúdo.
+            Os templates de matéria são uma das principais superfícies de consumo de conteúdo do
+            Estadão. Ali convivem a leitura, a publicidade, o SEO e a recirculação, e qualquer
+            mudança afeta tanto a experiência quanto a sustentabilidade do negócio digital.
           </p>
 <p>
-            A análise do produto revelou problemas de legibilidade e organização, carregamento
-            lento, anúncios interrompendo o fluxo de leitura, links de recirculação inconsistentes
-            e queda na rolagem das páginas. A experiência também estava relacionada a uma
-            preocupação de negócio maior: o aumento do churn de assinaturas.
+            A análise do produto revelou problemas de legibilidade e hierarquia, carregamento lento, recirculação inconsistente e queda na rolagem das páginas. A publicidade
+            falhava dos dois lados: os anúncios interrompiam a leitura e, ainda assim, tinham baixa
+            visibilidade.
+          </p>
+<p>
+            Esses atritos faziam parte de uma preocupação maior, o aumento do churn de assinaturas.
+            Mais do que modernizar uma interface, era necessário evoluir uma estrutura editorial
+            capaz de atender aos leitores, ao negócio e à operação do produto.
           </p>
 </div>
 </div>
@@ -265,7 +315,8 @@
 <div class="shot shot-wide">
 <img alt="Template anterior do Estadão com anotações apontando os problemas de leitura, publicidade e recirculação" src="img/01-template-anterior-anotado.png"/>
 </div>
-<figcaption>O template anterior, com os pontos de atrito mapeados na análise do produto.</figcaption>
+<figcaption>O template anterior, com os pontos de atrito mapeados na análise do produto.
+        <a class="link-quiet" href="img/01-template-anterior-anotado.png" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
 </figure>
 </section>
 <!-- Meu papel ------------------------------------------------------------ -->
@@ -273,27 +324,48 @@
 <div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
 <span aria-hidden="true" class="mono label lg:pt-2">—</span>
 <div>
-<h2 class="display text-[clamp(1.5rem,3vw,2.125rem)] max-w-[20ch]" id="papel">Meu papel</h2>
-<div class="prose mt-6 max-w-[62ch] text-[1rem] sm:text-[1.0625rem]">
+<h2 class="display text-[clamp(1.5rem,3vw,2.125rem)]" id="papel">Meu papel</h2>
+<div class="prose mt-6 text-[1rem] sm:text-[1.0625rem]">
 <p>
-            Atuei como Product Designer da squad do site, trabalhando com Product Owner, Tech Lead,
-            desenvolvimento e jornalismo/QA e em alinhamento com áreas como SEO, Marketing e Negócios.
-          </p>
-<p>
-            Minha responsabilidade foi conduzir o redesign de ponta a ponta: compreender os
-            objetivos de negócio e o comportamento dos leitores, transformar essas evidências em
-            alternativas de design, validar as propostas com usuários e acompanhar a solução até
-            o lançamento e a leitura dos resultados.
+            Como Senior Product Designer da squad responsável pelo site do Estadão, conduzi o
+            processo de design de ponta a ponta, da investigação do problema ao acompanhamento da
+            implementação e dos resultados.
           </p>
 </div>
-<div class="mt-8">
+<div class="scope mt-8">
+<div>
+<p class="label mb-3">O que conduzi</p>
+<ul>
+<li>Investigação do comportamento dos leitores e dos pontos de atrito do template anterior</li>
+<li>Tradução das metas de SEO, Marketing e Negócios em critérios de design</li>
+<li>Arquitetura da página, wireframes, protótipos e interface final</li>
+<li>Três alternativas de estrutura e validação com leitores</li>
+<li>Apresentação das propostas aos stakeholders e refinamento às regras de negócio e necessidades editoriais</li>
+<li>Desenho de outros templates internos a partir da estrutura aprovada</li>
+</ul>
+</div>
+<div>
+<p class="label mb-3">O que construímos juntos</p>
+<ul>
+<li>Viabilidade e implementação, com Product Owner, Tech Lead, desenvolvimento e um jornalista que também respondia por QA</li>
+<li>Evolução de Core Web Vitals, em parceria com desenvolvimento</li>
+<li>Práticas de SEO e metas comerciais, com SEO, Marketing e Negócios</li>
+<li>Acompanhamento das métricas após o lançamento</li>
+</ul>
+</div>
+</div>
+<div class="mt-10">
 <p class="label mb-3">Principais fontes de evidência</p>
 <div class="tags">
 <span class="tag">Mapas de calor</span>
 <span class="tag">Sessões gravadas</span>
+<span class="tag">Google Analytics 4</span>
+<span class="tag">Chartbeat</span>
 <span class="tag">NPS</span>
 <span class="tag">Entrevistas</span>
 <span class="tag">Testes de usabilidade</span>
+<span class="tag">Testes A/B</span>
+<span class="tag">Benchmarking</span>
 </div>
 </div>
 </div>
@@ -304,7 +376,7 @@
 <div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8 pb-10 sm:pb-12">
 <span class="mono label lg:pt-2">02</span>
 <div>
-<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)] max-w-[18ch]" id="decisoes">
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="decisoes">
           As decisões de design
         </h2>
 </div>
@@ -314,17 +386,20 @@
 <div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
 <span class="mono decision-number lg:pt-2">01</span>
 <div>
-<h3 class="decision-title text-[clamp(1.375rem,2.6vw,1.875rem)] max-w-[22ch]">
+<h3 class="decision-title text-[clamp(1.375rem,2.6vw,1.875rem)]">
             Fazer publicidade e leitura coexistirem
           </h3>
-<div class="prose mt-5 max-w-[60ch] text-[1rem] sm:text-[1.0625rem]">
+<div class="prose mt-5 text-[1rem] sm:text-[1.0625rem]">
 <p>
-              Os anúncios faziam parte do modelo de negócio, portanto removê-los não era uma solução.
-              O problema era como eles apareciam ao longo da matéria.
+              Os anúncios sustentavam parte do modelo de negócio, portanto removê-los não era uma
+              solução. O problema estava em como apareciam: dividiam o conteúdo e, em alguns casos,
+              ficavam entre o título e o texto da matéria.
             </p>
 <p>
-              Reorganizamos sua distribuição para preservar a visibilidade comercial sem fragmentar
-              continuamente a leitura.
+              Reorganizei a distribuição para que cada anúncio ocupasse um lugar previsível, ao lado
+              do texto ou em pausas da leitura. A publicidade continuou presente ao longo de toda a
+              matéria e deixou de disputar os pontos em que o leitor mais precisava de continuidade.
+              O objetivo era ganhar visibilidade comercial pela posição, sem aumentar a interrupção.
             </p>
 </div>
 </div>
@@ -335,13 +410,21 @@
 <div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
 <span class="mono decision-number lg:pt-2">02</span>
 <div>
-<h3 class="decision-title text-[clamp(1.375rem,2.6vw,1.875rem)] max-w-[22ch]">
+<h3 class="decision-title text-[clamp(1.375rem,2.6vw,1.875rem)]">
             Dar ao leitor orientação durante matérias longas
           </h3>
-<div class="prose mt-5 max-w-[60ch] text-[1rem] sm:text-[1.0625rem]">
+<div class="prose mt-5 text-[1rem] sm:text-[1.0625rem]">
 <p>
-              A nova estrutura reforçou hierarquia e legibilidade e adicionou elementos de orientação,
-              como breadcrumb funcional, identificação do tipo de conteúdo e barra de progresso de leitura.
+              O topo do template anterior era alto e tinha pouco contraste. No celular, título,
+              anúncio e assinatura empurravam o primeiro parágrafo para fora da primeira tela, e os
+              dados mostravam leitores que não chegavam ao fim das matérias.
+            </p>
+<p>
+              Reduzi a altura do topo, compactei assinatura e ícones e reforcei a hierarquia entre
+              título, linha fina e texto. Breadcrumb funcional e barra de progresso passaram a
+              indicar onde o leitor está e quanto falta. A identificação do tipo de conteúdo, como
+              notícia, análise ou opinião, atendeu a duas necessidades com um só elemento: contexto
+              para quem lê e sinalização para SEO.
             </p>
 </div>
 </div>
@@ -352,14 +435,18 @@
 <div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
 <span class="mono decision-number lg:pt-2">03</span>
 <div>
-<h3 class="decision-title text-[clamp(1.375rem,2.6vw,1.875rem)] max-w-[22ch]">
+<h3 class="decision-title text-[clamp(1.375rem,2.6vw,1.875rem)]">
             Transformar o fim de uma matéria em começo de outra
           </h3>
-<div class="prose mt-5 max-w-[60ch] text-[1rem] sm:text-[1.0625rem]">
+<div class="prose mt-5 text-[1rem] sm:text-[1.0625rem]">
 <p>
-              A recirculação era inconsistente. Padronizamos os links relacionados e reorganizamos
-              as recomendações de conteúdo, criando caminhos mais claros para o leitor continuar
-              navegando pelo Estadão.
+              Os links relacionados eram inconsistentes, o que enfraquecia a navegação entre
+              conteúdos. Ao mesmo tempo, cada link a mais competiria com o texto e com os anúncios.
+            </p>
+<p>
+              A escolha foi padronizar e limitar: até três links por componente, em posições
+              consistentes, somados a recomendações baseadas na navegação do leitor. O objetivo era
+              criar caminhos claros para continuar no Estadão sem fragmentar a leitura.
             </p>
 </div>
 </div>
@@ -372,25 +459,30 @@
 <div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
 <span class="mono label lg:pt-2">03</span>
 <div>
-<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)] max-w-[20ch]" id="alternativas">
-          Testamos alternativas — e o design mudou
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="alternativas">
+          Da hipótese à validação
         </h2>
-<div class="prose mt-7 max-w-[62ch] text-[1rem] sm:text-[1.0625rem]">
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
 <p>
-            Desenvolvemos três propostas diferentes de estrutura para o novo template
-            de matérias do Estadão.
+            Desenvolvi três propostas de estrutura, cada uma com uma resposta diferente para a mesma
+            disputa por espaço:
+          </p>
+<ul class="options">
+<li><span class="opt">1 coluna</span><span>Leitura no centro, com anúncios e recirculação inseridos no próprio fluxo da matéria.</span></li>
+<li><span class="opt">2 colunas</span><span>Uma lateral dedicada a anúncio, links relacionados, newsletter e mais lidas.</span></li>
+<li><span class="opt">3 colunas</span><span>Duas laterais, com mais conteúdo da editoria à vista e mais elementos ao redor do texto.</span></li>
+</ul>
+<p>
+            Levei as três a leitores, em entrevistas combinadas com testes de usabilidade, e aos
+            stakeholders, considerando as restrições técnicas e os objetivos de SEO, Marketing e
+            Negócios. Testes A/B também fizeram parte da experimentação.
           </p>
 <p>
-            As alternativas foram apresentadas a leitores em entrevistas combinadas
-            com testes de usabilidade e também avaliadas com os stakeholders envolvidos
-            no projeto. O objetivo era entender qual delas fazia mais sentido para a
-            experiência de leitura, considerando também restrições técnicas e objetivos
-            de SEO, Marketing e Negócios.
-          </p>
-<p>
-            A proposta selecionada por leitores e stakeholders evoluiu para o template
-            oficial e passou a servir como base estrutural para os diferentes tipos de
-            conteúdo do Estadão.
+            A avaliação confirmou a direção de design escolhida: o template de uma coluna. Os
+            leitores aceitaram bem o formato, sem necessidade de alterações estruturais
+            significativas. A partir daí, concentrei os refinamentos na adequação às regras de
+            negócio e às necessidades editoriais, nos mecanismos de recirculação e na apresentação
+            das assinaturas dos jornalistas.
           </p>
 </div>
 </div>
@@ -402,6 +494,7 @@
 </div>
 <figcaption>
         As três propostas avaliadas antes da definição do novo template oficial.
+        <a class="link-quiet" href="img/02-alternativas-testes.png" rel="noopener" target="_blank">Ampliar imagem</a>
       </figcaption>
 </figure>
 </section>
@@ -410,9 +503,16 @@
 <div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8 pb-10 sm:pb-12">
 <span class="mono label lg:pt-2">04</span>
 <div>
-<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)] max-w-[16ch]" id="solucao">
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="solucao">
           A solução
         </h2>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>
+            A partir das evidências e das validações, consolidamos uma estrutura editorial que
+            integra orientação, legibilidade, publicidade e descoberta de conteúdo, considerando as
+            particularidades da leitura em desktop e mobile.
+          </p>
+</div>
 </div>
 </div>
 <!-- IMAGEM 3 — solução aprovada anotada (full-width) -->
@@ -423,6 +523,7 @@
 <figcaption>
         Barra de progresso, breadcrumb e tipo de conteúdo, hierarquia editorial, distribuição
         de anúncios, recirculação e a leitura em mobile.
+        <a class="link-quiet" href="img/03-solucao-aprovada-anotada.png" rel="noopener" target="_blank">Ampliar imagem</a>
       </figcaption>
 </figure>
 </section>
@@ -431,14 +532,21 @@
 <div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
 <span class="mono label lg:pt-2">05</span>
 <div>
-<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)] max-w-[20ch]" id="base">
-          Uma solução que virou base
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="base">
+          Da solução pontual à escala do produto
         </h2>
-<div class="prose mt-7 max-w-[62ch] text-[1rem] sm:text-[1.0625rem]">
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
 <p>
-            O template aprovado deixou de ser uma solução isolada. Sua estrutura passou a servir
-            de base para outras experiências do Estadão, incluindo o Ao Vivo e as Reportagens
-            Especiais, levando padrões de navegação e leitura para outras áreas do produto.
+            O template aprovado passou a funcionar como base estrutural para outras experiências
+            editoriais do Estadão. A partir dele, desenvolvi outros templates internos, reutilizando
+            padrões de navegação, hierarquia e leitura e adaptando-os a cada tipo de conteúdo.
+          </p>
+<p>
+            No Ao Vivo, que tinha problemas de fluxo de leitura, a base acomodou destaques e
+            atualizações em sequência. Nas Reportagens Especiais, ganhou abertura visual e um menu
+            que organiza a navegação entre matérias do mesmo tema. Análises e Colunas seguiram o
+            mesmo modelo, com identificação própria. O objetivo era manter uma experiência
+            consistente entre formatos editoriais diferentes.
           </p>
 </div>
 </div>
@@ -449,14 +557,14 @@
 <div class="shot shot-square">
 <img alt="Experiência Ao Vivo do Estadão construída sobre a estrutura do novo template" src="img/04-ao-vivo.png"/>
 </div>
-<figcaption>Ao Vivo</figcaption>
+<figcaption>Ao Vivo: a mesma base, adaptada a destaques e atualizações em sequência.</figcaption>
 </figure>
 <!-- IMAGEM 5 — Reportagens Especiais -->
 <figure>
 <div class="shot shot-square">
 <img alt="Reportagens Especiais do Estadão construídas sobre a estrutura do novo template" src="img/05-reportagens-especiais.png"/>
 </div>
-<figcaption>Reportagens Especiais</figcaption>
+<figcaption>Reportagens Especiais: abertura visual e navegação entre matérias do tema.</figcaption>
 </figure>
 </div>
 </section>
@@ -465,30 +573,36 @@
 <div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8 pb-10 sm:pb-12">
 <span class="mono label lg:pt-2">06</span>
 <div>
-<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)] max-w-[16ch]" id="impacto">Impacto</h2>
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="impacto">Impacto</h2>
 </div>
 </div>
-<div class="rule-top grid gap-10 sm:gap-8 sm:grid-cols-3 py-10 sm:py-14">
-<div>
-<p class="stat-figure">~30%</p>
-<p class="stat-caption">mais tempo de permanência nas páginas</p>
+<dl class="impact">
+<div class="impact-row">
+<dt class="label">Experiência</dt>
+<dd><p class="impact-figure">~30%</p><p>mais tempo de permanência nas páginas, com leitores rolando mais até o final das matérias</p></dd>
+<dd><p class="impact-figure">~15%</p><p>aumento no score de promotores do NPS</p></dd>
 </div>
-<div>
-<p class="stat-figure">~15%</p>
-<p class="stat-caption">aumento no score de promotores do NPS</p>
+<div class="impact-row">
+<dt class="label">Negócio</dt>
+<dd><p class="impact-figure">+5%</p><p>exibição de anúncios, com a nova distribuição</p></dd>
+<dd><p class="impact-word">Churn estabilizado</p><p>após um período de aumento nas desistências de assinatura</p></dd>
 </div>
-<div>
-<p class="stat-figure">+5%</p>
-<p class="stat-caption">exibição de anúncios</p>
+<div class="impact-row">
+<dt class="label">Performance</dt>
+<dd><p class="impact-word">Core Web Vitals</p><p>melhora das métricas, em iniciativa conjunta com desenvolvimento</p></dd>
+<dd><p class="impact-word">SEO</p><p>evolução do posicionamento orgânico, com matérias alcançando a primeira página dos resultados do Google</p></dd>
 </div>
+<div class="impact-row">
+<dt class="label">Evolução do produto</dt>
+<dd><p class="impact-word">Ao Vivo</p><p>crescimento de audiência e engajamento, especialmente na cobertura das Olimpíadas</p></dd>
+<dd><p class="impact-word">Novos formatos</p><p>Reportagens Especiais, Análises e Colunas sobre a mesma base</p></dd>
 </div>
-<div class="rule-top pt-8">
-<p class="prose max-w-[62ch] text-[1rem] sm:text-[1.0625rem]">
-        O acompanhamento pós-lançamento também indicou evolução de Core Web Vitals e SEO,
-        estabilização do churn e crescimento de audiência nas experiências derivadas do novo
-        template, especialmente no Ao Vivo.
-      </p>
-</div>
+</dl>
+<p class="impact-note">
+      Resultados observados após a implementação, acompanhados com Google Analytics 4, NPS e
+      Chartbeat. Eles refletem o trabalho conjunto de design, desenvolvimento, SEO, Marketing e
+      redação.
+    </p>
 </section>
 <!-- 07 — O que ficou ------------------------------------------------------ -->
 <section aria-labelledby="aprendizado" class="pt-16 sm:pt-24 lg:pt-32">
@@ -496,21 +610,25 @@
 <span class="mono label lg:pt-2">07</span>
 <div>
 <p class="label mb-6">O que ficou</p>
-<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)] max-w-[22ch]" id="aprendizado">
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="aprendizado">
           Projetar uma boa experiência também significa negociar tensões
         </h2>
-<div class="prose mt-7 max-w-[62ch] text-[1rem] sm:text-[1.0625rem]">
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
 <p>
             Neste projeto, melhorar a experiência não significava maximizar uma única métrica.
             Leitura, publicidade, SEO, performance e necessidades editoriais competiam pelo mesmo
-            espaço. O trabalho de design foi encontrar uma estrutura capaz de equilibrar esses
-            interesses sem perder de vista o leitor.
+            espaço. O desafio do design foi encontrar um equilíbrio entre esses interesses, mantendo
+            o leitor no centro das decisões e considerando a sustentabilidade do produto.
           </p>
 <p>
-            Nem todas as propostas foram adiante. Algumas ideias de inovação não foram aprovadas
-            por Marketing, reforçando que trabalhar em produtos de grande escala também exige
-            entender restrições, negociar prioridades e saber evoluir uma solução dentro do
-            contexto real da organização.
+            Nem todas as propostas avançaram. Algumas iniciativas de inovação não foram aprovadas
+            por Marketing, e parte do trabalho foi negociar, priorizar e evoluir a solução dentro das
+            restrições reais da organização.
+          </p>
+<p>
+            O principal aprendizado foi que, em produtos digitais de grande escala, a qualidade do
+            design também está na capacidade de conciliar objetivos diferentes e construir soluções
+            que sustentem a evolução do negócio.
           </p>
 </div>
 </div>
