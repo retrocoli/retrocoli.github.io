@@ -172,6 +172,7 @@
   .dimensions dd { margin: 0.25rem 0 0; font-size: 0.9375rem; line-height: 1.5; color: var(--ink-muted); }
   @media (min-width: 640px) { .dimensions { grid-template-columns: 1fr 1fr; } }
   @media (min-width: 1024px) { .dimensions { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 1024px) { .text-col { padding-left: 5.5rem; } }
   .note { margin-top: 1.25rem; font-size: 0.8125rem; line-height: 1.55; color: var(--ink-muted); }
 
   /* Atuação e contribuições: duas colunas ------------------------------------------ */
@@ -359,7 +360,7 @@
 <h2 class="display text-[clamp(1.5rem,3vw,2.125rem)]" id="papel">Meu papel</h2>
 <div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
 <p>Como Product Designer Sênior, atuo na evolução da experiência mobile da iônica V3, traduzindo necessidades educacionais, regras de negócio e dependências do ecossistema em jornadas adequadas a diferentes dispositivos e contextos de uso.</p>
-<p>As decisões finais de Design da frente mobile são minhas. Elas partem de regras, padrões e dependências compartilhados com o restante do ecossistema.</p>
+<p>As decisões finais de Design da frente mobile são minhas. Chego a elas discutindo propostas com a Product Owner e considerando a perspectiva pedagógica, para que a solução responda ao produto e às particularidades das jornadas de Estudantes e Professores.</p>
 </div>
 <div class="scope">
 <div>
@@ -375,6 +376,8 @@
 <div>
 <p class="label mb-3">O que é construído em parceria</p>
 <ul>
+<li>Necessidades do produto, propostas e decisões de design, discutidas com a Product Owner, minha principal parceira no projeto</li>
+<li>Contexto educacional, com o apoio de uma Técnica Educacional que traz a perspectiva pedagógica</li>
 <li>Interface e conteúdo, discutidos em conjunto com UX Writing, que tem a decisão final sobre microcopy</li>
 <li>Consistência com a Web V3, projetada por outra frente e usada como referência para o APP</li>
 </ul>
@@ -436,8 +439,8 @@
 <p class="label mb-4">Decisão 01</p>
 <h2 class="display text-[clamp(1.5rem,3vw,2.125rem)]" id="decisao-01">Começar pelo que precisa ser feito</h2>
 <div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
-<p>A estrutura de referência abria Atividades por uma tela genérica de “Início”, com contadores e atalhos. Ela acrescentava uma etapa entre o Estudante e aquilo que exigia sua atenção e, em uma tela pequena, ocupava boa parte da primeira dobra.</p>
-<p>Parti da intenção, e não da estrutura interna do produto. Removi essa tela e transformei “Para entregar” na principal entrada de Atividades. Os outros momentos da jornada continuam acessíveis pelas abas, e a visão geral permanece na Home do APP, em um widget que pode ser recolhido para manter apenas o alerta de expiração.</p>
+<p>A tela “Início” de Atividades existia no APP V1, com bem menos recursos, e na Web V3, com contadores e atalhos. Ao avaliar essa arquitetura para o mobile, concluí que ela acrescentava uma etapa entre o Estudante e aquilo que exigia sua atenção e, em uma tela pequena, ocupava boa parte da primeira dobra.</p>
+<p>Mais do que uma alteração visual, foi uma revisão da arquitetura da informação. Parti da intenção do Estudante, e não da estrutura herdada: removi essa tela e transformei “Para entregar” na principal entrada de Atividades. Os outros momentos da jornada continuam acessíveis pelas abas, e a visão geral permanece na Home do APP, em um widget que pode ser recolhido para manter apenas o alerta de expiração.</p>
 <p>Também reduzi os elementos do topo, para que os primeiros cards apareçam já na primeira dobra.</p>
 </div>
 </div>
@@ -460,7 +463,7 @@
 <h2 class="display text-[clamp(1.5rem,3vw,2.125rem)]" id="decisao-02">Projetar para ser percebido antes de ser lido</h2>
 <div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
 <p>Prazo é uma informação crítica em Atividades. Em telas pequenas, textos auxiliares e metadados têm menos presença visual e podem passar despercebidos em uma leitura rápida.</p>
-<p>Por isso, combinei cor, texto, hierarquia e movimento, dando a cada recurso uma função específica.</p>
+<p>As cores e os padrões iniciais das tags vieram do Design System e das decisões dos designers da V3 Web. Durante a concepção do APP, identificamos que esses padrões precisavam de ajustes para as telas menores. O desafio era manter a consistência entre plataformas e, ao mesmo tempo, favorecer a percepção de prazo e status em um espaço reduzido. Cor, texto, hierarquia e movimento passaram a ter funções complementares:</p>
 </div>
 <dl class="rows">
 <div>
@@ -486,7 +489,7 @@
 </dl>
 <p class="pull">Cor e movimento reforçam a informação. Não substituem o significado.</p>
 <div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
-<p>O sinal também funciona fora da lista. O mesmo rosa identifica o alerta de expiração na Home e as novas postagens do Professor no Mural, criando uma associação visual entre diferentes áreas do APP.</p>
+<p>O sinal também funciona fora da lista. O mesmo rosa identifica o alerta de expiração na Home e as novas postagens do Professor no Mural, criando uma associação visual entre diferentes áreas do APP. O contraste do texto nas tags continua como ponto de atenção na evolução da V3.</p>
 </div>
 </div>
 </div>
@@ -568,9 +571,6 @@
 <dd>Os acessos às atividades continuam visíveis em todas as ampliações. Na tab bar, textos e ícones ficaram maiores e mais escuros.</dd>
 </div>
 </dl>
-<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
-<p>As mesmas questões se estendem a smartphones, tablets e Chromebook, em modo claro e modo escuro. Definir como layout, hierarquia e interação respondem a elas faz parte da própria solução.</p>
-</div>
 </div>
 </div>
 <!-- IMAGEM 07 -->
@@ -580,6 +580,19 @@
 </div>
 <figcaption>O bloco de Atividades da Home em 100%, 150% e 200%. A ampliação muda o layout, não só a tipografia.
         <a class="link-quiet" href="img/ionica-07-ampliacao.png" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+<div class="mt-10 sm:mt-14 text-col">
+<div class="prose text-[1rem] sm:text-[1.0625rem]">
+<p>O mesmo raciocínio vale para o dispositivo. Em tablets e Chromebook, a organização se mantém, mas o espaço adicional permite mostrar por inteiro o que o smartphone precisa quebrar ou abreviar.</p>
+</div>
+</div>
+<!-- IMAGEM 13 -->
+<figure class="mt-10 sm:mt-14">
+<div class="shot">
+<img alt="Mural da iônica V3 na visão do Professor em tablet e em Chromebook, com a mesma organização em larguras diferentes." src="img/ionica-13-tablet-chromebook.png"/>
+</div>
+<figcaption>O Mural do Professor em tablet e Chromebook. Título da Sala e nome do Professor, que no smartphone quebram ou são abreviados, aparecem completos.
+        <a class="link-quiet" href="img/ionica-13-tablet-chromebook.png" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
 </figure>
 </section>
 <!-- 09 · Projetar além do happy path -->
@@ -617,6 +630,14 @@
 </div>
 </div>
 </div>
+<!-- IMAGEM 12 -->
+<figure class="mt-10 sm:mt-14">
+<div class="shot">
+<img alt="Mural da iônica V3 na visão do Professor: botão de criar postagem, postagens fixadas, comentários com respostas restritas e a mesma tela em modo escuro." src="img/ionica-12-mural-professor.png"/>
+</div>
+<figcaption>O Mural na visão do Professor, com criação de postagens e respostas restritas. No modo escuro, o botão principal e as superfícies mudam de tom, e o rosa continua identificando a postagem em destaque.
+        <a class="link-quiet" href="img/ionica-12-mural-professor.png" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
 <!-- IMAGEM 09 -->
 <figure class="mt-10 sm:mt-14">
 <div class="shot">
@@ -701,7 +722,7 @@
 <ul>
 <li>Nova arquitetura de Atividades, organizada pelos momentos da jornada</li>
 <li>Comportamentos específicos para mobile durante a leitura e a resposta</li>
-<li>Sinalização de prazos e status aplicada em diferentes áreas do APP</li>
+<li>Adequação da sinalização de prazos e status às telas menores, a partir do Design System</li>
 <li>Mais possibilidades de interação entre Professor e Estudante</li>
 <li>Estados de interface e ampliação de texto considerados desde a concepção</li>
 <li>Exploração de recursos próprios do dispositivo</li>
