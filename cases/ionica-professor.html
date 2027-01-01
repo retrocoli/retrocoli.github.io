@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>iônica: Da complexidade à ação — Rê Trocoli</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --ground:      #F8F9FA;
+    --ground-soft: #F1F2F4;
+    --ink:         #1A1A1A;
+    --ink-muted:   #6A6F76;
+    --ink-faint:   #9AA0A7;
+    --rule:        #DFE2E6;
+    --accent:      #2E4A62;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground:      #131517;
+      --ground-soft: #191C1F;
+      --ink:         #ECEDEF;
+      --ink-muted:   #949AA2;
+      --ink-faint:   #6B7178;
+      --rule:        #2A2E33;
+      --accent:      #93B4CE;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --ground:      #131517;
+    --ground-soft: #191C1F;
+    --ink:         #ECEDEF;
+    --ink-muted:   #949AA2;
+    --ink-faint:   #6B7178;
+    --rule:        #2A2E33;
+    --accent:      #93B4CE;
+  }
+
+  body {
+    background: var(--ground);
+    color: var(--ink);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .mono {
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .label {
+    font-size: 0.6875rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  h1, h2, h3 { text-wrap: balance; }
+
+  .display { font-weight: 700; letter-spacing: -0.035em; line-height: 0.96; }
+
+  .rule-top { border-top: 1px solid var(--rule); }
+
+  /* Quiet inline links ---------------------------------------------------- */
+  .link-quiet {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 1px;
+    transition: color 200ms ease, border-color 200ms ease;
+  }
+  .link-quiet:hover { color: var(--accent); border-color: var(--accent); }
+  .link-quiet:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* Navegação ---------------------------------------------------------------- */
+  .nav-link { color: var(--ink-muted); text-decoration: none; transition: color 200ms ease; }
+  .nav-link:hover { color: var(--accent); }
+  .nav-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+  .nav-link .arrow { display: inline-block; transition: transform 220ms ease; }
+  .nav-link:hover .arrow { transform: translateX(-0.2rem); }
+  .nav-next:hover .arrow { transform: translateX(0.2rem); }
+
+  /* Imagens -------------------------------------------------------------------- */
+  figure { margin: 0; }
+  .shot {
+    border-radius: 10px;
+    background: var(--ground-soft);
+    border: 1px solid var(--rule);
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 2rem 1.5rem;
+    position: relative;
+  }
+  .shot img { width: 100%; height: auto; display: block; border-radius: 10px; }
+  /* Com imagem, o quadro acompanha a proporção original: sem corte nem sobra */
+  .shot:has(img) { padding: 0; aspect-ratio: auto; }
+  .shot-note { font-size: 0.8125rem; line-height: 1.5; color: var(--ink-faint); max-width: 36ch; }
+  figcaption { margin-top: 0.75rem; font-size: 0.8125rem; line-height: 1.55; color: var(--ink-muted); }
+
+  /* Destaque editorial ---------------------------------------------------------- */
+  .pull {
+    border-left: 2px solid var(--rule);
+    padding-left: 1.5rem;
+    margin-top: 2.5rem;
+    font-size: clamp(1.125rem, 2.2vw, 1.5rem);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+
+  /* Cadeia da jornada / passos -------------------------------------------------- */
+  .chain { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.625rem; }
+  .chain li { display: flex; align-items: center; gap: 0.625rem; }
+  .chain .step {
+    font-size: 0.8125rem;
+    line-height: 1;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .chain .sep { color: var(--ink-faint); }
+
+  /* Dimensão do desafio ----------------------------------------------------------- */
+  .dimensions { margin: 0; display: grid; gap: 0 2rem; }
+  .dimensions > div { border-top: 1px solid var(--rule); padding: 0.875rem 0 1.125rem; }
+  .dimensions dt { font-weight: 600; font-size: 0.9375rem; line-height: 1.4; color: var(--ink); }
+  .dimensions dd { margin: 0.25rem 0 0; font-size: 0.9375rem; line-height: 1.5; color: var(--ink-muted); }
+  @media (min-width: 640px) { .dimensions { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1024px) { .dimensions { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 1024px) { .text-col { padding-left: 5.5rem; } }
+  .note { margin-top: 1.25rem; font-size: 0.8125rem; line-height: 1.55; color: var(--ink-muted); }
+
+  /* Atuação e contribuições: duas colunas ------------------------------------------ */
+  .scope { display: grid; gap: 2rem; margin-top: 2rem; }
+  .scope ul { list-style: none; margin: 0; padding: 0; }
+  .scope li {
+    border-top: 1px solid var(--rule);
+    padding: 0.75rem 0;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--ink-muted);
+  }
+  @media (min-width: 768px) { .scope { grid-template-columns: 1fr 1fr; gap: 3rem; } }
+
+  /* Linhas de leitura: termo e explicação ------------------------------------------- */
+  .rows { margin: 2rem 0 0; border-bottom: 1px solid var(--rule); }
+  .rows > div {
+    display: grid;
+    gap: 0.25rem 1.5rem;
+    border-top: 1px solid var(--rule);
+    padding: 0.875rem 0;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+  .rows dt { font-weight: 600; color: var(--ink); }
+  .rows dd { margin: 0; color: var(--ink-muted); }
+  @media (min-width: 640px) { .rows > div { grid-template-columns: 11rem minmax(0, 1fr); } }
+
+  .prose { color: var(--ink-muted); line-height: 1.7; }
+  /* Títulos e textos das seções vão até a borda direita das imagens */
+  section[aria-labelledby] h2 { text-wrap: wrap; line-height: 1.05; }
+  figcaption .link-quiet { white-space: nowrap; }
+  .prose p + p { margin-top: 1.125rem; }
+  .prose ul { margin: 1.125rem 0 0; padding-left: 1.125rem; }
+  .prose li + li { margin-top: 0.4375rem; }
+
+  /* Diálogo conceitual: duas abordagens ------------------------------------------------- */
+  .talks { display: grid; gap: 1.5rem; margin-top: 2.5rem; }
+  .talk { border: 1px solid var(--rule); border-radius: 10px; padding: 1.25rem; }
+  .talk.is-key { background: var(--ground-soft); border-color: var(--ink-faint); }
+  .talk h3 { margin: 0; font-weight: 600; font-size: 1.0625rem; line-height: 1.35; }
+  .talk dl { margin: 1.25rem 0 0; }
+  .talk dt { font-size: 0.8125rem; line-height: 1.4; color: var(--ink-muted); }
+  .talk dd { margin: 0.25rem 0 0; font-size: 1.0625rem; line-height: 1.5; }
+  .talk dd + dt { margin-top: 1.125rem; }
+  @media (min-width: 768px) { .talks { grid-template-columns: 1fr 1fr; } .talk { padding: 1.75rem; } }
+
+  /* Listas em três grupos ------------------------------------------------------------------- */
+  .groups { display: grid; gap: 2rem 1.5rem; margin-top: 2rem; }
+  .groups h4 { margin: 0 0 0.875rem; font-weight: 600; font-size: 0.9375rem; line-height: 1.4; }
+  .groups ul { list-style: none; margin: 0; padding: 0; }
+  .groups li { border-top: 1px solid var(--rule); padding: 0.625rem 0; font-size: 0.9375rem; line-height: 1.5; color: var(--ink-muted); }
+  @media (min-width: 640px) { .groups { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+  .sub { margin: 3.5rem 0 0; font-weight: 600; font-size: clamp(1.25rem, 2.2vw, 1.5rem); line-height: 1.25; letter-spacing: -0.02em; }
+  .sub + .prose { margin-top: 1rem; }
+  .rows > .is-key { border-top: 2px solid var(--ink); }
+  .rows > .is-key dd { color: var(--ink); font-weight: 500; }
+  .rows dt .mono { font-weight: 400; font-size: 0.8125rem; color: var(--ink-muted); margin-right: 0.5rem; }
+
+  /* Duas entradas, um destino ------------------------------------------------------------------- */
+  .merge { display: block; width: 100%; height: 3.5rem; color: var(--ink-faint); margin-top: 1rem; }
+  .target { border: 2px solid var(--ink); border-radius: 10px; background: var(--ground-soft); padding: 1.5rem; text-align: center; }
+  .target strong { display: block; font-size: 1.125rem; font-weight: 600; }
+  .target .chain { justify-content: center; margin-top: 1rem; }
+  .target .step { background: var(--ground); }
+
+  /* Telas: grade de interfaces --------------------------------------------------------------------- */
+  .screens { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem 1rem; margin-top: 2rem; }
+  .screens figcaption strong, .duo figcaption strong { color: var(--ink); font-weight: 600; }
+  @media (min-width: 768px) {
+    .screens { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem 1.5rem; }
+    .screens.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  .beside { display: grid; gap: 2rem 1.5rem; margin-top: 2.5rem; align-items: start; }
+  .beside .rows { margin-top: 0; }
+  .beside .rows > div { grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 640px) { .beside { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+  @media (min-width: 1024px) { .beside { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); } .beside.two { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); } }
+  .beside.two .screens { margin-top: 0; grid-template-columns: 1fr 1fr; }
+  @media (max-width: 1023px) { .beside.two { grid-template-columns: minmax(0, 1fr); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    .nav-link .arrow { transform: none !important; }
+  }
+
+  /* Imagens lado a lado ------------------------------------------------------------- */
+  .duo { display: grid; gap: 2rem; margin-top: 2.5rem; }
+  @media (min-width: 640px) { .duo { grid-template-columns: 1fr 1fr; gap: 2rem 1.5rem; } }
+
+  /* Decisões de design ------------------------------------------------------------------- */
+  .decision { margin-top: 3.5rem; border-top: 1px solid var(--rule); padding-top: 1.75rem; }
+  .decision h3 { margin: 0.5rem 0 0; font-weight: 600; font-size: clamp(1.25rem, 2.2vw, 1.5rem); line-height: 1.25; letter-spacing: -0.02em; text-wrap: wrap; }
+  @media (min-width: 1024px) { .decision { margin-top: 4.5rem; } }
+
+  /* Ordem de leitura --------------------------------------------------------------------- */
+  .order { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 0 2rem; counter-reset: o; }
+  .order li {
+    counter-increment: o;
+    border-top: 1px solid var(--rule);
+    padding: 0.75rem 0;
+    display: flex;
+    gap: 0.875rem;
+    align-items: baseline;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+  .order li::before {
+    content: counter(o);
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-weight: 400;
+    font-size: 0.8125rem;
+    color: var(--ink-muted);
+  }
+  @media (min-width: 640px) { .order { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1024px) { .order { grid-template-columns: repeat(4, 1fr); } }
+  .chain { list-style: none; margin: 0; padding: 0; }
+  .order.plain li::before { content: none; }
+
+  /* Status do produto --------------------------------------------------------------------------- */
+  .st { display: inline-block; font-size: 0.8125rem; font-weight: 500; line-height: 1.2; padding: 0.3125rem 0.625rem; border-radius: 999px; border: 1px solid transparent; color: #1A1A1A; background: #FFFFFF; }
+  .st-pub { background: #A9E2AC; }
+  .st-and { background: #FAE878; }
+  .st-pen { background: #FCCBC8; }
+  .st-fin { border-color: #9AA0A7; }
+  .st-old { background: transparent; color: var(--ink); border: 1px dashed var(--ink-faint); }
+
+  /* Evidências: o que a interface dizia e o que acontecia ------------------------------------------ */
+  .versus { display: grid; gap: 0.75rem; margin-top: 2rem; align-items: stretch; }
+  .versus > div { border: 1px solid var(--rule); border-radius: 10px; padding: 1.25rem; }
+  .versus > .is-key { background: var(--ground-soft); border-color: var(--ink-faint); }
+  .versus .where { margin: 0 0 0.875rem; font-size: 0.8125rem; line-height: 1.4; color: var(--ink-muted); }
+  .versus .what { margin: 0.875rem 0 0; font-size: 0.9375rem; line-height: 1.55; color: var(--ink); }
+  .versus .where + .what { margin-top: 0; }
+  .versus > .op { border: 0; padding: 0; display: grid; place-items: center; color: var(--ink-muted); font-size: 1.25rem; line-height: 1; }
+  @media (min-width: 768px) { .versus { grid-template-columns: minmax(0, 1fr) 2rem minmax(0, 1fr); } .versus > div { padding: 1.5rem; } .versus > .op { padding: 0; } }
+
+  /* Dois níveis de informação ------------------------------------------------------------------------ */
+  .level { border: 1px solid var(--rule); border-radius: 10px; padding: 1.25rem; }
+  .level.is-key { border: 2px solid var(--ink); background: var(--ground-soft); }
+  .level h4 { margin: 0; font-weight: 600; font-size: 1.125rem; line-height: 1.3; }
+  .level h4 + p { margin: 0.25rem 0 0; font-size: 0.9375rem; line-height: 1.5; color: var(--ink-muted); }
+  .level .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 1.25rem 0 0; padding: 0; }
+  .level .tags .st { font-size: 0.9375rem; padding: 0.4375rem 0.875rem; }
+  .level .off { opacity: 0.45; }
+  .stem { width: 1px; height: 2.5rem; margin: 0 auto; background: var(--ink-faint); }
+  .crowd { display: grid; gap: 1.5rem; margin-top: 1.5rem; }
+  .crowd > div { border-top: 1px solid var(--rule); padding-top: 0.875rem; }
+  .crowd strong { display: block; font-weight: 600; font-size: 0.9375rem; line-height: 1.4; }
+  .crowd span { display: block; font-size: 0.8125rem; line-height: 1.5; color: var(--ink-muted); }
+  .dots { display: block; width: 100%; max-width: 11rem; height: auto; margin-top: 0.875rem; color: var(--ink); }
+  @media (min-width: 640px) { .crowd { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { .level { padding: 2rem; } }
+
+  /* Taxonomia: de, por onde passou, para -------------------------------------------------------------- */
+  .tax { width: 100%; border-collapse: collapse; margin-top: 2rem; text-align: left; }
+  .tax th, .tax td { border-top: 1px solid var(--rule); padding: 1.125rem 1.5rem 1.125rem 0; vertical-align: middle; font-size: 0.9375rem; line-height: 1.5; }
+  .tax thead th { border-top: 0; padding-top: 0; padding-bottom: 0.625rem; font-weight: 400; font-size: 0.8125rem; color: var(--ink-muted); }
+  .tax tbody th { font-weight: 400; color: var(--ink-muted); }
+  .tax tbody tr:last-child > * { border-bottom: 1px solid var(--rule); }
+  .tax td { color: var(--ink-muted); }
+  .tax .st { font-size: 1.0625rem; font-weight: 600; padding: 0.5rem 1rem; }
+  @media (max-width: 639px) {
+    .tax thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .tax, .tax tbody, .tax tr, .tax tbody th, .tax td { display: block; }
+    .tax tr { border-top: 1px solid var(--rule); padding: 1rem 0; }
+    .tax tbody tr:last-child { border-bottom: 1px solid var(--rule); }
+    .tax tbody th, .tax td, .tax tbody tr:last-child > * { border: 0; padding: 0.25rem 0; }
+    .tax tbody th::before, .tax td::before { content: attr(data-l); display: inline-block; width: 7rem; font-size: 0.8125rem; color: var(--ink-muted); }
+  }
+
+  /* Da regra à interface ------------------------------------------------------------------------------- */
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .node { border: 1px solid var(--rule); border-radius: 10px; padding: 1rem 0.75rem; text-align: center; font-weight: 600; font-size: 0.9375rem; line-height: 1.35; }
+  .fan { display: grid; gap: 0.5rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fan .node:last-child { grid-column: 1 / -1; }
+  .merge { margin: 0; }
+  .only-wide { display: none; }
+  @media (min-width: 640px) {
+    .fan { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.75rem; }
+    .fan .node:last-child { grid-column: auto; }
+    .only-wide { display: block; } .only-narrow { display: none; }
+  }
+
+  /* Decisão: problema, decisão e fundamento --------------------------------------------------------------- */
+  .why { display: grid; gap: 1.25rem 2rem; margin: 1.5rem 0 0; }
+  .why dt { font-size: 0.8125rem; line-height: 1.4; color: var(--ink-muted); }
+  .why dd { margin: 0.375rem 0 0; font-size: 0.9375rem; line-height: 1.6; color: var(--ink-muted); }
+  .why .is-key dd { color: var(--ink); font-weight: 500; }
+  @media (min-width: 768px) { .why { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+  @media (min-width: 640px) and (max-width: 1023px) { .beside.two figure { max-width: 22rem; } }
+
+  /* Estrutura de card, em esquema --------------------------------------------------------------------------- */
+  .wire { border: 1px dashed var(--ink-faint); border-radius: 10px; padding: 1.25rem; display: grid; gap: 0.625rem; align-content: center; height: 100%; box-sizing: border-box; }
+  .wire span { font-size: 0.9375rem; line-height: 1.4; padding: 0.5rem 0.75rem; border-radius: 6px; background: var(--ground-soft); color: var(--ink-muted); }
+  .wire .row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; background: none; padding: 0; }
+  .wire .row span { font-size: 0.8125rem; text-align: center; padding: 0.5rem 0.25rem; }
+  .duo.even figure { display: grid; grid-template-rows: 1fr auto; }
+
+  /* Evolução da primeira dobra -------------------------------------------------------------------------------- */
+  .steps { display: grid; gap: 2rem 1.5rem; margin-top: 2.5rem; }
+  .steps figure { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 1.25rem; align-items: center; }
+  .steps svg { display: block; width: 100%; height: auto; }
+  .steps figcaption { margin: 0; }
+  .steps figcaption strong { display: block; color: var(--ink); font-weight: 600; font-size: 0.9375rem; margin-bottom: 0.25rem; }
+  @media (min-width: 640px) { .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } .steps figure { grid-template-columns: minmax(0, 1fr); gap: 1rem; align-content: start; } }
+  .w-o { fill: none; stroke: var(--ink-faint); } .w-s { fill: var(--rule); } .w-k { fill: var(--accent); } .w-l { stroke: var(--ink-muted); stroke-dasharray: 4 4; }
+
+  /* Regra, dado, estado e ação ------------------------------------------------------------------------------------ */
+  .trace { display: grid; gap: 1rem; margin-top: 2rem; }
+  .trace dl { margin: 0; border: 1px solid var(--rule); border-radius: 10px; padding: 1.25rem; display: grid; gap: 1rem; }
+  .trace dt { font-size: 0.8125rem; line-height: 1.4; color: var(--ink-muted); }
+  .trace dd { margin: 0.25rem 0 0; font-size: 0.9375rem; line-height: 1.5; color: var(--ink); }
+  @media (min-width: 768px) {
+    .trace dl { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; padding: 1.5rem; }
+    .trace dl > div + div { border-left: 1px solid var(--rule); padding-left: 1.5rem; }
+  }
+</style>
+<meta content="Redesenhando a experiência de correção de atividades do professor a partir das regras de negócio, da arquitetura da informação e da priorização de tarefas." name="description"/>
+<meta content="website" property="og:type"/>
+<meta content="iônica: Da complexidade à ação — Rê Trocoli" property="og:title"/>
+<meta content="Redesenhando a experiência de correção de atividades do professor a partir das regras de negócio, da arquitetura da informação e da priorização de tarefas." property="og:description"/>
+<meta content="pt_BR" property="og:locale"/>
+<meta content="https://retrocoli.github.io/cases/ionica-professor.html" property="og:url"/>
+<meta content="https://retrocoli.github.io/thumbs/ionica-professor.jpg" property="og:image"/>
+<meta content="Telas da jornada de correção do professor no aplicativo da iônica" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="https://retrocoli.github.io/cases/ionica-professor.html" rel="canonical"/>
+<meta content="#F8F9FA" name="theme-color"/>
+<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231A1A1A'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Inter,Arial,sans-serif' font-weight='600' font-size='30' fill='%23F8F9FA'%3ERT%3C/text%3E%3C/svg%3E" rel="icon"/>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="mx-auto w-full max-w-[76rem] px-5 sm:px-8 lg:px-12">
+<!-- Topo ------------------------------------------------------------------------ -->
+<header class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 py-6 sm:py-8">
+<a class="nav-link mono text-[0.8125rem] font-medium" href="../index.html">
+<span aria-hidden="true" class="arrow">←</span> Todos os cases
+    </a>
+<a class="nav-link mono text-[0.8125rem] font-medium" href="../index.html" style="color: var(--ink);">Rê Trocoli</a>
+</header>
+<!-- Hero -->
+<section class="rule-top pt-10 pb-12 sm:pt-14 sm:pb-16 lg:pt-20 lg:pb-20">
+<p class="label mb-8 sm:mb-10">Product Design · Information Architecture · EdTech</p>
+<h1 class="display text-[clamp(2.25rem,6vw,4.25rem)] max-w-[24ch]">iônica&nbsp;— Da complexidade à ação</h1>
+<p class="mt-8 sm:mt-10 max-w-[58ch] text-[clamp(1.0625rem,1.5vw,1.375rem)] leading-[1.6]" style="color: var(--ink-muted);">Redesenhando a experiência de correção de atividades do professor a partir das regras de negócio, da arquitetura da informação e da priorização de tarefas.</p>
+<dl class="dimensions mt-10">
+<div><dt>Empresa</dt><dd>FTD Educação</dd></div>
+<div><dt>Papel</dt><dd>Product Designer Sênior</dd></div>
+<div><dt>Período</dt><dd>Outubro — Novembro de 2026</dd></div>
+<div><dt>Plataforma</dt><dd>Aplicativo iônica V3</dd></div>
+<div><dt>Dispositivos</dt><dd>Smartphone, tablet e Chromebook</dd></div>
+<div><dt>Status</dt><dd>Ready for Dev</dd></div>
+</dl>
+</section>
+<figure>
+<div class="shot">
+<picture style="display: block; width: 100%;"><source height="1168" media="(max-width: 639px)" srcset="img/professor-hero-mobile.webp" width="1240"/><img alt="Três telas do aplicativo da iônica para o professor: a lista de atividades, com a correção pendente no topo; o detalhe de uma atividade, na aba Para corrigir; e a correção de um estudante selecionado." height="1662" src="img/professor-hero.webp" width="2240"/></picture>
+</div>
+<figcaption>Lista de atividades, detalhe da atividade e correção. <a class="link-quiet" href="img/professor-hero.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+<p class="note">As imagens são telas do projeto de design, ainda não implementado. Turmas, notas e textos exibidos são exemplos de layout, e os nomes de estudantes são fictícios.</p>
+<div class="pt-16 sm:pt-20 lg:pt-24"></div>
+<!-- 01 -->
+<section aria-labelledby="contexto" class="rule-top pt-14 sm:pt-20 lg:pt-28">
+<div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
+<span class="mono label lg:pt-2">01</span>
+<div>
+<p class="label mb-6">Contexto estratégico</p>
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="contexto">Ampliando o protagonismo do professor</h2>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>Historicamente, a experiência mobile da iônica esteve mais direcionada às necessidades dos estudantes. Com a evolução do produto para a V3, ampliar a participação e o engajamento dos professores no aplicativo passou a fazer parte da estratégia de produto.</p>
+<p>A jornada de correção de atividades é um passo nessa direção. Com ela, o professor acompanha entregas, identifica pendências e corrige diretamente pelo aplicativo.</p>
+</div>
+<div class="talks">
+<div class="talk"><h3>Estudante</h3><p class="prose" style="margin: 0.5rem 0 0;">Experiência já consolidada no aplicativo.</p></div>
+<div class="talk is-key"><h3>Professor</h3><p class="prose" style="margin: 0.5rem 0 0;">Ampliação da autonomia e das possibilidades de atuação.</p>
+<ul class="chain" style="margin-top: 1.25rem;"><li><span class="step">Acompanhar entregas</span></li><li><span class="step">Identificar pendências</span></li><li><span class="step">Corrigir</span></li></ul></div>
+</div>
+<div class="prose mt-10 text-[1rem] sm:text-[1.0625rem]">
+<p>Mais do que disponibilizar uma funcionalidade existente na Web, o desafio era construir uma experiência mobile que fizesse sentido no cotidiano do professor, considerando suas necessidades, prioridades e contextos de uso.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 02 -->
+<section aria-labelledby="desafio" class="pt-16 sm:pt-24 lg:pt-32">
+<div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
+<span class="mono label lg:pt-2">02</span>
+<div>
+<p class="label mb-6">O desafio</p>
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="desafio">Adaptar a Web ou repensar a experiência?</h2>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>A demanda inicial consistia em trazer para o aplicativo a jornada de acompanhamento e correção existente na Web V3, com um escopo definido:</p>
+</div>
+<ul class="order plain">
+<li>Consultar atividades publicadas</li>
+<li>Acompanhar entregas</li>
+<li>Corrigir atividades</li>
+<li>Atribuir e revisar notas</li>
+<li>Solicitar que estudantes refizessem atividades</li>
+<li>Acompanhar correções realizadas</li>
+</ul>
+<p class="note">Criar, editar, duplicar e excluir atividades não faziam parte desse escopo.</p>
+<div class="prose mt-10 text-[1rem] sm:text-[1.0625rem]">
+<p>Durante a investigação, identifiquei inconsistências que indicavam um risco: uma adaptação direta poderia levar para o aplicativo problemas que já existiam na Web.</p>
+</div>
+<p class="pull">A Web era uma referência, não necessariamente a solução.</p>
+<div class="prose mt-10 text-[1rem] sm:text-[1.0625rem]">
+<p>A partir desse diagnóstico, as regras de negócio passaram a orientar a definição da experiência mobile.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 03 -->
+<section aria-labelledby="atuacao" class="pt-16 sm:pt-24 lg:pt-32">
+<div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
+<span class="mono label lg:pt-2">03</span>
+<div>
+<p class="label mb-6">Minha atuação</p>
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="atuacao">Da investigação à entrega para desenvolvimento</h2>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>Fui responsável pela condução end-to-end do design da jornada mobile. A experiência Web de referência foi desenvolvida por outra equipe.</p>
+</div>
+<dl class="rows">
+<div><dt>Investigar</dt><dd>Análise da experiência existente, consolidação do fluxo AS IS, leitura das regras de negócio e dos estados da atividade e identificação de inconsistências.</dd></div>
+<div><dt>Reorganizar</dt><dd>Arquitetura da informação, nova taxonomia e suas nomenclaturas, exploração e definição dos fluxos.</dd></div>
+<div><dt>Materializar</dt><dd>Design de interação e interfaces, adaptação multidispositivo e acessibilidade.</dd></div>
+<div><dt>Entregar</dt><dd>Documentação funcional e mapeamento de dados e ações para desenvolvimento.</dd></div>
+</dl>
+<h3 class="sub">Com quem trabalhei</h3>
+<div class="prose mt-5 text-[1rem] sm:text-[1.0625rem]">
+<p>Colaborei com a Product Owner, os desenvolvedores, o UX Writer e profissionais de outras squads. A Product Owner e os desenvolvedores acompanharam os alinhamentos de regra e de viabilidade. O UX Writer validou a taxonomia que propus e, depois, revisou os demais textos e mensagens da interface.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 04 -->
+<section aria-labelledby="discovery" class="pt-16 sm:pt-24 lg:pt-32">
+<div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
+<span class="mono label lg:pt-2">04</span>
+<div>
+<p class="label mb-6">Discovery</p>
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="discovery">Quando a investigação redefine o problema</h2>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>O discovery foi documental e exploratório. Parti do que já existia, nos arquivos de design e no produto em uso, para entender como a correção funcionava e onde deixava de fazer sentido.</p>
+</div>
+<ul class="order plain">
+<li>Análise dos fluxos existentes no Figma</li>
+<li>Mapeamento histórico da experiência mobile</li>
+<li>Navegação na plataforma Web</li>
+<li>Consolidação do fluxo AS IS</li>
+<li>Investigação das regras de negócio</li>
+<li>Levantamento de estados e exceções</li>
+<li>Divergências entre interfaces e comportamentos</li>
+<li>Alinhamentos com produto e desenvolvimento</li>
+</ul>
+<p class="note">Esta etapa não incluiu entrevistas, testes de usabilidade ou pesquisa direta com professores. As evidências a seguir vêm da análise do produto.</p>
+<div class="decision">
+<span class="label mono">Evidência 01</span>
+<h3>Uma mesma atividade, dois status diferentes</h3>
+<div class="versus">
+<div><p class="where">Na listagem</p><span class="st st-old">Recebendo respostas</span></div>
+<div aria-hidden="true" class="op">≠</div>
+<div class="is-key"><p class="where">No detalhe da mesma atividade</p><span class="st st-old">Corrigida</span></div>
+</div>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>A mesma atividade mudava de estado conforme a tela. A interface não tinha uma representação única do momento em que ela se encontrava.</p>
+</div>
+</div>
+<div class="decision">
+<span class="label mono">Evidência 02</span>
+<h3>Uma atividade expirada ainda exigia ação</h3>
+<div class="versus">
+<div><p class="where">O que o nome comunicava</p><span class="st st-old">Expirada</span><p class="what">O prazo acabou.</p></div>
+<div aria-hidden="true" class="op">≠</div>
+<div class="is-key"><p class="where">O que o professor ainda precisava fazer</p><p class="what">Atribuir nota ou solicitar que estudantes refizessem a atividade.</p></div>
+</div>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>A nomenclatura comunicava o encerramento do prazo, mas não explicitava a responsabilidade do professor.</p>
+</div>
+</div>
+<div class="decision">
+<span class="label mono">Evidência 03</span>
+<h3>O módulo de correções não priorizava as pendências reais</h3>
+<div class="versus">
+<div><p class="where">Aparecia no módulo</p><p class="what">Atividades sem correções pendentes.</p></div>
+<div aria-hidden="true" class="op">×</div>
+<div class="is-key"><p class="where">Não aparecia no módulo</p><p class="what">Atividades com prazo encerrado e ações pendentes.</p></div>
+</div>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>O critério de apresentação não refletia a necessidade de ação. O espaço criado para orientar o professor podia escondê-la.</p>
+</div>
+</div>
+<p class="note">Representações esquemáticas dos comportamentos observados na experiência Web.</p>
+</div>
+</div>
+</section>
+<!-- 05 -->
+<section aria-labelledby="taxonomia" class="pt-16 sm:pt-24 lg:pt-32">
+<div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
+<span class="mono label lg:pt-2">05</span>
+<div>
+<p class="label mb-6">Arquitetura da informação e taxonomia</p>
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="taxonomia">O problema não estava apenas nas palavras</h2>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>As três evidências apontavam para a mesma origem. As nomenclaturas misturavam dois níveis distintos de informação: o ciclo de vida da atividade e a situação de cada estudante dentro dela.</p>
+</div>
+<div class="mt-10">
+<div class="level is-key"><h4>Nível da atividade</h4><p>O ciclo de vida da atividade como um todo. Cada atividade tem um único status.</p>
+<ul class="tags"><li><span class="st st-pub">Publicada</span></li><li><span class="st st-and">Em andamento</span></li><li><span class="st st-pen">Correção pendente</span></li><li><span class="st st-fin">Finalizada</span></li></ul></div>
+<div aria-hidden="true" class="stem"></div>
+<div class="level"><h4>Nível das entregas dos estudantes</h4><p>A situação individual de entregas e correções. Estudantes da mesma atividade podem estar em situações diferentes.</p>
+<div class="crowd">
+<div><strong>Para corrigir</strong><span>Entregaram e esperam a nota</span><svg aria-hidden="true" class="dots" viewBox="0 0 169 33"><circle cx="8" cy="8" r="6" fill="currentColor"/><circle cx="25" cy="8" r="6" fill="currentColor"/><circle cx="42" cy="8" r="6" fill="currentColor"/><circle cx="59" cy="8" r="6" fill="currentColor"/><circle cx="76" cy="8" r="6" fill="currentColor"/><circle cx="93" cy="8" r="6" fill="currentColor"/><circle cx="110" cy="8" r="6" fill="currentColor"/><circle cx="127" cy="8" r="6" fill="currentColor"/><circle cx="144" cy="8" r="6" fill="currentColor"/><circle cx="161" cy="8" r="6" fill="currentColor"/><circle cx="8" cy="25" r="6" fill="currentColor"/><circle cx="25" cy="25" r="6" fill="currentColor"/><circle cx="42" cy="25" r="6" fill="currentColor"/><circle cx="59" cy="25" r="6" fill="currentColor"/><circle cx="76" cy="25" r="6" fill="currentColor"/><circle cx="93" cy="25" r="6" fill="currentColor"/><circle cx="110" cy="25" r="6" fill="currentColor"/><circle cx="127" cy="25" r="6" fill="currentColor"/><circle cx="144" cy="25" r="6" fill="currentColor"/><circle cx="161" cy="25" r="6" fill="currentColor"/></svg></div>
+<div><strong>Aguardando respostas</strong><span>Ainda sem entrega</span><svg aria-hidden="true" class="dots" viewBox="0 0 169 33"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="25" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="42" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="59" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="76" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="93" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="110" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="127" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="144" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="161" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="25" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="25" cy="25" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="42" cy="25" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="59" cy="25" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="76" cy="25" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></div>
+<div><strong>Corrigidas</strong><span>Já têm a nota enviada</span><svg aria-hidden="true" class="dots" viewBox="0 0 169 33"><circle cx="8" cy="8" r="6" fill="currentColor" opacity="0.35"/><circle cx="25" cy="8" r="6" fill="currentColor" opacity="0.35"/></svg></div>
+</div></div>
+</div>
+<p class="note">Cada ponto representa um estudante de uma mesma atividade. Quantidades ilustrativas, iguais às das telas do projeto.</p>
+<div class="prose mt-10 text-[1rem] sm:text-[1.0625rem]">
+<p>Quando os dois níveis compartilham palavras, o professor precisa descobrir de quem a interface está falando. “Corrigida” podia se referir à atividade inteira ou à entrega de um estudante. “Recebendo respostas” e “Aguardando respostas” soavam como a mesma coisa em lugares diferentes.</p>
+</div>
+<h3 class="sub">Redefinindo a taxonomia</h3>
+<div class="prose mt-5 text-[1rem] sm:text-[1.0625rem]">
+<p>Separei os dois níveis e revisei os nomes dos status para que nenhum se confundisse com a situação dos estudantes.</p>
+</div>
+<table class="tax">
+<thead><tr><th scope="col">Anterior</th><th scope="col">Alternativas exploradas</th><th scope="col">Definição final</th></tr></thead>
+<tbody>
+<tr><th data-l="Anterior" scope="row">Publicada</th><td data-l="Alternativas">Disponível, Não iniciada</td><td data-l="Final"><span class="st st-pub">Publicada</span></td></tr>
+<tr><th data-l="Anterior" scope="row">Recebendo respostas</th><td data-l="Alternativas">Iniciada</td><td data-l="Final"><span class="st st-and">Em andamento</span></td></tr>
+<tr><th data-l="Anterior" scope="row">Expirada</th><td data-l="Alternativas">Aguardando correção, Prazo encerrado</td><td data-l="Final"><span class="st st-pen">Correção pendente</span></td></tr>
+<tr><th data-l="Anterior" scope="row">Corrigida</th><td data-l="Alternativas">Concluída</td><td data-l="Final"><span class="st st-fin">Finalizada</span></td></tr>
+</tbody>
+</table>
+<div class="beside two">
+<dl class="rows">
+<div><dt>Publicada</dt><dd>Mantida depois da exploração de alternativas.</dd></div>
+<div><dt>Em andamento</dt><dd>Representa o andamento da atividade e evita a aproximação semântica entre “Recebendo respostas” e “Aguardando respostas”.</dd></div>
+<div><dt>Correção pendente</dt><dd>Explicita que o prazo foi encerrado, mas ainda existem ações sob responsabilidade do professor.</dd></div>
+<div><dt>Finalizada</dt><dd>Diferencia o encerramento do ciclo da atividade da situação individual das entregas corrigidas.</dd></div>
+<div><dt>Sem prazo</dt><dd>Atividades sem data de entrega também entraram nas regras, para não serem tratadas como prazo encerrado.</dd></div>
+</dl>
+<figure>
+<div class="shot">
+<img alt="Painel Status de atividades no aplicativo, com a explicação de Publicada, Em andamento, Finalizada e Correção pendente." height="1752" loading="lazy" src="img/professor-legenda.webp" width="878"/>
+</div>
+<figcaption>A legenda dos status, acessível a partir do título da lista. <a class="link-quiet" href="img/professor-legenda.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+</div>
+<p class="pull">O problema não estava apenas nas palavras, mas no modelo de informação que elas representavam.</p>
+<h3 class="sub">Autoria da decisão</h3>
+<div class="prose mt-5 text-[1rem] sm:text-[1.0625rem]">
+<p>A partir da análise das regras de negócio e das ações disponíveis ao professor, propus uma nova estrutura de classificação, redefinindo os status e suas nomenclaturas. O UX Writer validou a proposta sem alterações.</p>
+</div>
+<h3 class="sub">Desdobramentos sistêmicos</h3>
+<div class="prose mt-5 text-[1rem] sm:text-[1.0625rem]">
+<p>A decisão estabeleceu uma nova lógica para organizar as atividades, priorizar as pendências, filtrar e compreender as ações disponíveis.</p>
+</div>
+<div class="mt-10">
+<div class="pair"><div class="node">Regras de negócio</div><div class="node">Dados e estados</div></div>
+<svg aria-hidden="true" class="merge" fill="none" preserveAspectRatio="none" viewBox="0 0 100 56"><path d="M25 0 V28 H50 V56 M75 0 V28 H50" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
+<div class="target"><strong>Nova taxonomia</strong><span style="color: var(--ink-muted);">Arquitetura da informação</span></div>
+<svg aria-hidden="true" class="merge only-wide" fill="none" preserveAspectRatio="none" viewBox="0 0 100 56"><path d="M50 0 V56 M10 56 V28 H90 V56 M30 28 V56 M70 28 V56" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/></svg><div aria-hidden="true" class="stem only-narrow"></div>
+<div class="fan"><div class="node">Home</div><div class="node">Listagem</div><div class="node">Cards</div><div class="node">Filtros</div><div class="node">Correção</div></div>
+</div>
+</div>
+</div>
+</section>
+<!-- 06 -->
+<section aria-labelledby="decisoes" class="pt-16 sm:pt-24 lg:pt-32">
+<div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
+<span class="mono label lg:pt-2">06</span>
+<div>
+<p class="label mb-6">Decisões de design</p>
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="decisoes">Uma experiência orientada à ação</h2>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>Com a estrutura definida, cada decisão de interface respondeu à mesma pergunta: o que exige a atenção do professor agora?</p>
+</div>
+<div class="decision">
+<span class="label mono">Decisão 01</span>
+<h3>Uma lista única, orientada por prioridades</h3>
+<dl class="why">
+<div><dt>Problema identificado</dt><dd>Na Web, Início e Publicadas eram entradas distintas, com sobreposição de informações.</dd></div>
+<div class="is-key"><dt>Decisão tomada</dt><dd>Uma lista única de atividades, organizada pela necessidade de ação do professor.</dd></div>
+<div><dt>Fundamentação</dt><dd>A própria ordem comunica a prioridade. Os recortes específicos ficam nos filtros.</dd></div>
+</dl>
+<div class="mt-10">
+<div class="pair"><div class="node">Início</div><div class="node">Publicadas</div></div>
+<svg aria-hidden="true" class="merge" fill="none" preserveAspectRatio="none" viewBox="0 0 100 56"><path d="M25 0 V28 H50 V56 M75 0 V28 H50" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
+<div class="target"><strong>Atividades</strong></div>
+</div>
+<div class="beside">
+<figure>
+<div class="shot">
+<img alt="Lista de atividades do professor, com busca e filtro no topo. A primeira atividade está com correção pendente, a segunda em andamento e a terceira publicada." height="2246" loading="lazy" src="img/professor-listagem.webp" width="878"/>
+</div>
+<figcaption>A correção pendente abre a lista. <a class="link-quiet" href="img/professor-listagem.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+<div><p class="label mb-5">Ordem de prioridade</p>
+<ol class="order" style="grid-template-columns: minmax(0, 1fr); margin-top: 0;"><li><span class="st st-pen">Correção pendente</span></li><li><span class="st st-and">Em andamento</span></li><li><span class="st st-pub">Publicada</span></li><li><span class="st st-fin">Finalizada</span></li></ol>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>Evitei chips permanentes, separadores de grupos e contagens redundantes na listagem. O espaço fica para as informações de cada atividade.</p>
+</div></div>
+</div>
+</div>
+<div class="decision">
+<span class="label mono">Decisão 02</span>
+<h3>Hierarquia orientada à tarefa</h3>
+<dl class="why">
+<div><dt>Problema identificado</dt><dd>O card priorizava atributos gerais, como data e quantidade de questões, e não dizia o que faltava fazer.</dd></div>
+<div class="is-key"><dt>Decisão tomada</dt><dd>Rever a ordem do card: título, turma, status e, por último, o que está pendente em entregas e correções.</dd></div>
+<div><dt>Fundamentação</dt><dd>O professor primeiro reconhece a atividade, depois entende o momento dela e a ação necessária.</dd></div>
+</dl>
+<div class="duo even">
+<figure><div class="wire"><span>Status</span><span>Título da atividade</span><span class="row"><span>Data</span><span>Nº de questões</span><span>Turma</span></span></div>
+<figcaption><strong>Estrutura anterior.</strong> Representação esquemática da ordem das informações no card da Web.</figcaption></figure>
+<figure>
+<div class="shot">
+<img alt="Card de atividade com título, turma, status Correção pendente e o rodapé 20 para corrigir, 2 não entregaram." height="512" loading="lazy" src="img/professor-card.webp" width="750"/>
+</div>
+<figcaption><strong>Estrutura proposta.</strong> O rodapé diz, em texto, o que falta. <a class="link-quiet" href="img/professor-card.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+</div>
+</div>
+<div class="decision">
+<span class="label mono">Decisão 03</span>
+<h3>Diferenciar espera de pendência</h3>
+<dl class="why">
+<div><dt>Problema identificado</dt><dd>Estudantes ainda dentro do prazo e estudantes que o perderam apareciam da mesma forma.</dd></div>
+<div class="is-key"><dt>Decisão tomada</dt><dd>Separar as duas situações na regra, nos dados e na organização das entregas.</dd></div>
+<div><dt>Fundamentação</dt><dd>Dentro do prazo, o professor espera. Depois dele, pode atribuir nota ou pedir que a atividade seja refeita.</dd></div>
+</dl>
+<div class="duo">
+<figure>
+<div class="shot">
+<img alt="Card de atividade em andamento: 2 para corrigir e 19 ainda não entregaram." height="512" loading="lazy" src="img/professor-espera.webp" width="750"/>
+</div>
+<figcaption><strong>Ainda não entregaram.</strong> Uma espera dentro do prazo. <a class="link-quiet" href="img/professor-espera.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+<figure>
+<div class="shot">
+<img alt="Card de atividade com correção pendente: 20 para corrigir e 2 não entregaram." height="512" loading="lazy" src="img/professor-pendencia.webp" width="750"/>
+</div>
+<figcaption><strong>Não entregaram.</strong> Uma condição que pode exigir ação do professor. <a class="link-quiet" href="img/professor-pendencia.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+</div>
+<p class="note">Os cards acima são da versão anterior à revisão final de textos. Nas telas entregues, o rótulo ficou mais curto e o status ao lado situa o prazo.</p>
+</div>
+<div class="decision">
+<span class="label mono">Decisão 04</span>
+<h3>Filtros que apoiam a tomada de decisão</h3>
+<dl class="why">
+<div><dt>Problema identificado</dt><dd>Sem chips na listagem, o professor ainda precisava de um caminho para recortes específicos.</dd></div>
+<div class="is-key"><dt>Decisão tomada</dt><dd>Organizar a busca avançada por status, prazo e salas, com os nomes da nova taxonomia.</dd></div>
+<div><dt>Fundamentação</dt><dd>O filtro usa o mesmo vocabulário da lista. O que o professor aprende em um lugar vale no outro.</dd></div>
+</dl>
+<div class="beside">
+<figure>
+<div class="shot">
+<img alt="Busca avançada com filtros de status, prazo e salas, e as ações Limpar e Aplicar." height="1752" loading="lazy" src="img/professor-filtros.webp" width="878"/>
+</div>
+<figcaption>Busca avançada. <a class="link-quiet" href="img/professor-filtros.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+<dl class="rows">
+<div><dt>Status</dt><dd>Publicada, Em andamento, Correção pendente e Finalizada.</dd></div>
+<div><dt>Prazo</dt><dd>Expira esta semana, Prazo encerrado e Sem data de entrega.</dd></div>
+<div><dt>Salas</dt><dd>As turmas do professor, com opção de mostrar mais.</dd></div>
+<div><dt>Contagens</dt><dd>A proposta de mostrar a quantidade por status foi considerada em conjunto com as necessidades técnicas.</dd></div>
+</dl>
+</div>
+</div>
+<div class="decision">
+<span class="label mono">Decisão 05</span>
+<h3>Priorizar a ação na primeira dobra</h3>
+<dl class="why">
+<div><dt>Problema identificado</dt><dd>Um painel de contagens ocupava o topo da atividade, antes da lista de estudantes.</dd></div>
+<div class="is-key"><dt>Decisão tomada</dt><dd>Remover o painel e levar as contagens para as abas.</dd></div>
+<div><dt>Fundamentação</dt><dd>As abas já organizavam as mesmas informações. Sem a repetição, estudantes e ações de correção sobem na tela.</dd></div>
+</dl>
+<div class="steps">
+<figure><svg aria-hidden="true" viewBox="0 0 200 340"><rect class="w-o" x="1" y="1" width="198" height="338" rx="14"/><rect class="w-s" x="14" y="18" width="172" height="44" rx="6"/><rect class="w-k" x="14" y="72" width="172" height="28" rx="6"/><rect class="w-k" x="14" y="106" width="172" height="28" rx="6"/><rect class="w-k" x="14" y="140" width="172" height="28" rx="6"/><rect class="w-s" x="14" y="178" width="52" height="12" rx="4"/><rect class="w-s" x="74" y="178" width="52" height="12" rx="4"/><rect class="w-s" x="134" y="178" width="52" height="12" rx="4"/><rect class="w-o" x="14" y="204" width="172" height="30" rx="6"/><circle class="w-s" cx="30" cy="219" r="8"/><rect class="w-s" x="46" y="215" width="70" height="8" rx="4"/><rect class="w-s" x="154" y="213" width="22" height="12" rx="6"/><rect class="w-o" x="14" y="242" width="172" height="30" rx="6"/><circle class="w-s" cx="30" cy="257" r="8"/><rect class="w-s" x="46" y="253" width="70" height="8" rx="4"/><rect class="w-s" x="154" y="251" width="22" height="12" rx="6"/><rect class="w-o" x="14" y="280" width="172" height="30" rx="6"/><circle class="w-s" cx="30" cy="295" r="8"/><rect class="w-s" x="46" y="291" width="70" height="8" rx="4"/><rect class="w-s" x="154" y="289" width="22" height="12" rx="6"/></svg><figcaption><strong>1. Três blocos</strong>O painel empurra a lista para baixo.</figcaption></figure>
+<figure><svg aria-hidden="true" viewBox="0 0 200 340"><rect class="w-o" x="1" y="1" width="198" height="338" rx="14"/><rect class="w-s" x="14" y="18" width="172" height="44" rx="6"/><rect class="w-k" x="14" y="72" width="172" height="40" rx="6"/><rect x="26" y="85" width="40" height="14" rx="4" fill="var(--ground)" opacity="0.55"/><rect x="80" y="85" width="40" height="14" rx="4" fill="var(--ground)" opacity="0.55"/><rect x="134" y="85" width="40" height="14" rx="4" fill="var(--ground)" opacity="0.55"/><rect class="w-s" x="14" y="122" width="52" height="12" rx="4"/><rect class="w-s" x="74" y="122" width="52" height="12" rx="4"/><rect class="w-s" x="134" y="122" width="52" height="12" rx="4"/><rect class="w-o" x="14" y="148" width="172" height="30" rx="6"/><circle class="w-s" cx="30" cy="163" r="8"/><rect class="w-s" x="46" y="159" width="70" height="8" rx="4"/><rect class="w-s" x="154" y="157" width="22" height="12" rx="6"/><rect class="w-o" x="14" y="186" width="172" height="30" rx="6"/><circle class="w-s" cx="30" cy="201" r="8"/><rect class="w-s" x="46" y="197" width="70" height="8" rx="4"/><rect class="w-s" x="154" y="195" width="22" height="12" rx="6"/><rect class="w-o" x="14" y="224" width="172" height="30" rx="6"/><circle class="w-s" cx="30" cy="239" r="8"/><rect class="w-s" x="46" y="235" width="70" height="8" rx="4"/><rect class="w-s" x="154" y="233" width="22" height="12" rx="6"/><rect class="w-o" x="14" y="262" width="172" height="30" rx="6"/><circle class="w-s" cx="30" cy="277" r="8"/><rect class="w-s" x="46" y="273" width="70" height="8" rx="4"/><rect class="w-s" x="154" y="271" width="22" height="12" rx="6"/></svg><figcaption><strong>2. Painel consolidado</strong>Ocupa menos espaço, mas ainda repete as abas.</figcaption></figure>
+<figure><svg aria-hidden="true" viewBox="0 0 200 340"><rect class="w-o" x="1" y="1" width="198" height="338" rx="14"/><rect class="w-s" x="14" y="18" width="172" height="44" rx="6"/><rect class="w-s" x="14" y="72" width="52" height="12" rx="4"/><rect class="w-k" x="48" y="72" width="18" height="12" rx="4"/><rect class="w-s" x="74" y="72" width="52" height="12" rx="4"/><rect class="w-k" x="108" y="72" width="18" height="12" rx="4"/><rect class="w-s" x="134" y="72" width="52" height="12" rx="4"/><rect class="w-k" x="168" y="72" width="18" height="12" rx="4"/><rect class="w-o" x="14" y="98" width="172" height="30" rx="6"/><circle class="w-s" cx="30" cy="113" r="8"/><rect class="w-s" x="46" y="109" width="70" height="8" rx="4"/><rect class="w-s" x="154" y="107" width="22" height="12" rx="6"/><rect class="w-o" x="14" y="136" width="172" height="30" rx="6"/><circle class="w-s" cx="30" cy="151" r="8"/><rect class="w-s" x="46" y="147" width="70" height="8" rx="4"/><rect class="w-s" x="154" y="145" width="22" height="12" rx="6"/><rect class="w-o" x="14" y="174" width="172" height="30" rx="6"/><circle class="w-s" cx="30" cy="189" r="8"/><rect class="w-s" x="46" y="185" width="70" height="8" rx="4"/><rect class="w-s" x="154" y="183" width="22" height="12" rx="6"/><rect class="w-o" x="14" y="212" width="172" height="30" rx="6"/><circle class="w-s" cx="30" cy="227" r="8"/><rect class="w-s" x="46" y="223" width="70" height="8" rx="4"/><rect class="w-s" x="154" y="221" width="22" height="12" rx="6"/><rect class="w-o" x="14" y="250" width="172" height="30" rx="6"/><circle class="w-s" cx="30" cy="265" r="8"/><rect class="w-s" x="46" y="261" width="70" height="8" rx="4"/><rect class="w-s" x="154" y="259" width="22" height="12" rx="6"/><rect class="w-o" x="14" y="288" width="172" height="30" rx="6"/><circle class="w-s" cx="30" cy="303" r="8"/><rect class="w-s" x="46" y="299" width="70" height="8" rx="4"/><rect class="w-s" x="154" y="297" width="22" height="12" rx="6"/></svg><figcaption><strong>3. Contagens nas abas</strong>A lista de estudantes ganha a primeira dobra.</figcaption></figure>
+</div>
+<p class="note">Representação esquemática das alternativas. Em destaque, onde ficam as contagens.</p>
+<div class="duo">
+<figure>
+<div class="shot">
+<img alt="Topo da atividade com turma, título, prazo, status e as abas Atividade, Para corrigir com 20 e Aguardando respostas." height="1030" loading="lazy" src="img/professor-topo.webp" width="750"/>
+</div>
+<figcaption><strong>Ao abrir.</strong> O topo identifica a atividade, e a contagem aparece na aba. <a class="link-quiet" href="img/professor-topo.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+<figure>
+<div class="shot">
+<img alt="A mesma atividade durante o scroll: o cabeçalho do aplicativo, o botão voltar e as abas permanecem fixos sobre o conteúdo." height="1030" loading="lazy" src="img/professor-scroll.webp" width="750"/>
+</div>
+<figcaption><strong>Durante o scroll.</strong> O botão de voltar e as abas permanecem fixos. <a class="link-quiet" href="img/professor-scroll.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+</div>
+</div>
+<div class="decision">
+<span class="label mono">Decisão 06</span>
+<h3>Uma Home relevante para o professor</h3>
+<dl class="why">
+<div><dt>Problema identificado</dt><dd>Reproduzir a Home do estudante não responderia às necessidades de quem corrige.</dd></div>
+<div class="is-key"><dt>Decisão tomada</dt><dd>Um carrossel com as atividades que necessitam de correção, aprovado como parte da Home do professor.</dd></div>
+<div><dt>Fundamentação</dt><dd>Evitei indicadores agregados sem contexto. Cada card identifica uma atividade e leva à ação.</dd></div>
+</dl>
+<div class="beside">
+<figure>
+<div class="shot">
+<img alt="Home do professor com livros recentes e o carrossel Atividades para corrigir, seguido do botão Acessar todas as atividades." height="2246" loading="lazy" src="img/professor-home.webp" width="878"/>
+</div>
+<figcaption>Home do professor. <a class="link-quiet" href="img/professor-home.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+<dl class="rows">
+<div><dt>Entrada</dt><dd>O card leva direto à atividade, na aba Para corrigir.</dd></div>
+<div><dt>Ordem</dt><dd>A mesma da lista: primeiro o que está com correção pendente.</dd></div>
+<div><dt>Continuidade</dt><dd>Um botão leva à lista completa.</dd></div>
+<div><dt>Estratégia</dt><dd>A correção passa a fazer parte do primeiro contato do professor com o aplicativo.</dd></div>
+</dl>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 07 -->
+<section aria-labelledby="solucao" class="pt-16 sm:pt-24 lg:pt-32">
+<div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
+<span class="mono label lg:pt-2">07</span>
+<div>
+<p class="label mb-6">A solução</p>
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="solucao">A jornada de correção do professor</h2>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>A jornada liga a identificação da pendência à sua resolução, sem obrigar o professor a interpretar a interface no caminho.</p>
+</div>
+<ol class="chain" style="margin-top: 2rem;">
+<li><span class="step">Home</span></li>
+<li><span aria-hidden="true" class="sep">→</span><span class="step">Atividades</span></li>
+<li><span aria-hidden="true" class="sep">→</span><span class="step">Identificar pendências</span></li>
+<li><span aria-hidden="true" class="sep">→</span><span class="step">Acessar atividade</span></li>
+<li><span aria-hidden="true" class="sep">→</span><span class="step">Analisar entregas</span></li>
+<li><span aria-hidden="true" class="sep">→</span><span class="step">Corrigir ou solicitar refação</span></li>
+<li><span aria-hidden="true" class="sep">→</span><span class="step">Acompanhar resultados</span></li>
+</ol>
+<h3 class="sub">Analisar as entregas</h3>
+<div class="prose mt-5 text-[1rem] sm:text-[1.0625rem]">
+<p>Dentro da atividade, as abas seguem o nível do estudante. Cada uma reúne quem está na mesma situação e as ações possíveis para ela.</p>
+</div>
+<div class="screens">
+<figure>
+<div class="shot">
+<img alt="Aba Para corrigir, com a lista de estudantes, a nota de cada um e as ações Enviar para refazer e Corrigir." height="2246" loading="lazy" src="img/professor-para-corrigir.webp" width="878"/>
+</div>
+<figcaption><strong>Para corrigir.</strong> A atividade abre aqui. <a class="link-quiet" href="img/professor-para-corrigir.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+<figure>
+<div class="shot">
+<img alt="Aba Aguardando respostas, com estudantes sem nota." height="2246" loading="lazy" src="img/professor-aguardando.webp" width="878"/>
+</div>
+<figcaption><strong>Aguardando respostas.</strong> Quem ainda não tem entrega. <a class="link-quiet" href="img/professor-aguardando.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+<figure>
+<div class="shot">
+<img alt="Aba Corrigidas, com estudantes, etiqueta Corrigida e nota." height="2246" loading="lazy" src="img/professor-corrigidas.webp" width="878"/>
+</div>
+<figcaption><strong>Corrigidas.</strong> A nota ainda pode ser revista. <a class="link-quiet" href="img/professor-corrigidas.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+</div>
+<h3 class="sub">Corrigir ou pedir para refazer</h3>
+<div class="prose mt-5 text-[1rem] sm:text-[1.0625rem]">
+<p>O professor pode corrigir um estudante, vários ou a turma toda. Ao expandir um estudante, encontra as respostas, revisa a nota de cada questão e comenta. Antes de enviar, a interface confirma a ação e suas consequências.</p>
+</div>
+<div class="screens four">
+<figure>
+<div class="shot">
+<img alt="Estudante selecionado, com o botão Corrigir ativo." height="1752" loading="lazy" src="img/professor-correcao.webp" width="878"/>
+</div>
+<figcaption><strong>Seleção.</strong> As ações se ativam com estudantes selecionados. <a class="link-quiet" href="img/professor-correcao.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+<figure>
+<div class="shot">
+<img alt="Campo de comentário em uma questão, com teclado aberto e contador de caracteres." height="1752" loading="lazy" src="img/professor-comentario.webp" width="878"/>
+</div>
+<figcaption><strong>Comentário.</strong> Por questão, com limite visível. <a class="link-quiet" href="img/professor-comentario.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+<figure>
+<div class="shot">
+<img alt="Diálogo Corrigir atividades, com as ações Cancelar e Corrigir." height="1752" loading="lazy" src="img/professor-confirmar-correcao.webp" width="878"/>
+</div>
+<figcaption><strong>Correção.</strong> A confirmação avisa que as notas serão enviadas. <a class="link-quiet" href="img/professor-confirmar-correcao.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+<figure>
+<div class="shot">
+<img alt="Diálogo Enviar para refazer, com aviso de que as respostas antigas vão ser apagadas." height="1752" loading="lazy" src="img/professor-confirmar-refacao.webp" width="878"/>
+</div>
+<figcaption><strong>Refação.</strong> O aviso informa que as respostas antigas serão apagadas. <a class="link-quiet" href="img/professor-confirmar-refacao.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+</div>
+<h3 class="sub">Estados e exceções</h3>
+<div class="prose mt-5 text-[1rem] sm:text-[1.0625rem]">
+<p>Boa parte das regras aparece fora do fluxo ideal. Esses momentos também foram desenhados.</p>
+</div>
+<div class="beside two">
+<div class="screens">
+<figure>
+<div class="shot">
+<img alt="Aba Para corrigir vazia, com a mensagem de que todas as correções já foram feitas." height="1752" loading="lazy" src="img/professor-sem-pendencias.webp" width="878"/>
+</div>
+<figcaption><strong>Sem pendências.</strong> O vazio confirma que o trabalho terminou. <a class="link-quiet" href="img/professor-sem-pendencias.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+<figure>
+<div class="shot">
+<img alt="Aviso de falta de internet na tela de Atividades." height="1752" loading="lazy" src="img/professor-sem-internet.webp" width="878"/>
+</div>
+<figcaption><strong>Sem internet.</strong> A mensagem diz o que houve e o que esperar. <a class="link-quiet" href="img/professor-sem-internet.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+</div>
+<dl class="rows">
+<div><dt>Entregas</dt><dd>Dentro do prazo, fora do prazo e sem data definida.</dd></div>
+<div><dt>Busca</dt><dd>Resultado filtrado e busca sem resultados.</dd></div>
+<div><dt>Mensagens</dt><dd>Confirmações no singular e no plural, sucesso e erro.</dd></div>
+<div><dt>Revisões</dt><dd>Correção reenviada e atividade devolvida para refazer.</dd></div>
+</dl>
+</div>
+</div>
+</div>
+</section>
+<!-- 08 -->
+<section aria-labelledby="acessibilidade" class="pt-16 sm:pt-24 lg:pt-32">
+<div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
+<span class="mono label lg:pt-2">08</span>
+<div>
+<p class="label mb-6">Acessibilidade e multidispositivo</p>
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="acessibilidade">Design para diferentes contextos de uso</h2>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>A jornada foi projetada considerando diferentes dispositivos, preferências de exibição e necessidades de leitura.</p>
+</div>
+<h3 class="sub">Escalas de texto</h3>
+<div class="prose mt-5 text-[1rem] sm:text-[1.0625rem]">
+<p>As versões de 150% e 200% foram concluídas e documentadas para desenvolvimento, cobrindo Home, listagem, filtros, detalhes, entregas, correção, diálogos e mensagens de retorno.</p>
+<p>O texto cresce e o layout se reorganiza. A hierarquia, as ações e a continuidade da tarefa permanecem.</p>
+</div>
+<figure class="mt-10 sm:mt-12">
+<div class="shot">
+<picture style="display: block; width: 100%;"><source height="1130" media="(max-width: 639px)" srcset="img/professor-texto-correcao-mobile.webp" width="1240"/><img alt="A tela de correção em três escalas de texto: 100%, 150% e 200%. Nas maiores, o botão Corrigir passa para baixo de Enviar para refazer." height="1740" loading="lazy" src="img/professor-texto-correcao.webp" width="2240"/></picture>
+</div>
+<figcaption>Correção em 100%, 150% e 200%. As ações se empilham para não perder legibilidade. <a class="link-quiet" href="img/professor-texto-correcao.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+<figure class="mt-10 sm:mt-12">
+<div class="shot">
+<picture style="display: block; width: 100%;"><source height="1100" media="(max-width: 639px)" srcset="img/professor-texto-filtros-mobile.webp" width="1240"/><img alt="A busca avançada em três escalas de texto: 100%, 150% e 200%. Nas maiores, os filtros de status ficam um por linha." height="1660" loading="lazy" src="img/professor-texto-filtros.webp" width="2240"/></picture>
+</div>
+<figcaption>Busca avançada em 100%, 150% e 200%. Os filtros passam a ocupar uma linha cada. <a class="link-quiet" href="img/professor-texto-filtros.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+<p class="note">O projeto não passou por validação com tecnologias assistivas nem por auditoria de conformidade com a WCAG.</p>
+<h3 class="sub">Light Mode e Dark Mode</h3>
+<div class="prose mt-5 text-[1rem] sm:text-[1.0625rem]">
+<p>A jornada também foi documentada em Dark Mode. Há oportunidades de refinamento que dependem da evolução dos componentes e tokens do Design System, sob responsabilidade de outra squad.</p>
+</div>
+<figure class="mt-10 sm:mt-12">
+<div class="shot">
+<img alt="O detalhe da atividade em modo claro e em modo escuro." height="1394" loading="lazy" src="img/professor-darkmode.webp" width="1760"/>
+</div>
+<figcaption>O detalhe da atividade nos dois modos. <a class="link-quiet" href="img/professor-darkmode.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+<h3 class="sub">Multidispositivo</h3>
+<div class="prose mt-5 text-[1rem] sm:text-[1.0625rem]">
+<p>Em telas maiores, o conteúdo ganha largura, as quatro abas ficam visíveis e os dados do estudante passam a ocupar uma só linha.</p>
+</div>
+<figure class="mt-10 sm:mt-12">
+<div class="shot">
+<picture style="display: block; width: 100%;"><source height="1960" media="(max-width: 639px)" srcset="img/professor-multidevice-mobile.webp" width="1240"/><img alt="A aba Para corrigir em Chromebook, tablet e smartphone." height="1216" loading="lazy" src="img/professor-multidevice.webp" width="2240"/></picture>
+</div>
+<figcaption>A aba Para corrigir em Chromebook, tablet e smartphone, em escala proporcional. <a class="link-quiet" href="img/professor-multidevice.webp" rel="noopener" target="_blank">Ampliar imagem</a></figcaption>
+</figure>
+</div>
+</div>
+</section>
+<!-- 09 -->
+<section aria-labelledby="tecnica" class="pt-16 sm:pt-24 lg:pt-32">
+<div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
+<span class="mono label lg:pt-2">09</span>
+<div>
+<p class="label mb-6">Colaboração técnica</p>
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="tecnica">Antecipando a complexidade técnica</h2>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>Além dos fluxos e das interfaces, mapeei os dados e as ações necessários em cada tela, para antecipar as necessidades de desenvolvimento e apoiar o planejamento do backend.</p>
+<p>O objetivo foi reduzir ambiguidades na passagem do design para o desenvolvimento e facilitar o alinhamento técnico da solução.</p>
+</div>
+<div class="trace">
+<dl><div><dt>Regra de negócio</dt><dd>Prazo encerrado, com entregas sem nota</dd></div><div><dt>Dados necessários</dt><dd>Status da atividade e contagem de entregas</dd></div><div><dt>Estado da interface</dt><dd>Correção pendente, no topo da lista</dd></div><div><dt>Ações disponíveis</dt><dd>Corrigir ou enviar para refazer</dd></div></dl>
+<dl><div><dt>Regra de negócio</dt><dd>Prazo aberto, com parte das entregas</dd></div><div><dt>Dados necessários</dt><dd>Entregas recebidas e estudantes sem entrega</dd></div><div><dt>Estado da interface</dt><dd>Em andamento, com o que já pode ser corrigido</dd></div><div><dt>Ações disponíveis</dt><dd>Corrigir o que chegou</dd></div></dl>
+<dl><div><dt>Regra de negócio</dt><dd>Nenhuma pendência de correção</dd></div><div><dt>Dados necessários</dt><dd>Estudantes com nota em relação ao total da turma</dd></div><div><dt>Estado da interface</dt><dd>Finalizada, aberta na aba Corrigidas</dd></div><div><dt>Ações disponíveis</dt><dd>Consultar e rever notas</dd></div></dl>
+</div>
+<p class="note">Exemplos conceituais, simplificados para este portfólio.</p>
+<h3 class="sub">Dependências mapeadas</h3>
+<ul class="order plain">
+<li>Status da atividade</li>
+<li>Contagens de entregas e correções</li>
+<li>Estudantes dentro e fora do prazo</li>
+<li>Ordenação e paginação</li>
+<li>Ações disponíveis conforme o estado</li>
+<li>Comportamento após correção ou refação</li>
+</ul>
+</div>
+</div>
+</section>
+<!-- 10 -->
+<section aria-labelledby="resultados" class="pt-16 sm:pt-24 lg:pt-32">
+<div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
+<span class="mono label lg:pt-2">10</span>
+<div>
+<p class="label mb-6">Resultados e visão futura</p>
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="resultados">Da investigação à preparação para desenvolvimento</h2>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>O projeto está em Ready for Dev, com início de desenvolvimento previsto para o começo de 2027. Os resultados abaixo são da etapa de design.</p>
+</div>
+<ul class="order plain">
+<li>Nova taxonomia definida e validada</li>
+<li>Arquitetura da informação reorganizada</li>
+<li>Jornada de correção detalhada</li>
+<li>Integração à Home do professor aprovada</li>
+<li>Entrega para smartphone, tablet e Chromebook</li>
+<li>Escalas de texto de 100%, 150% e 200%</li>
+<li>Dados e ações mapeados para desenvolvimento</li>
+<li>Estados, exceções e fluxos alternativos</li>
+</ul>
+<dl class="rows">
+<div><dt>Recepção</dt><dd>Feedback positivo da Product Owner e dos desenvolvedores. É uma avaliação interna, não uma validação com usuários.</dd></div>
+<div><dt>Indicadores</dt><dd>Adoção, engajamento e eficiência poderão ser avaliados após a implementação.</dd></div>
+</dl>
+<h3 class="sub">Visão de evolução</h3>
+<div class="prose mt-5 text-[1rem] sm:text-[1.0625rem]">
+<p>A correção é uma etapa da estratégia de ampliar o protagonismo do professor no aplicativo. Como possibilidades futuras, estão previstas explorações de:</p>
+</div>
+<ul class="order plain" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));">
+<li>Widgets para acompanhamento das pendências</li>
+<li>Notificações contextualizadas sobre correções</li>
+<li>Maior visibilidade das atividades que necessitam de ação</li>
+</ul>
+<p class="note">São direções de exploração. Não fazem parte da entrega nem têm data definida.</p>
+</div>
+</div>
+</section>
+<!-- 11 -->
+<section aria-labelledby="reflexao" class="pt-16 sm:pt-24 lg:pt-32">
+<div class="grid gap-8 lg:grid-cols-[3.5rem_minmax(0,1fr)] lg:gap-x-8">
+<span class="mono label lg:pt-2">11</span>
+<div>
+<p class="label mb-6">Reflexão</p>
+<h2 class="display text-[clamp(1.75rem,4vw,2.75rem)]" id="reflexao">Simplificar exige compreender a complexidade</h2>
+<div class="prose mt-7 text-[1rem] sm:text-[1.0625rem]">
+<p>Adaptar uma experiência para o mobile não significa apenas reorganizar componentes em uma tela menor.</p>
+<p>Neste projeto, compreender as regras de negócio, questionar as referências existentes e identificar as relações entre diferentes níveis de informação foram etapas fundamentais para construir uma experiência mais coerente. A simplificação da interface foi consequência de uma compreensão mais profunda do produto.</p>
+</div>
+<p class="pull">Mais do que reduzir elementos visuais, o objetivo foi tornar explícito aquilo que realmente importa para o professor: compreender o contexto, identificar prioridades e saber como agir.</p>
+</div>
+</div>
+</section>
+<!-- Navegação entre cases ------------------------------------------------------------------------------- -->
+<nav aria-label="Navegação entre cases" class="rule-top mt-16 sm:mt-24 lg:mt-32 pt-10 pb-4 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-4">
+<a class="nav-link mono text-[0.8125rem] font-medium" href="../index.html">
+<span aria-hidden="true" class="arrow">←</span> Todos os cases
+    </a>
+<a class="nav-link nav-next text-[1.0625rem] sm:text-[1.25rem] font-semibold" href="./estadao-templates.html" style="color: var(--ink);">Próximo case · Estadão — Evolução da experiência de leitura <span aria-hidden="true" class="arrow">→</span></a>
+</nav>
+<footer class="rule-top mt-12 sm:mt-16 py-8 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+<span class="label">Rê Trocoli · Senior Product Designer · Estratégia, UX &amp; UI</span>
+<span class="label mono">© 2026</span>
+</footer>
+</div>
+<script>
+  // Abrir sempre no topo: o navegador (e o visualizador de artifacts) tende a restaurar
+  // a posição de rolagem anterior ao navegar entre as páginas do portfólio.
+  (function () {
+    try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (e) {}
+    function toTop() {
+      if (location.hash) return; // respeita links âncora
+      window.scrollTo(0, 0);
+      if (document.scrollingElement) document.scrollingElement.scrollTop = 0;
+    }
+    toTop();
+    window.addEventListener("pageshow", toTop);
+    window.addEventListener("load", toTop);
+  })();
+</script>
+</body>
+</html>
